@@ -35,6 +35,8 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
   - type alias for complex annotations (nested or repeated unions)
 - Module-level constants with `Final` (`NAME: Final = ...`)
 - Comments as complete sentences with a trailing period
+  - planned cleanups as `# TODO: …`, without author or issue link
+- US English everywhere (names, docstrings, comments, docs, changelog), e.g. `behavior`
 - `TypedDict` only for JSON data from or to the portal (optional keys as `NotRequired`), `NamedTuple` only for
   small values that are unpacked (points, pairs), otherwise `@dataclass(frozen=True, kw_only=True)`, mutable only
   when needed
@@ -46,16 +48,13 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
   redacted (`async_redact_data(data, TO_REDACT)`)
 - New texts in `strings.json`, `translations/en.json` and `translations/de.json`, keys sorted
 - Log messages start with a capital letter, no trailing period, values as `%s` arguments
+- Debug logs only for events and decisions the diagnostics do not show (skipped or removed entities, request
+  retries), never for data the diagnostics contain (options, values), at most one line per update
 - Every file follows `.editorconfig`, whether a linter checks it or not
 - Style rules apply to new and changed code, existing code only adapted when asked
-- Every `.py` file starts with (after the shebang of an executable script, update the end year when editing a
-  file, a single year while it equals the start year):
-
-  ```python
-  # Copyright 2026-<current year> Michael Hacker
-  # SPDX-License-Identifier: Apache-2.0
-  ```
-
+- Every `.py` file starts with the lines `# Copyright 2026-<current year> Michael Hacker` and
+  `# SPDX-License-Identifier: Apache-2.0` (after the shebang of an executable script)
+  - update the end year when editing a file, a single year while it equals the start year
 - No inline lint/type suppressions, no new ones in the config, no `# pragma: no cover`, fix or test the code
   - only exception: `# noqa: ARG00x` in required signatures
 - No real credentials or customer data, use the fake data in `tests/fixtures/`
@@ -66,7 +65,8 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
   - values calculated from existing ones are fine in the integration
 - No new dependencies (`pyproject.toml`, `manifest.json`, also dev dependencies) without asking first
 - `git add` new files, the pre-commit hooks only check tracked files
-- Never edit generated files (`coverage-badge.svg`) or `config/` (except `config/configuration.yaml`)
+- Never edit generated files (`coverage-badge.svg`, `website/docs/`) or `config/` (except
+  `config/configuration.yaml`)
 - **Never edit `CLAUDE.md` files or `.claude/skills/` on your own**, only when asked
   - if a change conflicts with them, stop and ask
 
@@ -109,7 +109,7 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
 
 ## Documentation
 
-- Update `website/content/index.md` when entities, options or behaviour change
+- Update `website/content/index.md` when entities, options or behavior change
 - Keep the `<!--start-…-->` / `<!--end-…-->` markers in `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md`
 - Keep `README.md` short (install, links to the sections), details go to `website/content/index.md`
 - Images are in `assets/` (also used by `README.md`)
@@ -118,6 +118,7 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
 
 - Every change users notice gets an entry under `## [Unreleased]` in `CHANGELOG.md` (not refactorings, tests, CI,
   `CLAUDE.md` or skills), use the `changelog` skill
+- Tickets: create and update them with the `issue` skill
 - Version: only change it when asked, use the `release` skill
 - `netzooe_eservice_api` requirement is in `pyproject.toml` and `manifest.json`, run `uv lock` after changing it
 - Minimum Home Assistant version is the same in `hacs.json`, `homeassistant` and `pytest-homeassistant`
