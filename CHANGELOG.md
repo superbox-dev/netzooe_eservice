@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Renamed the field "Username" of the setup to "Email".
 - Allowed changing the email address in the reauthentication and the reconfiguration.
+- Renamed the option "Include data from inactive contract accounts" to "Include data from before the current
+  contract".
 
 ### Fixed
 
