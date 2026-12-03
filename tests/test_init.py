@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 import logging
-from copy import deepcopy
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Final
@@ -24,6 +23,7 @@ from custom_components.netzooe_eservice.const import DOMAIN
 from tests import next_update
 from tests import setup_integration
 from tests.const import CONTRIBUTION_FACTOR_ENTITY_ID
+from tests.const import INACTIVE_METER_POINTS
 from tests.const import NOW
 from tests.test_init_data import ENERGY_COMMUNITY_DEVICE_IDENTIFIER
 
@@ -81,8 +81,7 @@ async def test_load_entry_with_disabled_inactive_meter_points(
 
     assert set(hass.states.async_entity_ids()) == snapshot
 
-    assert "Skipping 2 contract(s) because no active contract for a meter point was returned by the API" in caplog.text
-    assert "Skipping 1 contract(s) because no active contract for a meter point was returned by the API" in caplog.text
+    assert caplog.text.count("Skipping an inactive meter point") == INACTIVE_METER_POINTS
     assert "AT0000000000000000000000011111113" not in caplog.text
     assert "AT0000000000000000000000011111114" not in caplog.text
 
@@ -181,17 +180,11 @@ async def test_device_name_with_unknown_meter_point_format(
     fake_api: FakeNetzOOEeServiceAPI,
 ) -> None:
     """Test that the device name contains the whole meter point number if it cannot be shortened."""
-    contract_account: dict[str, Any] = deepcopy(fake_api.account.contract_accounts["004"])
-
-    for contract in contract_account["contracts"]:
-        if (
-            contract.get("pointOfDelivery", {}).get("meterPointAdministrationNumber")
-            == "AT0000000000000000000000011111113"
-        ):
-            contract["pointOfDelivery"]["meterPointAdministrationNumber"] = "XX-11111113"
+    mpan: str = "AT0000000000000000000000011111113"
+    pod_detail: dict[str, Any] = fake_api.account.pod_details[mpan] | {"meterPointAdministrationNumber": "XX-11111113"}
 
     fake_api.register_auth_request()
-    fake_api.register_requests(contract_accounts={"004": contract_account})
+    fake_api.register_requests(pod_details={mpan: pod_detail})
 
     await setup_integration(hass, mock_config_entry)
 

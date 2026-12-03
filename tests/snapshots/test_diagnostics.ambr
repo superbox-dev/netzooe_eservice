@@ -41,21 +41,59 @@
         'deviceName': '**REDACTED**',
         'deviceType': 'PHOTOVOLTAICS',
         'lastMonthPeakPower': dict({
+          'additionalValue': 0.0,
+          'calculatedConsumption': 0.0,
+          'caloricValue': 0.0,
+          'decimalPlaces': 0,
+          'equipmentnumber': '**REDACTED**',
+          'integerPlaces': 0,
           'meternumber': '**REDACTED**',
+          'monthlyPeakReading': True,
           'newResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
             'readingValue': 3.998,
             'timestamp': '2026-09-01T00:00:00',
           }),
+          'oldResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
+            'readingValue': 0.0,
+          }),
           'referenceNumber': '1.6.0',
+          'registernumber': '**REDACTED**',
+          'relevantConsumption': 0.0,
+          'unitForCalculatedConsumption': 'KW',
         }),
         'meterNumber': '**REDACTED**',
         'meterReading': dict({
+          'additionalValue': 0.0,
+          'calculatedConsumption': 0.0,
+          'caloricValue': 0.0,
+          'decimalPlaces': 0,
+          'equipmentnumber': '**REDACTED**',
+          'integerPlaces': 0,
           'meternumber': '**REDACTED**',
+          'monthlyPeakReading': True,
           'newResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
             'readingValue': 11000.0,
             'timestamp': '2026-06-28T00:15:00',
           }),
+          'oldResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
+            'readingValue': 0.0,
+          }),
           'referenceNumber': '1.8.1',
+          'registernumber': '**REDACTED**',
+          'relevantConsumption': 0.0,
+          'unitForCalculatedConsumption': 'KW',
         }),
         'monthlyL1': list([
           dict({
@@ -94,22 +132,21 @@
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 30,
+            'from': '2026-05-29T00:00:00',
             'perDay': 25.86666666666667,
             'sum': 776.0,
+            'to': '2026-06-28T23:59:59',
           }),
           'consumptionOld': dict({
             'days': 30,
+            'from': '2026-04-29T00:00:00',
             'perDay': 23.36666666666667,
             'sum': 701.0,
-          }),
-          'timerangeNew': dict({
-            'from': '2026-05-29T00:00:00',
-            'to': '2026-06-28T23:59:59',
-          }),
-          'timerangeOld': dict({
-            'from': '2026-04-29T00:00:00',
             'to': '2026-05-28T23:59:59',
           }),
+          'pod': '**REDACTED**',
+          'type': 'DAILY',
+          'unit': 'KWH',
         }),
         'profileDataAvailableTo': '2026-06-27',
         'scaleType': 'Gem.Erz. / Erzeugung',
@@ -186,22 +223,21 @@
         'yearlyTrend': dict({
           'consumptionNew': dict({
             'days': 365,
+            'from': '2025-05-31T00:00:00',
             'perDay': 12.30742191780822,
             'sum': 4492.209,
+            'to': '2026-05-31T23:59:59',
           }),
           'consumptionOld': dict({
             'days': 365,
+            'from': '2024-05-31T00:00:00',
             'perDay': 11.90084109589041,
             'sum': 4343.807,
-          }),
-          'timerangeNew': dict({
-            'from': '2025-05-31T00:00:00',
-            'to': '2026-05-31T23:59:59',
-          }),
-          'timerangeOld': dict({
-            'from': '2024-05-31T00:00:00',
             'to': '2025-05-30T23:59:59',
           }),
+          'pod': '**REDACTED**',
+          'type': 'YEARLY',
+          'unit': 'KWH',
         }),
       }),
       dict({
@@ -212,23 +248,36 @@
         'meterPointAdministrationNumber': '**REDACTED**',
         'monthlyL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-01',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 700.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
             'average': dict({
               'unit': 'KWH',
               'value': 16.13,
             }),
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
@@ -244,6 +293,12 @@
               'dateTime': '2026-05-08T22:00:00Z',
               'unit': 'KWH',
               'value': 2.0,
+            }),
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
             }),
             'profileValues': list([
               dict({
@@ -263,27 +318,41 @@
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'monthlyL3': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-01',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 700.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
             'average': dict({
               'unit': 'KWH',
               'value': 16.13,
             }),
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
@@ -299,6 +368,12 @@
               'dateTime': '2026-05-08T22:00:00Z',
               'unit': 'KWH',
               'value': 2.0,
+            }),
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
             }),
             'profileValues': list([
               dict({
@@ -318,29 +393,43 @@
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'status': 'ACTIVE',
         'synthProfile': 'Photovoltaik',
         'totalL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 2000.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
             'average': dict({
               'unit': 'KWH',
               'value': 166.67,
             }),
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
@@ -356,6 +445,12 @@
               'dateTime': '2026-01-25T23:00:00Z',
               'unit': 'KWH',
               'value': 20.0,
+            }),
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
             }),
             'profileValues': list([
               dict({
@@ -375,34 +470,55 @@
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'totalL3': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 2000.0,
             }),
             'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 1400.0,
             }),
             'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'validFrom': '2026-01-26',
@@ -415,116 +531,196 @@
         'meterPointAdministrationNumber': '**REDACTED**',
         'monthlyL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 15.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 12.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'monthlyL3': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 15.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 12.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'status': 'ACTIVE',
         'synthProfile': 'Photovoltaik',
         'totalL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 30.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 20.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'totalL3': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '''
+                <p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.
+                 <br>
+                 Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>
+              ''',
+              'bodyText': 'Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 50.0,
             }),
             'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'GENERATION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 P.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>',
+              'bodyText': 'Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.',
+              'header': 'Lieferung an Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 40.0,
             }),
             'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
         ]),
         'validFrom': '2026-05-21',
@@ -568,21 +764,59 @@
         'deviceName': '**REDACTED**',
         'deviceType': 'HOUSEHOLD',
         'lastMonthPeakPower': dict({
+          'additionalValue': 0.0,
+          'calculatedConsumption': 0.0,
+          'caloricValue': 0.0,
+          'decimalPlaces': 0,
+          'equipmentnumber': '**REDACTED**',
+          'integerPlaces': 0,
           'meternumber': '**REDACTED**',
+          'monthlyPeakReading': True,
           'newResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
             'readingValue': 3.998,
             'timestamp': '2026-09-01T00:00:00',
           }),
+          'oldResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
+            'readingValue': 0.0,
+          }),
           'referenceNumber': '2.6.0',
+          'registernumber': '**REDACTED**',
+          'relevantConsumption': 0.0,
+          'unitForCalculatedConsumption': 'KW',
         }),
         'meterNumber': '**REDACTED**',
         'meterReading': dict({
+          'additionalValue': 0.0,
+          'calculatedConsumption': 0.0,
+          'caloricValue': 0.0,
+          'decimalPlaces': 0,
+          'equipmentnumber': '**REDACTED**',
+          'integerPlaces': 0,
           'meternumber': '**REDACTED**',
+          'monthlyPeakReading': True,
           'newResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
             'readingValue': 44000.0,
             'timestamp': '2026-06-28T00:15:00',
           }),
+          'oldResult': dict({
+            'decimalPlaces': 0.0,
+            'integerPlaces': 0,
+            'plausible': False,
+            'readingValue': 0.0,
+          }),
           'referenceNumber': '2.8.1',
+          'registernumber': '**REDACTED**',
+          'relevantConsumption': 0.0,
+          'unitForCalculatedConsumption': 'KW',
         }),
         'monthlyL1': list([
           dict({
@@ -653,22 +887,21 @@
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 0,
+            'from': '2026-06-28T17:07:11.908040171',
             'perDay': 0.0,
             'sum': 0.0,
+            'to': '2026-06-29T17:07:11.908040275',
           }),
           'consumptionOld': dict({
             'days': 0,
+            'from': '2026-06-28T17:07:11.908037756',
             'perDay': 0.0,
             'sum': 0.0,
-          }),
-          'timerangeNew': dict({
-            'from': '2026-06-28T17:07:11.908040171',
-            'to': '2026-06-29T17:07:11.908040275',
-          }),
-          'timerangeOld': dict({
-            'from': '2026-06-28T17:07:11.908037756',
             'to': '2026-06-29T17:07:11.908038675',
           }),
+          'pod': '**REDACTED**',
+          'type': 'DAILY',
+          'unit': 'KWH',
         }),
         'profileDataAvailableTo': '2026-06-27',
         'scaleType': 'EEG 7ngem',
@@ -677,38 +910,6 @@
           'name': 'EP Energie Plus GmbH',
         }),
         'totalL1': list([
-          dict({
-            'average': dict({
-              'unit': 'KWH',
-              'value': 10.0,
-            }),
-            'contractPower': 4.0,
-            'from': '2026-06-17T00:00:00',
-            'granularity': 'DAY',
-            'maximum': dict({
-              'dateTime': '2026-06-20T22:00:00Z',
-              'unit': 'KWH',
-              'value': 20.0,
-            }),
-            'meterPointAdministrationNumber': '**REDACTED**',
-            'minimum': dict({
-              'dateTime': '2026-06-16T22:00:00Z',
-              'unit': 'KWH',
-              'value': 5.0,
-            }),
-            'profileTypeContent': dict({
-              'body': 'Bezogene oder eingespeiste Wirkenergie des Zählpunkts.',
-              'bodyText': 'Bezogene oder eingespeiste Wirkenergie des Zählpunkts.',
-              'header': 'Wirkenergie',
-            }),
-            'sum': dict({
-              'unit': 'KWH',
-              'value': 110.0,
-            }),
-            'to': '2026-06-27T23:59:59',
-            'type': 'ACTIVE_CURRENT',
-            'unit': 'KWH',
-          }),
           dict({
             'average': dict({
               'unit': 'KWH',
@@ -741,26 +942,57 @@
             'type': 'ACTIVE_CURRENT',
             'unit': 'KWH',
           }),
+          dict({
+            'average': dict({
+              'unit': 'KWH',
+              'value': 10.0,
+            }),
+            'contractPower': 4.0,
+            'from': '2026-06-17T00:00:00',
+            'granularity': 'DAY',
+            'maximum': dict({
+              'dateTime': '2026-06-20T22:00:00Z',
+              'unit': 'KWH',
+              'value': 20.0,
+            }),
+            'meterPointAdministrationNumber': '**REDACTED**',
+            'minimum': dict({
+              'dateTime': '2026-06-16T22:00:00Z',
+              'unit': 'KWH',
+              'value': 5.0,
+            }),
+            'profileTypeContent': dict({
+              'body': 'Bezogene oder eingespeiste Wirkenergie des Zählpunkts.',
+              'bodyText': 'Bezogene oder eingespeiste Wirkenergie des Zählpunkts.',
+              'header': 'Wirkenergie',
+            }),
+            'sum': dict({
+              'unit': 'KWH',
+              'value': 110.0,
+            }),
+            'to': '2026-06-27T23:59:59',
+            'type': 'ACTIVE_CURRENT',
+            'unit': 'KWH',
+          }),
         ]),
         'yearlyTrend': dict({
           'consumptionNew': dict({
             'days': 0,
+            'from': '2026-06-28T17:07:11.908041578',
             'perDay': 0.0,
             'sum': 0.0,
+            'to': '2026-06-29T17:07:11.908041679',
           }),
           'consumptionOld': dict({
             'days': 0,
+            'from': '2026-06-28T17:07:11.908041155',
             'perDay': 0.0,
             'sum': 0.0,
-          }),
-          'timerangeNew': dict({
-            'from': '2026-06-28T17:07:11.908041578',
-            'to': '2026-06-29T17:07:11.908041679',
-          }),
-          'timerangeOld': dict({
-            'from': '2026-06-28T17:07:11.908041155',
             'to': '2026-06-29T17:07:11.908041266',
           }),
+          'pod': '**REDACTED**',
+          'type': 'YEARLY',
+          'unit': 'KWH',
         }),
       }),
       dict({
@@ -771,141 +1003,179 @@
         'meterPointAdministrationNumber': '**REDACTED**',
         'monthlyL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-01',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 100.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-01',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 80.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'monthlyL3': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-01',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 100.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-01',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 80.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'status': 'ACTIVE',
         'synthProfile': 'Haushalt',
         'totalL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 1500.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 600.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'totalL3': list([
           dict({
-            'energyCommunityId': '**REDACTED**',
-            'energyCommunityName': '**REDACTED**',
-            'energyDirection': 'CONSUMPTION',
-            'from': '2026-06-17',
-            'meterPointAdministrationNumber': '**REDACTED**',
-            'sum': dict({
-              'unit': 'KWH',
-              'value': 30.0,
-            }),
-            'to': '2026-06-28',
-            'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
-          }),
-          dict({
-            'energyCommunityId': '**REDACTED**',
-            'energyCommunityName': '**REDACTED**',
-            'energyDirection': 'CONSUMPTION',
-            'from': '2026-06-17',
-            'meterPointAdministrationNumber': '**REDACTED**',
-            'sum': dict({
-              'unit': 'KWH',
-              'value': 10.0,
-            }),
-            'to': '2026-06-28',
-            'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
-          }),
-          dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
-              'value': 1500.0,
+              'value': 1530.0,
             }),
-            'to': '2026-06-16',
+            'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-01-26',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
-              'value': 600.0,
+              'value': 610.0,
             }),
-            'to': '2026-06-16',
+            'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'validFrom': '2026-01-26',
@@ -918,23 +1188,32 @@
         'meterPointAdministrationNumber': '**REDACTED**',
         'monthlyL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 15.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
             'average': dict({
               'unit': 'KWH',
               'value': 0.09,
             }),
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
@@ -950,6 +1229,12 @@
               'dateTime': '2026-05-20T22:00:00Z',
               'unit': 'KWH',
               'value': 0.0,
+            }),
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
             }),
             'profileValues': list([
               dict({
@@ -969,27 +1254,37 @@
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'monthlyL3': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 15.0,
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
             'average': dict({
               'unit': 'KWH',
               'value': 0.09,
             }),
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
@@ -1005,6 +1300,12 @@
               'dateTime': '2026-05-20T22:00:00Z',
               'unit': 'KWH',
               'value': 0.0,
+            }),
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
             }),
             'profileValues': list([
               dict({
@@ -1024,91 +1325,98 @@
             }),
             'to': '2026-05-31',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'status': 'ACTIVE',
         'synthProfile': 'Haushalt',
         'totalL2': list([
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 30.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
               'value': 2.0,
             }),
             'to': '2026-06-12',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'totalL3': list([
           dict({
-            'energyCommunityId': '**REDACTED**',
-            'energyCommunityName': '**REDACTED**',
-            'energyDirection': 'CONSUMPTION',
-            'from': '2026-06-17',
-            'meterPointAdministrationNumber': '**REDACTED**',
-            'sum': dict({
-              'unit': 'KWH',
-              'value': 2.0,
-            }),
-            'to': '2026-06-28',
-            'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
-          }),
-          dict({
-            'energyCommunityId': '**REDACTED**',
-            'energyCommunityName': '**REDACTED**',
-            'energyDirection': 'CONSUMPTION',
-            'from': '2026-06-17',
-            'meterPointAdministrationNumber': '**REDACTED**',
-            'sum': dict({
-              'unit': 'KWH',
-              'value': 1.0,
-            }),
-            'to': '2026-06-28',
-            'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
-          }),
-          dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-21',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:1.9.0 G.01T',
+            'profileTypeContent': dict({
+              'body': '<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>',
+              'bodyText': 'Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.',
+              'header': 'Reststrombezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
-              'value': 28.0,
+              'value': 30.0,
             }),
-            'to': '2026-06-16',
+            'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR',
+            'unit': 'KWH',
           }),
           dict({
+            'contractPower': 4.0,
             'energyCommunityId': '**REDACTED**',
             'energyCommunityName': '**REDACTED**',
             'energyDirection': 'CONSUMPTION',
             'from': '2026-05-21',
             'granularity': 'DAY',
             'meterPointAdministrationNumber': '**REDACTED**',
+            'obisCode': '1-1:2.9.0 G.03',
+            'profileTypeContent': dict({
+              'body': '<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>',
+              'bodyText': 'Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.',
+              'header': 'Restbezug vom Energielieferanten',
+            }),
             'sum': dict({
               'unit': 'KWH',
-              'value': 3.0,
+              'value': 4.0,
             }),
-            'to': '2026-06-16',
+            'to': '2026-06-28',
             'type': 'ENERGY_COMMUNITY_OWN_COVERAGE',
+            'unit': 'KWH',
           }),
         ]),
         'validFrom': '2026-05-21',

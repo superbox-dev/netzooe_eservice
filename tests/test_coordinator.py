@@ -19,6 +19,7 @@ from homeassistant.config_entries import SOURCE_REAUTH
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import ATTR_ENTITY_ID
 from homeassistant.const import STATE_UNAVAILABLE
+from homeassistant.const import STATE_UNKNOWN
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMockResponse
 
@@ -32,21 +33,25 @@ from tests import next_update
 from tests import setup_integration
 from tests.conftest import profile_request_keys
 from tests.const import CONTRIBUTION_FACTOR_ENTITY_ID
+from tests.const import INACTIVE_METER_POINTS
 from tests.const import MPAN_1
 from tests.const import NOW
 from tests.const import PROFILE_URL
 from tests.const import SEVEN_ENERGY
 from tests.const import WSEG
+from tests.test_coordinator_data import ACTIVE_CONTRACT_PROFILE_KEYS
 from tests.test_coordinator_data import DST_END
 from tests.test_coordinator_data import ENERGY_COMMUNITY_EXPORT_ENTITY_ID
 from tests.test_coordinator_data import FREQUENT_UPDATES_DISABLED
 from tests.test_coordinator_data import FREQUENT_UPDATES_ENABLED
+from tests.test_coordinator_data import HOUSEHOLD_METER_POINT
 from tests.test_coordinator_data import INACTIVE_METER_POINT
 from tests.test_coordinator_data import LAST_MONTH_CUTOFF_NOW
 from tests.test_coordinator_data import LAST_MONTH_ENTITY_ID
 from tests.test_coordinator_data import LAST_MONTH_PROFILE_RESPONSES
 from tests.test_coordinator_data import MORNING
 from tests.test_coordinator_data import OTHER_ENERGY_COMMUNITY_EXPORT_ENTITY_ID
+from tests.test_coordinator_data import PROFILE_DATA_AVAILABLE_TO_ENTITY_ID
 from tests.test_coordinator_data import STATUS_ENTITY_ID
 from tests.test_coordinator_data import SUPPLIER_ENTITY_ID
 from tests.test_coordinator_data import TOTAL_EXPORT_ENTITY_ID
@@ -67,9 +72,9 @@ if TYPE_CHECKING:
 pytestmark: Final = pytest.mark.freeze_time(NOW)
 
 
-def _contract_account_requested(aioclient_mock: AiohttpClientMocker) -> bool:
-    """Return whether a contract account was requested."""
-    return any("/contract-accounts/" in str(url) for _method, url, _data, _headers in aioclient_mock.mock_calls)
+def _pod_detail_requested(aioclient_mock: AiohttpClientMocker) -> bool:
+    """Return whether the details of a meter point were requested."""
+    return any("/dashboard/podDetail/" in str(url) for _method, url, _data, _headers in aioclient_mock.mock_calls)
 
 
 def _state(hass: HomeAssistant, entity_id: str) -> str:
@@ -99,18 +104,10 @@ def _consents_with(fake_api: FakeNetzOOEeServiceAPI, changes: dict[str, Any]) ->
     ]
 
 
-def _contract_account_with(
-    contract_account: dict[str, Any],
-    meter_point: str,
-    changes: dict[str, Any],
-) -> dict[str, Any]:
-    """Return a copy of the contract account with the given changes to the contract of the meter point."""
-    changed: dict[str, Any] = deepcopy(contract_account)
-
-    for contract in changed["contracts"]:
-        if contract.get("pointOfDelivery", {}).get("meterPointAdministrationNumber") == meter_point:
-            contract.update(changes)
-
+def _pod_detail_with_contract(pod_detail: dict[str, Any], changes: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of the meter point details with the given changes to its contract."""
+    changed: dict[str, Any] = deepcopy(pod_detail)
+    changed["contracts"][0].update(changes)
     return changed
 
 
@@ -133,12 +130,12 @@ def _register_full_update(
     /,
     *,
     consents: list[dict[str, Any]] | None = None,
-    contract_accounts: dict[str, dict[str, Any]] | None = None,
+    pod_details: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     """Replace the registered requests with the ones of a full update."""
     fake_api.aioclient_mock.clear_requests()
     fake_api.register_auth_request()
-    fake_api.register_requests(consents=consents, contract_accounts=contract_accounts)
+    fake_api.register_requests(consents=consents, pod_details=pod_details)
 
 
 async def test_setup_api_error_retries_setup(
@@ -187,7 +184,7 @@ async def test_first_update_authentication_error_starts_reauth(
     fake_api: FakeNetzOOEeServiceAPI,
 ) -> None:
     """Test that rejected credentials on the first update fail the setup and start the reauth flow."""
-    fake_api.register_auth_request(status=HTTPStatus.UNAUTHORIZED)
+    fake_api.register_auth_request(credentials_rejected=True)
     fake_api.register_requests()
 
     mock_config_entry.add_to_hass(hass)
@@ -241,7 +238,7 @@ async def test_frequent_updates_only_refresh_energy_community_data(
 
     assert _contribution_factor(hass) == "50"
     assert _status_valid_from(hass) == "2026-06-01"
-    assert not _contract_account_requested(fake_api.aioclient_mock)
+    assert not _pod_detail_requested(fake_api.aioclient_mock)
 
 
 @pytest.mark.parametrize("entry_options", [FREQUENT_UPDATES_ENABLED], ids=["frequent_updates_enabled"])
@@ -256,12 +253,12 @@ async def test_frequent_updates_full_update_after_full_scan_interval(
     # The last update before the full scan interval only fetches the consents.
     await next_update(hass, freezer, interval=SCAN_INTERVAL_FULL - SCAN_INTERVAL)
 
-    assert not _contract_account_requested(fake_api.aioclient_mock)
+    assert not _pod_detail_requested(fake_api.aioclient_mock)
 
     _register_full_update(fake_api)
     await next_update(hass, freezer, interval=SCAN_INTERVAL)
 
-    assert _contract_account_requested(fake_api.aioclient_mock)
+    assert _pod_detail_requested(fake_api.aioclient_mock)
 
 
 @pytest.mark.parametrize("entry_options", [FREQUENT_UPDATES_DISABLED], ids=["frequent_updates_disabled"])
@@ -281,7 +278,7 @@ async def test_without_frequent_updates_always_full_update(
         blocking=True,
     )
 
-    assert _contract_account_requested(fake_api.aioclient_mock)
+    assert _pod_detail_requested(fake_api.aioclient_mock)
 
 
 @pytest.mark.parametrize("entry_options", [FREQUENT_UPDATES_ENABLED], ids=["frequent_updates_enabled"])
@@ -343,7 +340,9 @@ async def test_profile_requests(
     fake_api: FakeNetzOOEeServiceAPI,
 ) -> None:
     """Test that every consumption profile is requested once for the right contract account and time range."""
-    assert sorted(profile_request_keys(fake_api.aioclient_mock)) == sorted(fake_api.account.profile_responses)
+    assert sorted(profile_request_keys(fake_api.aioclient_mock)) == sorted(
+        fake_api.account.profile_responses.keys() - ACTIVE_CONTRACT_PROFILE_KEYS,
+    )
 
 
 @pytest.mark.parametrize(
@@ -409,14 +408,14 @@ async def test_profile_requests(
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 2, 10, 12, 0, tzinfo=VIENNA)),
         ),
-        # Previous month in the previous year (both WSEG timeslices of the contract account).
+        # Previous month in the previous year, both WSEG timeslices of the meter point limited to their own days.
         pytest.param(
             [
-                ("003", WSEG, "2024-05-06", "2024-05-07"),
-                ("003", WSEG, "2024-09-10", "2024-12-25"),
-                ("003", WSEG, "2024-09-10", "2025-09-30"),
-                ("003", WSEG, "2024-12-01", "2024-12-25"),
-                ("003", WSEG, "2024-12-01", "2024-12-31"),
+                ("002", WSEG, "2024-05-06", "2024-05-07"),
+                ("002", WSEG, "2024-09-10", "2024-12-25"),
+                ("002", WSEG, "2024-09-10", "2025-09-30"),
+                ("002", WSEG, "2024-12-01", "2024-12-25"),
+                ("002", WSEG, "2024-12-01", "2024-12-31"),
             ],
             marks=pytest.mark.freeze_time(datetime(2025, 1, 10, 12, 0, tzinfo=VIENNA)),
         ),
@@ -485,21 +484,20 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
 @pytest.mark.parametrize(
     ("entry_options", "expected"),
     [
-        # All contracts of a meter point, each limited to its own time range, the last day only once.
+        # All data of the meter points, requested with the contract account of the active contract.
         pytest.param(
             {CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: True},
             [
                 ("001", "", "2023-10-18", "2026-06-27"),
                 ("001", "", "2026-05-01", "2026-05-31"),
                 ("001", "", "2026-06-27", "2026-06-27"),
-                ("002", "", "2026-06-17", "2026-06-27"),
+                ("002", "", "2023-10-18", "2026-06-27"),
+                ("002", "", "2026-05-01", "2026-05-31"),
                 ("002", "", "2026-06-27", "2026-06-27"),
-                ("003", "", "2023-10-18", "2026-06-16"),
-                ("003", "", "2026-05-01", "2026-05-31"),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
-        # Without the data of inactive contract accounts only the active contracts.
+        # Without the data of inactive contract accounts only the days of the active contracts.
         pytest.param(
             {CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: False},
             [
@@ -511,9 +509,9 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
-        # Contract change within the previous month: both contracts request their part of the month.
+        # Contract change within the previous month: only the part of the month of the active contract.
         pytest.param(
-            {CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: True},
+            {CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: False},
             [
                 ("001", "", "2023-10-18", "2026-06-27"),
                 ("001", "", "2026-06-01", "2026-06-27"),
@@ -521,8 +519,6 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
-                ("003", "", "2023-10-18", "2026-06-16"),
-                ("003", "", "2026-06-01", "2026-06-16"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 7, 5, 12, 0, tzinfo=VIENNA)),
         ),
@@ -532,23 +528,21 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
             [
                 ("001", "", "2023-10-18", "2026-06-27"),
                 ("001", "", "2026-06-27", "2026-06-27"),
-                ("002", "", "2026-06-17", "2026-06-27"),
+                ("002", "", "2023-10-18", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
-                ("003", "", "2023-10-18", "2026-06-16"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 9, 1, 12, 0, tzinfo=VIENNA)),
         ),
-        # Meter points without an active contract, contract account 004 has no profile data.
+        # Inactive meter points use the contract account of their last contract.
         pytest.param(
             {CONF_SHOW_INACTIVE_METER_POINTS: True, CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: True},
             [
                 ("001", "", "2023-10-18", "2026-06-27"),
                 ("001", "", "2026-05-01", "2026-05-31"),
                 ("001", "", "2026-06-27", "2026-06-27"),
-                ("002", "", "2026-06-17", "2026-06-27"),
+                ("002", "", "2023-10-18", "2026-06-27"),
+                ("002", "", "2026-05-01", "2026-05-31"),
                 ("002", "", "2026-06-27", "2026-06-27"),
-                ("003", "", "2023-10-18", "2026-06-16"),
-                ("003", "", "2026-05-01", "2026-05-31"),
                 ("005", "", "2026-05-16", "2026-05-31"),
                 ("005", "", "2026-05-16", "2026-06-10"),
                 ("005", "", "2026-06-10", "2026-06-10"),
@@ -584,21 +578,25 @@ async def test_meter_point_profile_request_time_ranges(
 
 
 @pytest.mark.parametrize(
+    "entry_options",
+    [{CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: False}],
+    ids=["active_contracts_only"],
+)
+@pytest.mark.parametrize(
     ("changes", "expected"),
     [
         # Moved in after the last day with data.
-        ({"moveInDate": "2026-07-01"}, []),
-        # Without move-in and move-out date the whole time range of the meter point.
+        ({"moveinDate": "2026-07-01T00:00:00"}, []),
+        # Moved in within the time range with data.
         (
-            {"moveInDate": None, "moveOutDate": None},
+            {"moveinDate": "2026-06-01T00:00:00"},
             [
-                ("001", "", "2023-10-18", "2026-06-27"),
-                ("001", "", "2026-05-01", "2026-05-31"),
+                ("001", "", "2026-06-01", "2026-06-27"),
                 ("001", "", "2026-06-27", "2026-06-27"),
             ],
         ),
     ],
-    ids=["move_in_after_data", "no_move_dates"],
+    ids=["move_in_after_data", "move_in_within_data"],
 )
 async def test_meter_point_profile_request_time_ranges_of_contract(
     hass: HomeAssistant,
@@ -607,13 +605,11 @@ async def test_meter_point_profile_request_time_ranges_of_contract(
     changes: dict[str, Any],
     expected: list[ProfileRequestKey],
 ) -> None:
-    """Test that the L1 profile requests are limited to the move-in and move-out date of the contract."""
+    """Test that the L1 profile requests are limited to the contract without the data of inactive contracts."""
     fake_api.allow_unknown_profile_requests = True
     fake_api.register_auth_request()
     fake_api.register_requests(
-        contract_accounts={
-            "001": _contract_account_with(fake_api.account.contract_accounts["001"], MPAN_1, changes),
-        },
+        pod_details={MPAN_1: _pod_detail_with_contract(fake_api.account.pod_details[MPAN_1], changes)},
     )
 
     await setup_integration(hass, mock_config_entry)
@@ -622,6 +618,47 @@ async def test_meter_point_profile_request_time_ranges_of_contract(
         sorted(key for key in profile_request_keys(fake_api.aioclient_mock) if key[0] == "001" and not key[1])
         == expected
     )
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_meter_point_without_profile_data(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that a meter point without a time range with profile data requests no L1 profiles."""
+    pod_detail: dict[str, Any] = {
+        key: value for key, value in fake_api.account.pod_details[MPAN_1].items() if key != "availableTimeRange"
+    }
+    fake_api.allow_unknown_profile_requests = True
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={MPAN_1: pod_detail})
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert not [key for key in profile_request_keys(fake_api.aioclient_mock) if key[0] == "001" and not key[1]]
+    assert _state(hass, PROFILE_DATA_AVAILABLE_TO_ENTITY_ID) == STATE_UNKNOWN
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_meter_point_with_other_synth_profile_skipped(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that a meter point that is neither a household nor a photovoltaic system is skipped."""
+    fake_api.allow_unknown_profile_requests = True
+    fake_api.register_auth_request()
+    fake_api.register_requests(
+        pod_details={
+            HOUSEHOLD_METER_POINT: fake_api.account.pod_details[HOUSEHOLD_METER_POINT] | {"synthProfile": "Gewerbe"},
+        },
+    )
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert hass.states.get(SUPPLIER_ENTITY_ID) is None
+    assert hass.states.get(TOTAL_EXPORT_ENTITY_ID) is not None
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
@@ -644,6 +681,27 @@ async def test_integer_profile_values(
         float(_state(hass, ENERGY_COMMUNITY_EXPORT_ENTITY_ID))
         + float(_state(hass, OTHER_ENERGY_COMMUNITY_EXPORT_ENTITY_ID)),
     )
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_energy_community_profile_type_of_several_sections(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that a profile type listed once per section is requested once, so its values are counted once."""
+    pod_detail: dict[str, Any] = deepcopy(fake_api.account.pod_details[MPAN_1])
+
+    # The portal lists the profile types again for a second section with data.
+    for timeslice in pod_detail["energyCommunityData"]["timeslices"]:
+        timeslice["profiles"] += deepcopy(timeslice["profiles"])
+
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={MPAN_1: pod_detail})
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert _state(hass, ENERGY_COMMUNITY_EXPORT_ENTITY_ID) == "600.0"
 
 
 async def test_energy_community_without_consent(
@@ -709,7 +767,7 @@ async def test_authentication_error_starts_reauth(
     fake_api.aioclient_mock.clear_requests()
     fake_api.register_dashboard_request(status=HTTPStatus.UNAUTHORIZED)
     fake_api.register_consents_request(status=HTTPStatus.UNAUTHORIZED)
-    fake_api.register_auth_request(status=HTTPStatus.UNAUTHORIZED)
+    fake_api.register_auth_request(credentials_rejected=True)
 
     await next_update(hass, freezer)
 
@@ -907,7 +965,7 @@ async def test_frequent_updates_full_update_across_dst_change(
     _register_full_update(fake_api)
     await next_update(hass, freezer, interval=timedelta(hours=3, minutes=30))
 
-    assert _contract_account_requested(fake_api.aioclient_mock)
+    assert _pod_detail_requested(fake_api.aioclient_mock)
 
 
 # The four updates end on the same day, the responses only contain the consumption profiles of this day.
@@ -944,102 +1002,41 @@ async def test_missing_consent_logged_once(
 
 
 @pytest.mark.usefixtures("mock_portal")
-async def test_meter_point_without_active_contract_logged_once(
+async def test_inactive_meter_point_logged_once(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     fake_api: FakeNetzOOEeServiceAPI,
     freezer: FrozenDateTimeFactory,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    """Test that a meter point without an active contract is logged once, and again after it was active again."""
+    """Test that an inactive meter point is logged once, and again after it was active again."""
 
     def warnings() -> int:
-        """Return the number of logged warnings for the meter point."""
-        # The meter point number is not logged, the inactive meter point is the only one with two contracts.
-        return sum(
-            "Skipping 2 contract(s) because no active contract for a meter point" in record.getMessage()
-            for record in caplog.records
-        )
+        """Return the number of logged warnings for the two inactive meter points."""
+        # The meter point number is not logged, so the warnings of both inactive meter points are counted.
+        return sum("Skipping an inactive meter point" in record.getMessage() for record in caplog.records)
 
     with caplog.at_level(logging.WARNING, logger="custom_components.netzooe_eservice.coordinator"):
         await setup_integration(hass, mock_config_entry)
 
-        assert warnings() == 1
+        assert warnings() == INACTIVE_METER_POINTS
 
         _register_full_update(fake_api)
         await next_update(hass, freezer)
 
-        assert _contract_account_requested(fake_api.aioclient_mock)
-        assert warnings() == 1
+        assert _pod_detail_requested(fake_api.aioclient_mock)
+        assert warnings() == INACTIVE_METER_POINTS
 
         _register_full_update(
             fake_api,
-            contract_accounts={
-                "004": _contract_account_with(
-                    fake_api.account.contract_accounts["004"], INACTIVE_METER_POINT, {"active": True}
-                ),
-            },
+            pod_details={INACTIVE_METER_POINT: fake_api.account.pod_details[INACTIVE_METER_POINT] | {"active": True}},
         )
         await next_update(hass, freezer)
-        logged: int = warnings()
-        assert logged == 1
+        assert warnings() == INACTIVE_METER_POINTS
 
         _register_full_update(fake_api)
         await next_update(hass, freezer)
-        assert warnings() == logged + 1
-
-
-@pytest.mark.parametrize(
-    "entry_options",
-    [{CONF_SHOW_INACTIVE_METER_POINTS: True}],
-    ids=["inactive_meter_points"],
-)
-@pytest.mark.parametrize(
-    ("changes", "supplier"),
-    [
-        ({"moveOutDate": "2026-06-20"}, "EP Energie Plus GmbH"),
-        ({"moveOutDate": "2026-06-10"}, "easy green energy GmbH & Co KG"),
-        # No move-out date: the other contract.
-        ({"moveOutDate": None}, "easy green energy GmbH & Co KG"),
-        # Same day: the contract that started last, not the one that the portal returns first.
-        ({"moveOutDate": "2026-06-16"}, "EP Energie Plus GmbH"),
-        ({"moveOutDate": "2026-06-16", "moveInDate": "2019-01-01"}, "easy green energy GmbH & Co KG"),
-        # Same start: the contract with the higher contract account number.
-        ({"moveOutDate": "2026-06-16", "moveInDate": "2020-06-08"}, "easy green energy GmbH & Co KG"),
-    ],
-    ids=[
-        "later_move_out",
-        "earlier_move_out",
-        "no_move_out",
-        "same_day_later_move_in",
-        "same_day_earlier_move_in",
-        "same_move_in_higher_account_number",
-    ],
-)
-async def test_inactive_meter_point_uses_most_recently_ended_contract(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    fake_api: FakeNetzOOEeServiceAPI,
-    changes: dict[str, Any],
-    supplier: str,
-) -> None:
-    """Test that a meter point without an active contract uses the contract that ended last."""
-    # Other contract dates request other time ranges of the L1 profiles than the ones in the responses.
-    fake_api.allow_unknown_profile_requests = True
-    # Both contracts of the meter point have ended, the one of contract account 003 on 2026-06-16.
-    # The portal returns contract account 002 before 003.
-    contract_account: dict[str, Any] = _contract_account_with(
-        fake_api.account.contract_accounts["002"],
-        "AT0000000000000000000000011111112",
-        {"active": False} | changes,
-    )
-
-    fake_api.register_auth_request()
-    fake_api.register_requests(contract_accounts={"002": contract_account})
-
-    await setup_integration(hass, mock_config_entry)
-
-    assert _state(hass, SUPPLIER_ENTITY_ID) == supplier
+        assert warnings() == INACTIVE_METER_POINTS + 1
 
 
 @pytest.mark.parametrize(
@@ -1048,10 +1045,10 @@ async def test_inactive_meter_point_uses_most_recently_ended_contract(
         (
             {CONF_SHOW_INACTIVE_METER_POINTS: True, CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: False},
             {
-                # Active contract: only its own energy communities.
+                # Active contract: only the days since its start.
                 "11111112_cc100087_energy_community_import_l3": "10.0",
-                # No active contract: only the most recently ended contract (005), so the energy community of the
-                # older contract (004) is not shown.
+                # Inactive meter point: only the days of its last contract, so the energy community that ended
+                # before it is not shown.
                 "11111113_cc100087_energy_community_import_l3": "20.0",
                 "11111113_rc103550_energy_community_import_l3": None,
                 "11111113_energy_community_import_l3": "20.0",
@@ -1060,9 +1057,9 @@ async def test_inactive_meter_point_uses_most_recently_ended_contract(
         (
             {CONF_SHOW_INACTIVE_METER_POINTS: True, CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: True},
             {
-                # Active contract: also the energy communities of the ended contract (003).
+                # Active contract: also the days of the ended contract.
                 "11111112_cc100087_energy_community_import_l3": "610.0",
-                # No active contract: all ended contracts.
+                # Inactive meter point: all days of the meter point.
                 "11111113_cc100087_energy_community_import_l3": "20.0",
                 "11111113_rc103550_energy_community_import_l3": "10.0",
                 "11111113_energy_community_import_l3": "30.0",
@@ -1076,9 +1073,9 @@ async def test_energy_community_data_of_inactive_contract_accounts(
     hass: HomeAssistant,
     expected: dict[str, str | None],
 ) -> None:
-    """Test that ended contracts are only included if the data of inactive contract accounts is included.
+    """Test that the days of ended contracts are only included if the data of inactive contract accounts is included.
 
-    This also applies to a meter point without an active contract, which uses the most recently ended contract.
+    This also applies to an inactive meter point, which uses its last contract.
     """
     states: dict[str, str | None] = {}
 

@@ -1,28 +1,146 @@
 {
-  "contractAccounts": [
+  "businessPartners": [
     {
-      "contractAccountNumber": "001",
-      "businessPartnerNumber": "100"
-    },
-    {
-      "contractAccountNumber": "002",
-      "businessPartnerNumber": "100"
-    },
-    {
-      "contractAccountNumber": "003",
-      "businessPartnerNumber": "100"
-    },
-    {
-      "contractAccountNumber": "004",
-      "businessPartnerNumber": "100"
-    },
-    {
-      "contractAccountNumber": "005",
-      "businessPartnerNumber": "100"
-    },
-    {
-      "contractAccountNumber": "006",
-      "businessPartnerNumber": "100"
+      "type": "PERSON",
+      "businessPartnerNumber": "200",
+      "entity": {
+        "type": "PERSON",
+        "address": {
+          "street": "Musterstraße",
+          "housenumber": "1",
+          "postcode": "4020",
+          "city": "Linz",
+          "country": "AT"
+        },
+        "landline": {
+          "number": "+0000000000000",
+          "country": "AUSTRIA"
+        },
+        "mobile": {
+          "number": "+0000000000000",
+          "country": "AUSTRIA"
+        },
+        "firstname": "Max",
+        "lastname": "Mustermann",
+        "dateOfBirth": "2026-01-01",
+        "fullname": "Max Mustermann"
+      },
+      "mobileMissing": true,
+      "mobileVerified": false,
+      "ecommunicationActive": true,
+      "ecommunicationInactive": false,
+      "ecommunicationStatus": "ACTIVE",
+      "email": "max.mustermann@example.com"
     }
-  ]
+  ],
+  "podList": [
+    {
+      "address": {
+        "street": "Musterstraße",
+        "housenumber": "1",
+        "postcode": "4020",
+        "city": "Linz",
+        "country": "AT"
+      },
+      "pod": "AT0000000000000000000000011111111",
+      "partnerId": "200",
+      "displayName": null,
+      "podDescription": "Photovoltaik",
+      "moveoutDate": "9999-12-31T00:00:00",
+      "moveinDate": "2023-10-05T00:00:00",
+      "generation": true,
+      "branch": "STROM",
+      "podActive": true,
+      "scaletype": "Gem.Erz. / Erzeugung",
+      "premiseId": "4000000001",
+      "activeContractId": "500000001"
+    },
+    {
+      "address": {
+        "street": "Musterstraße",
+        "housenumber": "1",
+        "postcode": "4020",
+        "city": "Linz",
+        "country": "AT"
+      },
+      "pod": "AT0000000000000000000000011111112",
+      "partnerId": "200",
+      "displayName": null,
+      "podDescription": "Haushalt",
+      "moveoutDate": "9999-12-31T00:00:00",
+      "moveinDate": "2020-06-08T00:00:00",
+      "generation": false,
+      "branch": "STROM",
+      "podActive": true,
+      "scaletype": "EEG 7ngem",
+      "premiseId": "4000000001",
+      "activeContractId": "500000002"
+    },
+    {
+      "address": {
+        "street": "Musterstraße",
+        "housenumber": "1",
+        "postcode": "4020",
+        "city": "Linz",
+        "country": "AT"
+      },
+      "pod": "AT0000000000000000000000011111113",
+      "partnerId": "200",
+      "displayName": null,
+      "podDescription": "Haushalt",
+      "moveoutDate": "2026-06-10T00:00:00",
+      "moveinDate": "2021-03-01T00:00:00",
+      "generation": false,
+      "branch": "STROM",
+      "podActive": false,
+      "scaletype": "EEG 7ngem",
+      "premiseId": "4000000001",
+      "activeContractId": ""
+    },
+    {
+      "address": {
+        "street": "Musterstraße",
+        "housenumber": "1",
+        "postcode": "4020",
+        "city": "Linz",
+        "country": "AT"
+      },
+      "pod": "AT0000000000000000000000011111114",
+      "partnerId": "200",
+      "displayName": null,
+      "podDescription": "Photovoltaik",
+      "moveoutDate": "2026-06-01T00:00:00",
+      "moveinDate": "2025-01-01T00:00:00",
+      "generation": true,
+      "branch": "STROM",
+      "podActive": false,
+      "scaletype": "Gem.Erz. / Erzeugung",
+      "premiseId": "4000000001",
+      "activeContractId": ""
+    },
+    {
+      "address": {
+        "street": "Musterstraße",
+        "housenumber": "1",
+        "postcode": "4020",
+        "city": "Linz",
+        "country": "AT"
+      },
+      "pod": "AT0000000000000000000000022222222",
+      "partnerId": "200",
+      "displayName": null,
+      "podDescription": "Gas",
+      "moveoutDate": "9999-12-31T00:00:00",
+      "moveinDate": "2020-06-08T00:00:00",
+      "generation": false,
+      "branch": "GAS",
+      "podActive": true,
+      "scaletype": "",
+      "premiseId": "4000000001",
+      "activeContractId": "500000009"
+    }
+  ],
+  "totalNumberOfPods": 5,
+  "totalNumberOfStromPods": 4,
+  "displaySearch": false
 }

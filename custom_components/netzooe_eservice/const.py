@@ -12,7 +12,7 @@ from typing import Final
 from homeassistant.const import CONF_PASSWORD
 from homeassistant.const import CONF_USERNAME
 from homeassistant.const import Platform
-from netzooe_eservice_api.constants import ConsentsStatus
+from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import SynthProfile
 
 CONFIG_ENTRY_VERSION: Final[int] = 1
@@ -43,6 +43,14 @@ class DeviceType(Enum):
     ENERGY_COMMUNITY_EXPORT = "ENERGY_COMMUNITY_EXPORT"
     HOUSEHOLD = "HOUSEHOLD"
     PHOTOVOLTAICS = "PHOTOVOLTAICS"
+
+
+class TrendType(Enum):
+    """Consumption trends of a meter point."""
+
+    # The last 30 days.
+    DAILY = "DAILY"
+    YEARLY = "YEARLY"
 
 
 PLATFORMS: Final[list[Platform]] = [
@@ -85,9 +93,12 @@ TO_REDACT: Final[set[str]] = {
     "deviceName",
     "energyCommunityId",
     "energyCommunityName",
+    "equipmentnumber",
     "meterNumber",
     "meternumber",
     "meterPointAdministrationNumber",
+    "pod",
+    "registernumber",
     "title",
     "unique_id",
 }
@@ -99,4 +110,4 @@ ENERGY_COMMUNITY_OWN_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OWN_COVERAGE"
 ENERGY_COMMUNITY_CONSUMPTION: Final[str] = "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR"
 ENERGY_COMMUNITY_GENERATION: Final[str] = "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR"
 ENERGY_COMMUNITY_OVER_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR"
-STATUS_OPTIONS: Final[list[str]] = [status.value.lower() for status in ConsentsStatus]
+STATUS_OPTIONS: Final[list[str]] = [status.value.lower() for status in ConsentStatus]

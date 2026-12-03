@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 from typing import Any
 from unittest.mock import AsyncMock
@@ -26,6 +27,10 @@ from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_CO
 from custom_components.netzooe_eservice.const import DOMAIN
 from tests import setup_integration
 from tests.const import API_URL
+from tests.const import LOGIN_ACTION_URL
+from tests.const import LOGIN_OIDC_URL
+from tests.const import LOGIN_PAGE
+from tests.const import LOGIN_REDIRECT_URL
 from tests.const import PROFILE_URL
 from tests.const import ProfileRequestKey
 
@@ -62,30 +67,27 @@ def profile_request_keys(aioclient_mock: AiohttpClientMocker) -> list[ProfileReq
 class PortalAccount:
     """Responses of the eService portal for an account.
 
-    Each response is a JSON file in `tests/fixtures/<account>/` at the path of its request URL. The name of a
-    consumption profile is the contract account number, the energy community ID (missing for an L1 profile) and the
-    first and last day of the request.
+    Each response is a JSON file in `tests/fixtures/<account>/` at the path of its request URL. The name of the
+    details of a point of delivery is its meter point number. The name of a consumption profile is the contract
+    account number, the energy community ID (missing for an L1 profile) and the first and last day of the request.
     """
 
     consents: list[dict[str, Any]]
     dashboard: dict[str, Any]
-    contract_accounts: dict[str, dict[str, Any]]
+    pod_details: dict[str, dict[str, Any]]
     profile_responses: dict[ProfileRequestKey, list[dict[str, Any]]]
 
     @classmethod
     def load(cls, name: str, /) -> PortalAccount:
         """Load the responses of the account in `tests/fixtures/<name>/`."""
-        dashboard: dict[str, Any] = load_json_object_fixture(f"{name}/dashboard.json")
         profiles: str = f"{name}/consumptions/profile/active"
 
         return cls(
             consents=cls._load_json_list_fixture(f"{name}/consents.json"),
-            dashboard=dashboard,
-            contract_accounts={
-                account["contractAccountNumber"]: load_json_object_fixture(
-                    f"{name}/contract-accounts/{account['businessPartnerNumber']}/{account['contractAccountNumber']}.json",
-                )
-                for account in dashboard["contractAccounts"]
+            dashboard=load_json_object_fixture(f"{name}/dashboard.json"),
+            pod_details={
+                path.stem: load_json_object_fixture(f"{name}/dashboard/podDetail/{path.name}")
+                for path in sorted(get_fixture_path(f"{name}/dashboard/podDetail").glob("*.json"))
             },
             profile_responses={
                 cls._profile_request_key(path): cls._load_json_list_fixture(f"{profiles}/{path.name}")
@@ -119,9 +121,25 @@ class FakeNetzOOEeServiceAPI:
         self.allow_unknown_profile_requests: bool = False
         self.unknown_profile_requests: list[ProfileRequestKey] = []
 
-    def register_auth_request(self, /, *, status: int = 200, exc: Exception | None = None) -> None:
-        """Register the login request."""
-        self.aioclient_mock.post(f"{API_URL}/j_security_check", status=status, exc=exc)
+    def register_auth_request(self, /, *, credentials_rejected: bool = False, exc: Exception | None = None) -> None:
+        """Register the requests of the login with the login form of the login server.
+
+        ``credentials_rejected`` shows the login page again instead of the redirect with the authorization code,
+        ``exc`` is raised when the credentials are sent.
+        """
+        self.aioclient_mock.get(f"{LOGIN_OIDC_URL}/auth", text=LOGIN_PAGE)
+
+        if credentials_rejected:
+            self.aioclient_mock.post(LOGIN_ACTION_URL, text=LOGIN_PAGE, exc=exc)
+        else:
+            self.aioclient_mock.post(
+                LOGIN_ACTION_URL,
+                status=HTTPStatus.FOUND,
+                headers={"Location": LOGIN_REDIRECT_URL},
+                exc=exc,
+            )
+
+        self.aioclient_mock.post(f"{LOGIN_OIDC_URL}/token", json={"access_token": "mocked-access-token"})
 
     def register_session_request(self) -> None:
         """Register the session request."""
@@ -150,18 +168,18 @@ class FakeNetzOOEeServiceAPI:
         /,
         *,
         consents: list[dict[str, Any]] | None = None,
-        contract_accounts: dict[str, dict[str, Any]] | None = None,
+        pod_details: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         """Register all requests of a full update except the login.
 
-        ``contract_accounts`` replaces the data of the given contract account numbers.
+        ``pod_details`` replaces the details of the given meter points.
         """
         self.register_session_request()
         self.register_consents_request(consents=consents)
         self.register_dashboard_request()
 
-        for number, data in (self.account.contract_accounts | (contract_accounts or {})).items():
-            self.aioclient_mock.get(f"{API_URL}/v1.0/contract-accounts/100/{number}", json=data)
+        for mpan, data in (self.account.pod_details | (pod_details or {})).items():
+            self.aioclient_mock.get(f"{API_URL}/v1.0/dashboard/podDetail/{mpan}", json=data)
 
         self.aioclient_mock.post(PROFILE_URL, side_effect=self.profile_data_side_effect)
 
@@ -173,14 +191,21 @@ class FakeNetzOOEeServiceAPI:
     ) -> AiohttpClientMockResponse:
         """Return the consumption profile of the request, or no values for an unknown request.
 
-        Unknown requests are recorded, the `fake_api` fixture fails the test if there are any.
+        Like the portal, the items of each requested profile type are returned, a type requested twice returns them
+        twice. Unknown requests are recorded, the `fake_api` fixture fails the test if there are any.
         """
         key: ProfileRequestKey = profile_request_key(data)
 
         if key not in self.profile_responses:
             self.unknown_profile_requests.append(key)
 
-        return AiohttpClientMockResponse(method, url=url, json=self.profile_responses.get(key, []))
+        items: list[dict[str, Any]] = self.profile_responses.get(key, [])
+
+        return AiohttpClientMockResponse(
+            method,
+            url=url,
+            json=[item for pod in data["pods"] for item in items if item["type"] == pod["type"]],
+        )
 
 
 @pytest.fixture(autouse=True)

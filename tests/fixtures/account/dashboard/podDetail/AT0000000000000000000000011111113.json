@@ -1,0 +1,392 @@
+{
+  "address": {
+    "street": "Musterstraße",
+    "housenumber": "1",
+    "postcode": "4020",
+    "city": "Linz",
+    "country": "AT"
+  },
+  "meterPointAdministrationNumber": "AT0000000000000000000000011111113",
+  "meterPointAdministrationNumberHelp": "Hilfetext",
+  "description": "Haushalt",
+  "active": false,
+  "scaleType": "EEG 7ngem",
+  "businessPartnerNumber": "200",
+  "actualMeter": "5000000",
+  "spanningMoveOutDate": "2026-06-10T00:00:00",
+  "spanningMoveInDate": "2021-03-01T00:00:00",
+  "generation": false,
+  "branch": "STROM",
+  "synthProfile": "Haushalt",
+  "permittedPower": 0.0,
+  "supplier": {
+    "id": "AT110191",
+    "name": "EP Energie Plus GmbH"
+  },
+  "station": "00000",
+  "stationHelp": "Hilfetext",
+  "subStation": "0000000000",
+  "subStationHelp": "Hilfetext",
+  "suppSmartType": "SMART_METER",
+  "smartMeterTypeName": "Smart Meter",
+  "smartMeterTypeHelp": "Hilfetext",
+  "suppGranularity": "QUARTER_OF_AN_HOUR",
+  "meterRdGranularity": "QUARTER_OF_AN_HOUR",
+  "contracts": [
+    {
+      "contractNumber": "500000004",
+      "active": false,
+      "moveinDate": "2026-05-16T00:00:00",
+      "moveoutDate": "2026-06-10T00:00:00",
+      "pod": "AT0000000000000000000000011111113",
+      "contractAccount": {
+        "contractAccountNumber": "005",
+        "bankAccountIn": {},
+        "bankAccountOut": {},
+        "billingPartyDist": false,
+        "active": false,
+        "installmentAgreement": [
+          {
+            "id": "000000000000",
+            "beginDate": "2026-01-01",
+            "endDate": "2026-01-01",
+            "status": "AUTHORIZATION",
+            "cycle": "MONTHLY",
+            "currentAmount": 0.0,
+            "minAmount": 0.0,
+            "maxAmount": 0.0,
+            "changeable": false
+          }
+        ]
+      },
+      "lastReadings": {
+        "newReadingPossible": false
+      },
+      "lastReadingsResult": {
+        "values": [
+          {
+            "meternumber": "5000000",
+            "equipmentnumber": "00000000",
+            "registernumber": "000",
+            "integerPlaces": 0,
+            "decimalPlaces": 0,
+            "referenceNumber": "1.8.1",
+            "caloricValue": 0.0,
+            "additionalValue": 0.0,
+            "oldResult": {
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "plausible": false,
+              "readingValue": 0.0
+            },
+            "newResult": {
+              "timestamp": "2026-06-10T00:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "plausible": false,
+              "readingValue": 1500.0
+            },
+            "calculatedConsumption": 0.0,
+            "unitForCalculatedConsumption": "KW",
+            "relevantConsumption": 0.0,
+            "monthlyPeakReading": true
+          },
+          {
+            "meternumber": "5000000",
+            "equipmentnumber": "00000000",
+            "registernumber": "000",
+            "integerPlaces": 0,
+            "decimalPlaces": 0,
+            "referenceNumber": "1.6.0",
+            "caloricValue": 0.0,
+            "additionalValue": 0.0,
+            "oldResult": {
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "plausible": false,
+              "readingValue": 0.0
+            },
+            "newResult": {
+              "timestamp": "2026-06-01T00:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "plausible": false,
+              "readingValue": 2.5
+            },
+            "calculatedConsumption": 0.0,
+            "unitForCalculatedConsumption": "KW",
+            "relevantConsumption": 0.0,
+            "monthlyPeakReading": true
+          }
+        ],
+        "newReadingPossible": false
+      },
+      "monthlyPeakReadings": {
+        "values": [
+          {
+            "meternumber": "5000000",
+            "equipmentnumber": "00000000",
+            "registernumber": "000",
+            "integerPlaces": 0,
+            "decimalPlaces": 0,
+            "referenceNumber": "0.0.0",
+            "status": "CLOSED",
+            "caloricValue": 0.0,
+            "additionalValue": 0.0,
+            "oldResult": {
+              "timestamp": "2026-01-01T00:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 0.0
+            },
+            "newResult": {
+              "timestamp": "2026-01-01T00:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 0.0
+            },
+            "calculatedConsumption": 0.0,
+            "unitForCalculatedConsumption": "kW",
+            "relevantConsumption": 0.0,
+            "monthlyPeakReading": true
+          },
+          {
+            "meternumber": "5000000",
+            "equipmentnumber": "00000000",
+            "registernumber": "000",
+            "integerPlaces": 0,
+            "decimalPlaces": 0,
+            "referenceNumber": "0.0.0",
+            "status": "CLOSED",
+            "caloricValue": 0.0,
+            "additionalValue": 0.0,
+            "oldResult": {
+              "timestamp": "2026-01-01T00:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 0.0
+            },
+            "newResult": {
+              "timestamp": "2026-01-01T00:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 0.0
+            },
+            "calculatedConsumption": 0.0,
+            "unitForCalculatedConsumption": "kW",
+            "relevantConsumption": 0.0,
+            "monthlyPeakReading": true
+          }
+        ],
+        "newReadingPossible": false
+      },
+      "readingsHistory": {
+        "calculatedConsumptionSum": 0.0,
+        "relevantConsumptionSum": 0.0,
+        "relevantConsumptionUnit": "",
+        "maxConsumptionPerDay": 0.0,
+        "readingsPerMeter": {
+          "5000000": [
+            {
+              "meternumber": "5000000",
+              "from": "2026-01-01T00:00:00",
+              "to": "2026-01-01T00:00:00",
+              "nrOfDays": 0,
+              "conversionFactor": 0.0,
+              "relevantConsumptionUnit": "",
+              "oldType": "N",
+              "newType": "N",
+              "registers": [
+                {
+                  "registernumber": "000",
+                  "oldReading": 0.0,
+                  "oldType": "N",
+                  "newReading": 0.0,
+                  "newType": "N"
+                }
+              ],
+              "consumptionPerDay": 0.0,
+              "calculatedConsumption": 0.0,
+              "caloricValue": 0.0,
+              "relevantConsumption": 0.0,
+              "oldValue": 0.0,
+              "newValue": 0.0
+            },
+            {
+              "meternumber": "5000000",
+              "from": "2026-01-01T00:00:00",
+              "to": "2026-01-01T00:00:00",
+              "nrOfDays": 0,
+              "conversionFactor": 0.0,
+              "relevantConsumptionUnit": "",
+              "oldType": "N",
+              "newType": "N",
+              "registers": [
+                {
+                  "registernumber": "000",
+                  "oldReading": 0.0,
+                  "oldType": "N",
+                  "newReading": 0.0,
+                  "newType": "N"
+                }
+              ],
+              "consumptionPerDay": 0.0,
+              "calculatedConsumption": 0.0,
+              "caloricValue": 0.0,
+              "relevantConsumption": 0.0,
+              "oldValue": 0.0,
+              "newValue": 0.0
+            }
+          ]
+        }
+      },
+      "newReadingPossible": false
+    }
+  ],
+  "consumptions": [
+    {
+      "from": "2026-01-01",
+      "to": "2026-01-01",
+      "value": 0,
+      "nrOfDays": 0,
+      "consumptionPerDay": 0.0
+    },
+    {
+      "from": "2026-01-01",
+      "to": "2026-01-01",
+      "value": 0,
+      "nrOfDays": 0,
+      "consumptionPerDay": 0.0
+    }
+  ],
+  "profiles": [
+    {
+      "from": "2026-05-16",
+      "to": "2026-06-10",
+      "granularity": "QUARTER_OF_AN_HOUR",
+      "profileType": "ACTIVE_CURRENT"
+    }
+  ],
+  "trends": [
+    {
+      "consumptionOld": {
+        "sum": 0.0,
+        "perDay": 0.0,
+        "days": 0,
+        "from": "2026-06-28T17:11:06.851202621",
+        "to": "2026-06-29T17:11:06.851203478"
+      },
+      "consumptionNew": {
+        "sum": 0.0,
+        "perDay": 0.0,
+        "days": 0,
+        "from": "2026-06-28T17:11:06.85120513",
+        "to": "2026-06-29T17:11:06.851205241"
+      },
+      "unit": "KWH",
+      "pod": "AT0000000000000000000000011111113",
+      "type": "DAILY"
+    },
+    {
+      "consumptionOld": {
+        "sum": 0.0,
+        "perDay": 0.0,
+        "days": 0,
+        "from": "2026-06-28T17:11:06.851202621",
+        "to": "2026-06-29T17:11:06.851203478"
+      },
+      "consumptionNew": {
+        "sum": 0.0,
+        "perDay": 0.0,
+        "days": 0,
+        "from": "2026-06-28T17:11:06.85120513",
+        "to": "2026-06-29T17:11:06.851205241"
+      },
+      "unit": "KWH",
+      "pod": "AT0000000000000000000000011111113",
+      "type": "YEARLY"
+    }
+  ],
+  "energyCommunityData": {
+    "status": "HISTORICAL",
+    "timeslices": [
+      {
+        "energyCommunityId": "ATCC9999DYNAMCC100087000000000002",
+        "energyCommunityName": "7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom",
+        "from": "2026-05-16",
+        "to": "2026-06-10",
+        "status": "ACTIVE",
+        "statusText": "Aktiv",
+        "profiles": [
+          {
+            "from": "2026-05-16",
+            "to": "2026-06-10",
+            "granularity": "QUARTER_OF_AN_HOUR",
+            "profileType": "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR"
+          },
+          {
+            "from": "2026-05-16",
+            "to": "2026-06-10",
+            "granularity": "QUARTER_OF_AN_HOUR",
+            "profileType": "ENERGY_COMMUNITY_OWN_COVERAGE"
+          }
+        ],
+        "profileDataAvailableFrom": "2026-05-16",
+        "profileDataAvailableTo": "2026-06-10"
+      },
+      {
+        "energyCommunityId": "AT00300000000RC103550000000985681",
+        "energyCommunityName": "EEG Oberösterreich RID-11",
+        "from": "2026-03-01",
+        "to": "2026-05-15",
+        "status": "ACTIVE",
+        "statusText": "Aktiv",
+        "profiles": [
+          {
+            "from": "2026-03-01",
+            "to": "2026-05-15",
+            "granularity": "QUARTER_OF_AN_HOUR",
+            "profileType": "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR"
+          },
+          {
+            "from": "2026-03-01",
+            "to": "2026-05-15",
+            "granularity": "QUARTER_OF_AN_HOUR",
+            "profileType": "ENERGY_COMMUNITY_OWN_COVERAGE"
+          }
+        ],
+        "profileDataAvailableFrom": "2026-03-01",
+        "profileDataAvailableTo": "2026-05-15"
+      }
+    ],
+    "energyCommunityActive": true
+  },
+  "snapStatus": "NONE",
+  "trafficLightColor": "GREEN",
+  "trafficLightReason": "NONE",
+  "amisMeter": true,
+  "nonSmart": false,
+  "smartMeterActive": true,
+  "loadProfileActive": false,
+  "availableProfileTypes": [
+    "ACTIVE_CURRENT"
+  ],
+  "availableTimeRange": {
+    "from": "2026-05-16",
+    "to": "2026-06-10"
+  },
+  "minimumDate": "2026-05-16",
+  "maximumDate": "2026-06-10"
+}

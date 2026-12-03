@@ -69,13 +69,16 @@ To add the integration to your Home Assistant instance, use this My button:
 
 Or go to **Settings** → **Devices & services**, select **+ Add integration** and search for **Netz OÖ eService**.
 
-| Parameter | Description                                                       |
-|-----------|-------------------------------------------------------------------|
-| Username  | Username of your eService portal account, e.g. your email address |
-| Password  | Password of your eService portal account                          |
+| Parameter | Description                                   |
+|-----------|-----------------------------------------------|
+| Email     | Email address of your eService portal account |
+| Password  | Password of your eService portal account      |
 
-- To change the credentials, select **Reconfigure** in the menu of the integration entry.
-- If the portal rejects the credentials, e.g. after a password change, Home Assistant asks for the new password.
+- To change the email address or the password, select **Reconfigure** in the menu of the integration entry.
+- If the portal rejects the credentials, e.g. after a password change, Home Assistant asks for the email address and
+  the password.
+- Since the portal migration in December 2026, the login needs the email address. If you set up the integration with
+  a username, enter your email address there.
 
 [redirect-config-flow]: https://my.home-assistant.io/redirect/config_flow_start/?domain=netzooe_eservice
 
@@ -83,12 +86,12 @@ Or go to **Settings** → **Devices & services**, select **+ Add integration** a
 
 Go to **Settings** → **Devices & services** → **Netz OÖ eService** and select **Configure**.
 
-| Option                                                          | Default  | Description                                                                                  |
-|-----------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------|
-| Frequent updates (every 15 minutes)                             | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes   |
-| Show revoked energy communities                                 | Disabled | Shows revoked energy communities as devices and includes them in the total sensors           |
-| Include data from inactive contract accounts (same meter point) | Enabled  | Adds the data of former contract accounts at the same meter point, e.g. of a former supplier |
-| Show inactive meter points                                      | Disabled | Shows meter points without an active contract, with the data of the last contract            |
+| Option                                        | Default  | Description                                                                                                       |
+|-----------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------|
+| Frequent updates (every 15 minutes)           | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                        |
+| Show revoked energy communities               | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                |
+| Include data from before the current contract | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors |
+| Show inactive meter points                    | Disabled | Shows meter points without an active contract, e.g. after moving out                                              |
 
 Without **Frequent updates**, all data is refreshed every 3 hours.
 
@@ -113,7 +116,7 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 #### L1 sensors
 
 - They include all contracts of the meter point.
-- Inactive contract accounts only count if **Include data from inactive contract accounts** is enabled.
+- Data from before the current contract only counts if **Include data from before the current contract** is enabled.
 - They are unavailable if the portal has no profile data for their time range.
 - The state is the sum of all sections.
 

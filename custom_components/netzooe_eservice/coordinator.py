@@ -22,10 +22,10 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
+from netzooe_eservice_api.api import ConsumptionsProfilePod
 from netzooe_eservice_api.api import NetzOOEeServiceAPI
-from netzooe_eservice_api.api import Pod
-from netzooe_eservice_api.constants import ConsentsStatus
-from netzooe_eservice_api.constants import ConsumptionsProfilesBranch
+from netzooe_eservice_api.constants import Branch
+from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import Granularity
 from netzooe_eservice_api.constants import ProfileType
 from netzooe_eservice_api.error import APIError
@@ -50,6 +50,7 @@ from .const import PEAK_POWER_REFERENCE_NUMBERS
 from .const import PROFILE_DATA_DELAY
 from .const import SCAN_INTERVAL
 from .const import SCAN_INTERVAL_FULL
+from .const import TrendType
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable
@@ -63,14 +64,6 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
 type NetzOOEeServiceConfigEntry = ConfigEntry[NetzOOEeServiceDataUpdateCoordinator]
 type ConsentsMap = dict[str, list[dict[str, Any]]]
-
-
-@dataclass(frozen=True, kw_only=True)
-class ActiveContractData:
-    """Active contract and the contracts to use for a meter point."""
-
-    active_contract: dict[str, Any]
-    contracts_to_use: list[dict[str, Any]]
 
 
 class DateRange(NamedTuple):
@@ -107,12 +100,35 @@ class ProfilePeriods:
 
 
 @dataclass(frozen=True, kw_only=True)
-class Timeslice:
-    """Energy community timeslice of a contract account at a meter point."""
+class MeterPoint:
+    """Point of delivery with the contract whose contract account requests its consumption profiles."""
 
-    contract_account_number: str
-    meter_point_administration_number: str
+    pod: dict[str, Any]
+    contract: dict[str, Any]
+    # Days of the meter point that are used, limited to the contract without the data of inactive contract accounts.
+    usable: DateRange
+
+    @property
+    def contract_account_number(self) -> str:
+        """Return the contract account number of the contract."""
+        number: str = self.contract["contractAccount"]["contractAccountNumber"]
+        return number
+
+    @property
+    def mpan(self) -> str:
+        """Return the meter point administration number."""
+        mpan: str = self.pod["meterPointAdministrationNumber"]
+        return mpan
+
+
+@dataclass(frozen=True, kw_only=True)
+class Timeslice:
+    """Energy community timeslice of a meter point."""
+
+    meter_point: MeterPoint
     data: dict[str, Any]
+    # Days of the timeslice with profile data that are used.
+    available: DateRange
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -133,10 +149,9 @@ class EnergyCommunityProfileRequest(ProfileRequest):
 
 @dataclass(frozen=True, kw_only=True)
 class MeterPointProfileRequest(ProfileRequest):
-    """L1 consumption profile request of a contract account at a meter point."""
+    """L1 consumption profile request of a meter point."""
 
-    contract_account_number: str
-    meter_point_administration_number: str
+    meter_point: MeterPoint
 
 
 class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -229,34 +244,23 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
 
     async def _async_fetch_all_data(self, periods: ProfilePeriods, /) -> dict[str, Any]:
         """Fetch the data of all meter points and their energy communities."""
-        consents_map: ConsentsMap
-        contracts_by_mpan: dict[str, list[dict[str, Any]]]
-        consents_map, contracts_by_mpan = await self._async_gather(
-            [self._async_fetch_consents_map, self._async_fetch_contracts_by_mpan],
-        )
+        consents_map: ConsentsMap = await self._async_fetch_consents_map()
+        pods: list[dict[str, Any]] = await self._async_fetch_pods()
 
         data: dict[str, Any] = {}
         energy_community_requests: list[EnergyCommunityProfileRequest] = []
         meter_point_requests: list[MeterPointProfileRequest] = []
 
-        for mpan, contracts in contracts_by_mpan.items():
-            active_contract_data: ActiveContractData | None = self._get_active_contract_data(mpan, contracts)
+        for pod in pods:
+            meter_point: MeterPoint | None = self._get_meter_point(pod)
 
-            if active_contract_data is None:
+            if meter_point is None:
                 continue
 
-            meter_point: dict[str, Any] = self._append_meter_point_data(
-                data,
-                contract=active_contract_data.active_contract["contract"],
-            )
-            meter_point_requests += self._get_meter_point_profile_requests(
-                meter_point,
-                active_contract_data,
-                periods=periods,
-            )
+            meter_point_requests += self._append_meter_point_data(data, meter_point, periods=periods)
             energy_community_requests += self._append_energy_communities(
                 data,
-                active_contract_data,
+                meter_point,
                 consents_map=consents_map,
                 periods=periods,
             )
@@ -322,92 +326,55 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             date.fromisoformat(consent["validThrough"]["to"]),
         )
 
-    async def _async_fetch_contracts_by_mpan(self) -> dict[str, list[dict[str, Any]]]:
-        """Fetch all contract accounts and group their electricity contracts by meter point."""
+    async def _async_fetch_pods(self) -> list[dict[str, Any]]:
+        """Fetch the details of all electricity meter points."""
         dashboard: dict[str, Any] = await self.api.dashboard()
 
-        all_contract_accounts: list[dict[str, Any]] = await self._async_gather(
-            partial(
-                self.api.contract_accounts,
-                business_partner_number=account["businessPartnerNumber"],
-                contract_account_number=account["contractAccountNumber"],
-            )
-            for account in dashboard["contractAccounts"]
+        pods: list[dict[str, Any]] = await self._async_gather(
+            partial(self.api.dashboard_pod_detail, pod["pod"])
+            for pod in dashboard["podList"]
+            if pod["branch"] == Branch.ELECTRICITY.value
         )
 
-        contracts_by_mpan: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        return [pod for pod in pods if pod["synthProfile"] in ELECTRICITY_SYNTH_PROFILES]
 
-        for contract_accounts in all_contract_accounts:
-            for contract in contract_accounts["contracts"]:
-                if (
-                    contract["branch"] == ConsumptionsProfilesBranch.ELECTRICITY.value
-                    and contract["synthProfile"] in ELECTRICITY_SYNTH_PROFILES
-                ):
-                    contracts_by_mpan[contract["pointOfDelivery"]["meterPointAdministrationNumber"]].append(
-                        {"contract": contract, "contractAccounts": contract_accounts},
-                    )
+    def _get_meter_point(self, pod: dict[str, Any], /) -> MeterPoint | None:
+        """Return the meter point with its contract, or `None` if it is not shown.
 
-        return contracts_by_mpan
-
-    def _get_active_contract_data(self, mpan: str, contracts: list[dict[str, Any]], /) -> ActiveContractData | None:
-        """Return the active contract and the contracts to use for the given meter point.
-
-        Without an active contract, the most recently ended contract is used if inactive meter points are shown.
-        As with an active contract, the other contracts of the meter point are only used if the data of inactive
-        contract accounts is included.
+        The portal only lists the current contract of a meter point, or the last one of an inactive meter point.
+        Without the data of inactive contract accounts, only the days of this contract are used.
         """
-        active_contract: dict[str, Any] | None = next(
-            (item for item in contracts if item["contract"].get("active")),
-            None,
+        warning_key: str = f"inactive_meter_point_{pod['meterPointAdministrationNumber']}"
+
+        if pod["active"]:
+            self._warning_resolved(warning_key)
+        elif not self.show_inactive_meter_points:
+            # The meter point number is customer data, so it is not logged.
+            self._warn_once(warning_key, "Skipping an inactive meter point")
+            return None
+
+        contract: dict[str, Any] = pod["contracts"][0]
+
+        return MeterPoint(
+            pod=pod,
+            contract=contract,
+            usable=(
+                DateRange(date.min, date.max)
+                if self.include_inactive_contract_account_data
+                else DateRange(self._date(contract["moveinDate"]), self._date(contract["moveoutDate"]))
+            ),
         )
 
-        if active_contract is None:
-            if not self.show_inactive_meter_points:
-                # The meter point number is customer data, so it is not logged.
-                self._warn_once(
-                    f"inactive_meter_point_{mpan}",
-                    "Skipping %d contract(s) because no active contract for a meter point was returned by the API",
-                    len(contracts),
-                )
-                return None
-
-            active_contract = max(contracts, key=self._contract_end)
-
-            _LOGGER.debug(
-                "No active contract for a meter point, using most recently ended contract (moveOutDate=%s) as fallback",
-                active_contract["contract"].get("moveOutDate"),
-            )
-        else:
-            self._warning_resolved(f"inactive_meter_point_{mpan}")
-
-        return ActiveContractData(
-            active_contract=active_contract,
-            contracts_to_use=contracts if self.include_inactive_contract_account_data else [active_contract],
-        )
+    @staticmethod
+    def _date(value: str, /) -> date:
+        """Return the day of a date and time of the portal, e.g. `2026-06-17T00:00:00`."""
+        return datetime.fromisoformat(value).date()
 
     def _warn_once(self, key: str, msg: str, /, *args: object) -> None:
         """Log a warning only once until its cause is gone (see `_warning_resolved`)."""
         if key not in self._logged_warnings:
             _LOGGER.warning(msg, *args)
             self._logged_warnings.add(key)
-
-    @classmethod
-    def _contract_end(cls, item: dict[str, Any], /) -> tuple[date, date, str]:
-        """Return the sort key of a contract by its end, independent of the order returned by the API.
-
-        Contracts that end on the same day are sorted by their start, then by their contract account number.
-        """
-        return (
-            cls._contract_date(item, "moveOutDate"),
-            cls._contract_date(item, "moveInDate"),
-            item["contractAccounts"]["contractAccountNumber"],
-        )
-
-    @staticmethod
-    def _contract_date(item: dict[str, Any], key: str, /) -> date:
-        """Return a date of a contract, the earliest date if the API returns none."""
-        value: str | None = item["contract"].get(key)
-        return date.fromisoformat(value) if value else date.min
 
     def _warning_resolved(self, key: str, /) -> bool:
         """Mark the cause of a warning as gone and return whether the warning was logged."""
@@ -417,12 +384,26 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         self._logged_warnings.discard(key)
         return True
 
-    @staticmethod
-    def _append_meter_point_data(data: dict[str, Any], /, *, contract: dict[str, Any]) -> dict[str, Any]:
-        """Add the device data of the meter point of a contract and return it."""
-        point_of_delivery: dict[str, Any] = contract["pointOfDelivery"]
-        meter_number: str = point_of_delivery["meter"]["meterNumber"]
-        last_readings: list[dict[str, Any]] = point_of_delivery["lastReadings"].get("values", [])
+    @classmethod
+    def _append_meter_point_data(
+        cls,
+        data: dict[str, Any],
+        meter_point: MeterPoint,
+        /,
+        *,
+        periods: ProfilePeriods,
+    ) -> list[MeterPointProfileRequest]:
+        """Add the device data of a meter point and return the requests for its L1 profiles.
+
+        - ``totalL1``: all profile data
+        - ``monthlyL1``: profile data of the previous month
+        - ``dailyL1``: profile data of the last day with data of the meter point
+        """
+        pod: dict[str, Any] = meter_point.pod
+        meter_number: str = pod["actualMeter"]
+        last_readings: list[dict[str, Any]] = meter_point.contract["lastReadingsResult"].get("values", [])
+        trends: dict[str, dict[str, Any]] = {trend["type"]: trend for trend in pod["trends"]}
+        available_time_range: dict[str, str] | None = pod.get("availableTimeRange")
 
         def last_reading(reference_numbers: set[str]) -> dict[str, Any]:
             """Return the last reading of the meter for one of the reference numbers, or an empty dict."""
@@ -435,145 +416,110 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
                 {},
             )
 
-        meter_point: dict[str, Any] = {
-            "deviceName": contract["synthProfile"],
-            "deviceType": METER_POINT_DEVICE_TYPES[contract["synthProfile"]],
-            "scaleType": contract["scaleType"],
-            "monthlyTrend": point_of_delivery["monthlyTrend"],
-            "yearlyTrend": point_of_delivery["yearlyTrend"],
-            "supplier": contract["supplier"],
-            "contractStart": contract.get("moveInDate"),
+        device_data: dict[str, Any] = {
+            "deviceName": pod["synthProfile"],
+            "deviceType": METER_POINT_DEVICE_TYPES[pod["synthProfile"]],
+            "scaleType": pod["scaleType"],
+            "monthlyTrend": trends[TrendType.DAILY.value],
+            "yearlyTrend": trends[TrendType.YEARLY.value],
+            "supplier": pod["supplier"],
+            "contractStart": cls._date(meter_point.contract["moveinDate"]).isoformat(),
             "meterNumber": meter_number,
-            "profileDataAvailableTo": point_of_delivery.get("availableTimeRange", {}).get("to"),
+            "profileDataAvailableTo": available_time_range["to"] if available_time_range else None,
             "meterReading": last_reading(METER_READING_REFERENCE_NUMBERS),
             "lastMonthPeakPower": last_reading(PEAK_POWER_REFERENCE_NUMBERS),
             "totalL1": [],
             "monthlyL1": [],
             "dailyL1": [],
         }
-        data[point_of_delivery["meterPointAdministrationNumber"]] = meter_point
-        return meter_point
+        data[meter_point.mpan] = device_data
 
-    @classmethod
-    def _get_meter_point_profile_requests(
-        cls,
-        meter_point: dict[str, Any],
-        active_contract_data: ActiveContractData,
-        /,
-        *,
-        periods: ProfilePeriods,
-    ) -> list[MeterPointProfileRequest]:
-        """Return the L1 profile requests of all used contracts of a meter point.
+        available: DateRange | None = (
+            DateRange(
+                date.fromisoformat(available_time_range["from"]),
+                date.fromisoformat(available_time_range["to"]),
+            ).intersection(meter_point.usable)
+            if available_time_range
+            else None
+        )
 
-        - ``totalL1``: all profile data
-        - ``monthlyL1``: profile data of the previous month
-        - ``dailyL1``: profile data of the last day with data of the meter point
+        if available is None:
+            return []
 
-        Each contract only requests its own time range, so data of the meter point is not counted twice.
-        """
-        mpan: str = active_contract_data.active_contract["contract"]["pointOfDelivery"][
-            "meterPointAdministrationNumber"
-        ]
-        contract_ranges: list[tuple[str, DateRange]] = [
-            (item["contractAccounts"]["contractAccountNumber"], date_range)
-            for item in active_contract_data.contracts_to_use
-            if (date_range := cls._available_range(item)) is not None
-        ]
-
-        last_day: date = max((date_range.date_to for _number, date_range in contract_ranges), default=date.min)
         profile_requests: list[MeterPointProfileRequest] = []
 
-        for contract_account_number, date_range in contract_ranges:
-            for target, period in (
-                (meter_point["totalL1"], date_range),
-                (meter_point["monthlyL1"], periods.last_month),
-                (meter_point["dailyL1"], DateRange(last_day, last_day)),
-            ):
-                request_range: DateRange | None = date_range.intersection(period)
+        for target, period in (
+            (device_data["totalL1"], available),
+            (device_data["monthlyL1"], periods.last_month),
+            (device_data["dailyL1"], DateRange(available.date_to, available.date_to)),
+        ):
+            request_range: DateRange | None = available.intersection(period)
 
-                if request_range is not None:
-                    profile_requests.append(
-                        MeterPointProfileRequest(
-                            targets=(target,),
-                            date_range=request_range,
-                            contract_account_number=contract_account_number,
-                            meter_point_administration_number=mpan,
-                        ),
-                    )
+            if request_range is not None:
+                profile_requests.append(
+                    MeterPointProfileRequest(targets=(target,), date_range=request_range, meter_point=meter_point),
+                )
 
         return profile_requests
-
-    @staticmethod
-    def _available_range(item: dict[str, Any], /) -> DateRange | None:
-        """Return the time range with profile data of a contract, or `None` if there is none.
-
-        The time range of the portal is the one of the meter point, so it is limited to the contract.
-        """
-        available: dict[str, Any] | None = item["contract"]["pointOfDelivery"].get("availableTimeRange")
-
-        if not available:
-            return None
-
-        move_in: str | None = item["contract"].get("moveInDate")
-        move_out: str | None = item["contract"].get("moveOutDate")
-
-        return DateRange(date.fromisoformat(available["from"]), date.fromisoformat(available["to"])).intersection(
-            DateRange(
-                date.fromisoformat(move_in) if move_in else date.min,
-                date.fromisoformat(move_out) if move_out else date.max,
-            ),
-        )
 
     def _append_energy_communities(
         self,
         data: dict[str, Any],
-        active_contract_data: ActiveContractData,
+        meter_point: MeterPoint,
         /,
         *,
         consents_map: ConsentsMap,
         periods: ProfilePeriods,
     ) -> list[EnergyCommunityProfileRequest]:
         """Add the energy communities of a meter point and return the requests for their consumption profiles."""
-        active_contract: dict[str, Any] = active_contract_data.active_contract["contract"]
-        mpan: str = active_contract["pointOfDelivery"]["meterPointAdministrationNumber"]
         profile_requests: list[EnergyCommunityProfileRequest] = []
 
-        for item in active_contract_data.contracts_to_use:
-            contract_account_number: str = item["contractAccounts"]["contractAccountNumber"]
+        for timeslice in meter_point.pod.get("energyCommunityData", {}).get("timeslices", []):
+            # The days with profile data are those of all timeslices of the energy community, so each timeslice is
+            # limited to its own days.
+            own_days: DateRange | None = DateRange(
+                date.fromisoformat(timeslice["from"]),
+                date.fromisoformat(timeslice["to"]),
+            ).intersection(meter_point.usable)
+            available: DateRange | None = (
+                DateRange(
+                    date.fromisoformat(timeslice["profileDataAvailableFrom"]),
+                    date.fromisoformat(timeslice["profileDataAvailableTo"]),
+                ).intersection(own_days)
+                if own_days
+                else None
+            )
 
-            for timeslice in item["contract"].get("energyCommunityData", {}).get("timeslices", []):
-                energy_community: dict[str, Any] | None = self._get_or_create_energy_community(
-                    data,
-                    contract=active_contract,
-                    consents_map=consents_map,
-                    timeslice=timeslice,
+            if available is None:
+                continue
+
+            energy_community: dict[str, Any] | None = self._get_or_create_energy_community(
+                data,
+                meter_point,
+                consents_map=consents_map,
+                timeslice=timeslice,
+            )
+
+            if energy_community is not None:
+                profile_requests += self._get_energy_community_profile_requests(
+                    energy_community,
+                    Timeslice(meter_point=meter_point, data=timeslice, available=available),
+                    periods=periods,
                 )
-
-                if energy_community is not None:
-                    profile_requests += self._get_energy_community_profile_requests(
-                        energy_community,
-                        Timeslice(
-                            contract_account_number=contract_account_number,
-                            meter_point_administration_number=mpan,
-                            data=timeslice,
-                        ),
-                        periods=periods,
-                    )
 
         return profile_requests
 
     def _get_or_create_energy_community(
         self,
         data: dict[str, Any],
+        meter_point: MeterPoint,
         /,
         *,
-        contract: dict[str, Any],
         consents_map: ConsentsMap,
         timeslice: dict[str, Any],
     ) -> dict[str, Any] | None:
         """Return the device data of the energy community of a timeslice, or `None` if it is not shown."""
-        mpan: str = contract["pointOfDelivery"]["meterPointAdministrationNumber"]
-        consent: dict[str, Any] = self._get_consent(consents_map, mpan, timeslice["energyCommunityId"])
+        consent: dict[str, Any] = self._get_consent(consents_map, meter_point.mpan, timeslice["energyCommunityId"])
 
         if not consent:
             # The ID and the name of the energy community are customer data, so they are not logged.
@@ -585,18 +531,19 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
 
         self._warning_resolved(f"missing_consent_{timeslice['energyCommunityId']}")
 
-        if consent["status"] == ConsentsStatus.REVOKED.value and not self.show_revoked_energy_communities:
+        if consent["status"] == ConsentStatus.REVOKED.value and not self.show_revoked_energy_communities:
             _LOGGER.debug("Skipping a revoked energy community")
             return None
 
+        synth_profile: str = meter_point.pod["synthProfile"]
         energy_community: dict[str, Any] = data.setdefault(
-            f"{mpan}_{consent['serviceProvider']}",
+            f"{meter_point.mpan}_{consent['serviceProvider']}",
             {
-                "synthProfile": contract["synthProfile"],
-                "meterPointAdministrationNumber": mpan,
+                "synthProfile": synth_profile,
+                "meterPointAdministrationNumber": meter_point.mpan,
                 "deviceId": timeslice["energyCommunityId"],
                 "deviceName": timeslice["energyCommunityName"],
-                "deviceType": ENERGY_COMMUNITY_DEVICE_TYPES[contract["synthProfile"]],
+                "deviceType": ENERGY_COMMUNITY_DEVICE_TYPES[synth_profile],
                 "totalL2": [],
                 "monthlyL2": [],
                 "totalL3": [],
@@ -637,10 +584,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         - ``totalL3``: complete L1/L2/L3 profile
         - ``monthlyL3``: complete L1/L2/L3 profile of the previous month
         """
-        available: DateRange = DateRange(
-            date.fromisoformat(timeslice.data["profileDataAvailableFrom"]),
-            date.fromisoformat(timeslice.data["profileDataAvailableTo"]),
-        )
+        available: DateRange = timeslice.available
         up_to_cutoff: DateRange | None = available.intersection(DateRange(date.min, periods.cutoff))
         whole_last_month: DateRange | None = available.intersection(periods.last_month)
         # The L1/L2 profile of the previous month also ends at the cutoff, the L1/L2 data after it is not available yet.
@@ -706,19 +650,24 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         timeslice: Timeslice = request.timeslice
         date_from: str = request.date_range.date_from.isoformat()
         date_to: str = request.date_range.date_to.isoformat()
+        # The portal lists a profile type once per section with data, but returns the values of the whole time range
+        # for each requested profile, so each type is requested once.
+        granularities: dict[str, str] = {
+            profile["profileType"]: profile["granularity"] for profile in timeslice.data["profiles"]
+        }
 
-        consumptions_profile: list[dict[str, Any]] = await self.api.consumptions_profile(
+        consumptions_profile: list[dict[str, Any]] = await self.api.consumptions_profile_active(
             pods=[
-                Pod(
-                    contract_account_number=timeslice.contract_account_number,
-                    profile_type=profile["profileType"],
-                    best_available_granularity=profile["granularity"],
+                ConsumptionsProfilePod(
+                    contract_account_number=timeslice.meter_point.contract_account_number,
+                    profile_type=profile_type,
+                    best_available_granularity=granularity,
                     energy_community_id=timeslice.data["energyCommunityId"],
-                    meter_point_administration_number=timeslice.meter_point_administration_number,
+                    meter_point_administration_number=timeslice.meter_point.mpan,
                     date_from=date_from,
                     date_to=date_to,
                 )
-                for profile in timeslice.data["profiles"]
+                for profile_type, granularity in granularities.items()
             ],
         )
 
@@ -734,15 +683,15 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         return consumptions_profile
 
     async def _async_fetch_meter_point_profile(self, request: MeterPointProfileRequest, /) -> list[dict[str, Any]]:
-        """Fetch the L1 consumption profile of a contract account at a meter point."""
-        consumptions_profile: list[dict[str, Any]] = await self.api.consumptions_profile(
+        """Fetch the L1 consumption profile of a meter point."""
+        consumptions_profile: list[dict[str, Any]] = await self.api.consumptions_profile_active(
             pods=[
-                Pod(
-                    contract_account_number=request.contract_account_number,
+                ConsumptionsProfilePod(
+                    contract_account_number=request.meter_point.contract_account_number,
                     profile_type=ProfileType.ACTIVE_CURRENT,
                     # The portal chooses the resolution from the length of the time range.
                     best_available_granularity=Granularity.QUARTER_OF_AN_HOUR,
-                    meter_point_administration_number=request.meter_point_administration_number,
+                    meter_point_administration_number=request.meter_point.mpan,
                     date_from=request.date_range.date_from.isoformat(),
                     date_to=request.date_range.date_to.isoformat(),
                 ),

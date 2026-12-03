@@ -1,5 +1,9 @@
 [
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2024-05-04",
       "to": "2024-05-07"
@@ -7,12 +11,27 @@
     "serviceProvider": "RC100930",
     "serviceProviderName": "wseg 07614 0523 UW Partenstein",
     "pod": "AT0000000000000000000000011111112",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "REVOKED",
     "contributionPercentage": "100",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2024-05-04",
+        "to": "2024-05-07",
+        "value": "100",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2024-05-04",
       "to": "2025-09-30"
@@ -20,12 +39,27 @@
     "serviceProvider": "RC100930",
     "serviceProviderName": "wseg 07614 0523 UW Partenstein",
     "pod": "AT0000000000000000000000011111111",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "REVOKED",
     "contributionPercentage": "100",
     "energyDirection": "GENERATION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2024-05-04",
+        "to": "2025-09-30",
+        "value": "100",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2024-05-29",
       "to": "2024-05-29"
@@ -33,12 +67,27 @@
     "serviceProvider": "RC100930",
     "serviceProviderName": "wseg 07614 0523 UW Partenstein",
     "pod": "AT0000000000000000000000011111112",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "REVOKED",
     "contributionPercentage": "100",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2024-05-29",
+        "to": "2024-05-29",
+        "value": "100",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2024-09-10",
       "to": "2025-09-30"
@@ -46,12 +95,27 @@
     "serviceProvider": "RC100930",
     "serviceProviderName": "wseg 07614 0523 UW Partenstein",
     "pod": "AT0000000000000000000000011111112",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "REVOKED",
     "contributionPercentage": "100",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2024-09-10",
+        "to": "2025-09-30",
+        "value": "100",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-01-26",
       "to": "9999-12-31"
@@ -59,12 +123,27 @@
     "serviceProvider": "CC100087",
     "serviceProviderName": "7Energy - Bürgerenergiegemeinschaft für",
     "pod": "AT0000000000000000000000011111112",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "95",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-01-26",
+        "to": "9999-12-31",
+        "value": "95",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-01-26",
       "to": "9999-12-31"
@@ -72,12 +151,27 @@
     "serviceProvider": "CC100087",
     "serviceProviderName": "7Energy - Bürgerenergiegemeinschaft für",
     "pod": "AT0000000000000000000000011111111",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "93",
     "energyDirection": "GENERATION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-01-26",
+        "to": "9999-12-31",
+        "value": "93",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-05-21",
       "to": "9999-12-31"
@@ -85,12 +179,27 @@
     "serviceProvider": "RC103550",
     "serviceProviderName": "EEG Oberösterreich RID-11",
     "pod": "AT0000000000000000000000011111111",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "7",
     "energyDirection": "GENERATION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-05-21",
+        "to": "9999-12-31",
+        "value": "7",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-05-21",
       "to": "9999-12-31"
@@ -98,12 +207,27 @@
     "serviceProvider": "RC103550",
     "serviceProviderName": "EEG Oberösterreich RID-11",
     "pod": "AT0000000000000000000000011111112",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "5",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-05-21",
+        "to": "9999-12-31",
+        "value": "5",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-05-21",
       "to": "9999-12-31"
@@ -111,11 +235,27 @@
     "serviceProvider": "AT113820",
     "serviceProviderName": "OeMAG Abwicklungsstelle für Ökostrom AG",
     "pod": "AT0000000000000000000000011111111",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE_UNCHANGEABLE",
     "contributionPercentage": "0",
+    "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-05-21",
+        "to": "9999-12-31",
+        "value": "0",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": false
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-06-17",
       "to": "9999-12-31"
@@ -123,11 +263,27 @@
     "serviceProvider": "AT110191",
     "serviceProviderName": "EP Energie Plus GmbH",
     "pod": "AT0000000000000000000000011111112",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE_UNCHANGEABLE",
     "contributionPercentage": "0",
+    "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-06-17",
+        "to": "9999-12-31",
+        "value": "0",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": false
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-03-01",
       "to": "9999-12-31"
@@ -135,12 +291,27 @@
     "serviceProvider": "RC103550",
     "serviceProviderName": "EEG Oberösterreich RID-11",
     "pod": "AT0000000000000000000000011111113",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "40",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-03-01",
+        "to": "9999-12-31",
+        "value": "40",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-05-16",
       "to": "9999-12-31"
@@ -148,12 +319,27 @@
     "serviceProvider": "CC100087",
     "serviceProviderName": "7Energy - Bürgerenergiegemeinschaft für",
     "pod": "AT0000000000000000000000011111113",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "60",
     "energyDirection": "CONSUMPTION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-05-16",
+        "to": "9999-12-31",
+        "value": "60",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   },
   {
+    "id": "0000000000",
+    "externalId": "EXTERNAL-ID",
+    "requestId": "REQUEST-ID",
+    "requestNumber": "0000000000",
     "validThrough": {
       "from": "2026-02-01",
       "to": "9999-12-31"
@@ -161,9 +347,20 @@
     "serviceProvider": "CC100087",
     "serviceProviderName": "7Energy - Bürgerenergiegemeinschaft für",
     "pod": "AT0000000000000000000000011111114",
+    "businessPartnerNumber": "0000000000",
+    "datatype": "ENERGY_COMMUNITY_REGISTRATION_RCR",
     "status": "ACTIVE",
     "contributionPercentage": "80",
     "energyDirection": "GENERATION",
+    "contributionPercentageHistory": [
+      {
+        "from": "2026-02-01",
+        "to": "9999-12-31",
+        "value": "80",
+        "status": "ACTIVE"
+      }
+    ],
+    "changeable": false,
     "energyCommunityConsent": true
   }
 ]
