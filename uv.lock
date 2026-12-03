@@ -1615,7 +1615,7 @@ wheels = [
 
 [[package]]
 name = "netzooe-eservice"
-version = "1.4.0b2"
+version = "1.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "homeassistant" },
