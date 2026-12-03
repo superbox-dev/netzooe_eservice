@@ -1655,7 +1655,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.9.4" },
-    { name = "netzooe-eservice-api", specifier = "~=1.3.0" },
+    { name = "netzooe-eservice-api", specifier = "~=2.0.0b1" },
 ]
 
 [package.metadata.requires-dev]
@@ -1690,14 +1690,14 @@ test = [
 
 [[package]]
 name = "netzooe-eservice-api"
-version = "1.3.1"
+version = "2.0.0b1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/25/a5/5a9550933e2485c17e8d7221fe985f8c855567e647f482cb242d063c3d36/netzooe_eservice_api-1.3.1.tar.gz", hash = "sha256:31fcec9868e210b22a5dd916dd7457b7422524ccb5abb85be5860cf2a818ed27", size = 395338, upload-time = "2026-11-14T08:33:01.439Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/f4/7b888e5453fafe27ed07cdb0c48ed1efe6fc90ee594d8101195a7ebb8f4c/netzooe_eservice_api-2.0.0b1.tar.gz", hash = "sha256:06c64bde6f42e6e243f7862e9453ded49cebb2b72949082b7b3552dfc6dc9d24", size = 401393, upload-time = "2026-12-03T10:36:58.966Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7f/71/f7de8d770a226f55c813cf8b4098030fac12c413d5600fbcd7acfc3c2a6c/netzooe_eservice_api-1.3.1-py3-none-any.whl", hash = "sha256:cccba2734edeaba6997af636d3e405d117921920ec5a31ad5c6305fa76e5bbf3", size = 16510, upload-time = "2026-11-14T08:33:00.187Z" },
+    { url = "https://files.pythonhosted.org/packages/06/1a/76b5d904762d4d7cdea042fb9e04984830ce83e4e7c24d6c610679f1128d/netzooe_eservice_api-2.0.0b1-py3-none-any.whl", hash = "sha256:2f275f7aa05c7328ec0bc992a362c4db509c2ebf72309efdea757f9ca93689c7", size = 17539, upload-time = "2026-12-03T10:36:57.815Z" },
 ]
 
 [[package]]

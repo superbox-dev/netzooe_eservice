@@ -37,7 +37,15 @@
         "value": 4500.0,
         "status": "VALID"
       }
-    ]
+    ],
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 G.01T",
+    "profileTypeContent": {
+      "header": "Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft",
+      "body": "<p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.\n <br>\n Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>",
+      "bodyText": "Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil."
+    }
   },
   {
     "meterPointAdministrationNumber": "AT0000000000000000000000011111111",
@@ -77,6 +85,14 @@
         "value": 4000.0,
         "status": "VALID"
       }
-    ]
+    ],
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 P.01T",
+    "profileTypeContent": {
+      "header": "Lieferung an Energielieferanten",
+      "body": "<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>",
+      "bodyText": "Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt."
+    }
   }
 ]

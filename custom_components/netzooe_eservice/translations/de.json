@@ -5,7 +5,7 @@
       "already_in_progress": "Konfigurationsvorgang läuft bereits",
       "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
       "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
-      "wrong_account": "Der Benutzername passt nicht zum konfigurierten {name}-Konto"
+      "wrong_account": "Die E-Mail-Adresse passt nicht zum konfigurierten {name}-Konto"
     },
     "error": {
       "cannot_connect": "Verbindung fehlgeschlagen",
@@ -27,24 +27,24 @@
       "reconfigure": {
         "data": {
           "password": "Passwort",
-          "username": "Benutzername"
+          "username": "E-Mail"
         },
         "data_description": {
           "password": "Das Passwort deines {name}-Portalkontos.",
-          "username": "Der Benutzername deines {name}-Portalkontos."
+          "username": "Die E-Mail-Adresse deines {name}-Portalkontos."
         },
         "description": "Bitte gib die neuen Anmeldedaten ein."
       },
       "user": {
         "data": {
           "password": "Passwort",
-          "username": "Benutzername"
+          "username": "E-Mail"
         },
         "data_description": {
           "password": "Das Passwort deines {name}-Portalkontos.",
-          "username": "Der Benutzername deines {name}-Portalkontos."
+          "username": "Die E-Mail-Adresse deines {name}-Portalkontos."
         },
-        "description": "Bitte gib den Benutzernamen und das Passwort ein."
+        "description": "Bitte gib die E-Mail-Adresse und das Passwort ein."
       }
     }
   },

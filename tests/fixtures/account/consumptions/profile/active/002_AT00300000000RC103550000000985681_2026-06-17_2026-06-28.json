@@ -10,7 +10,15 @@
       "unit": "KWH"
     },
     "energyCommunityId": "AT00300000000RC103550000000985681",
-    "energyCommunityName": "EEG Oberösterreich RID-11"
+    "energyCommunityName": "EEG Oberösterreich RID-11",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:1.9.0 G.01T",
+    "profileTypeContent": {
+      "header": "Reststrombezug vom Energielieferanten",
+      "body": "<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>",
+      "bodyText": "Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil."
+    }
   },
   {
     "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
@@ -23,6 +31,14 @@
       "unit": "KWH"
     },
     "energyCommunityId": "AT00300000000RC103550000000985681",
-    "energyCommunityName": "EEG Oberösterreich RID-11"
+    "energyCommunityName": "EEG Oberösterreich RID-11",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 G.03",
+    "profileTypeContent": {
+      "header": "Restbezug vom Energielieferanten",
+      "body": "<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>",
+      "bodyText": "Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde."
+    }
   }
 ]

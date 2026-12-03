@@ -25,6 +25,10 @@ TOTAL_EXPORT_ENTITY_ID: Final[str] = (
     "sensor.netzooe_eservice_at0000000000000000000000011111111_energy_community_export_l3"
 )
 SUPPLIER_ENTITY_ID: Final[str] = "sensor.netzooe_eservice_at0000000000000000000000011111112_supplier"
+PROFILE_DATA_AVAILABLE_TO_ENTITY_ID: Final[str] = (
+    "sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to"
+)
+HOUSEHOLD_METER_POINT: Final[str] = "AT0000000000000000000000011111112"
 INACTIVE_METER_POINT: Final[str] = "AT0000000000000000000000011111113"
 
 FREQUENT_UPDATES_ENABLED: Final[dict[str, Any]] = {CONF_FREQUENT_UPDATES: True}
@@ -61,4 +65,12 @@ LAST_MONTH_CUTOFF_NOW: Final[datetime] = datetime(2026, 7, 5, 12, 0, tzinfo=VIEN
 LAST_MONTH_PROFILE_RESPONSES: Final[dict[ProfileRequestKey, list[dict[str, Any]]]] = {
     ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-19"): _profile("2026-06-01", "2026-06-19", 300.0, 200.0),
     ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-28"): _profile("2026-06-01", "2026-06-28", 450.0, 280.0),
+}
+
+# Profiles of the household meter point that are only requested without the data of inactive contract accounts,
+# they start with the active contract on 2026-06-17.
+ACTIVE_CONTRACT_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
+    ("002", "", "2026-06-17", "2026-06-27"),
+    ("002", SEVEN_ENERGY, "2026-06-17", "2026-06-28"),
+    ("002", "AT00300000000RC103550000000985681", "2026-06-17", "2026-06-28"),
 }

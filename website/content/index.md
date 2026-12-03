@@ -69,10 +69,10 @@ To add the integration to your Home Assistant instance, use this My button:
 
 Or go to **Settings** → **Devices & services**, select **+ Add integration** and search for **Netz OÖ eService**.
 
-| Parameter | Description                                                       |
-|-----------|-------------------------------------------------------------------|
-| Username  | Username of your eService portal account, e.g. your email address |
-| Password  | Password of your eService portal account                          |
+| Parameter | Description                                   |
+|-----------|-----------------------------------------------|
+| Email     | Email address of your eService portal account |
+| Password  | Password of your eService portal account      |
 
 - To change the credentials, select **Reconfigure** in the menu of the integration entry.
 - If the portal rejects the credentials, e.g. after a password change, Home Assistant asks for the new password.

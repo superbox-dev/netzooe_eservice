@@ -5,7 +5,7 @@
       "already_in_progress": "Configuration flow is already in progress",
       "reauth_successful": "Re-authentication was successful",
       "reconfigure_successful": "Re-configuration was successful",
-      "wrong_account": "The username does not match the configured {name} account"
+      "wrong_account": "The email address does not match the configured {name} account"
     },
     "error": {
       "cannot_connect": "Failed to connect",
@@ -27,24 +27,24 @@
       "reconfigure": {
         "data": {
           "password": "Password",
-          "username": "Username"
+          "username": "Email"
         },
         "data_description": {
           "password": "The password of your {name} portal account.",
-          "username": "The username of your {name} portal account."
+          "username": "The email address of your {name} portal account."
         },
         "description": "Please enter the new credentials."
       },
       "user": {
         "data": {
           "password": "Password",
-          "username": "Username"
+          "username": "Email"
         },
         "data_description": {
           "password": "The password of your {name} portal account.",
-          "username": "The username of your {name} portal account."
+          "username": "The email address of your {name} portal account."
         },
-        "description": "Please enter the username and password."
+        "description": "Please enter the email address and password."
       }
     }
   },

@@ -125,6 +125,34 @@ async def test_user_flow_failed(
     assert result_retry["type"] is FlowResultType.CREATE_ENTRY
 
 
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_user_flow_credentials_rejected(
+    hass: HomeAssistant,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that the user flow shows an invalid authentication if the login form rejects the credentials."""
+    fake_api.register_auth_request(credentials_rejected=True)
+    fake_api.register_requests()
+
+    result_user_step: ConfigFlowResult = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_USER},
+    )
+
+    result: ConfigFlowResult = await hass.config_entries.flow.async_configure(
+        result_user_step["flow_id"],
+        user_input={
+            CONF_USERNAME: "test",
+            CONF_PASSWORD: "wrong-password",
+        },
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {
+        "base": "invalid_auth",
+    }
+
+
 async def test_user_flow_already_configured(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,

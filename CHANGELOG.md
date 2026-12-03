@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!--start-->
 
+### Changed
+
+- Renamed the field "Username" of the setup to "Email".
+
+### Fixed
+
+- Fixed the login and the updates after the migration of the eService portal ([Issue #65][issue-65]).
+
+[issue-65]: https://github.com/superbox-dev/netzooe_eservice/issues/65
+
 ## [1.3.1] - 2026-11-16
 
 ### Fixed

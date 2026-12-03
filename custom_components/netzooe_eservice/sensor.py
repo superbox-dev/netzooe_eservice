@@ -24,7 +24,7 @@ from homeassistant.const import UnitOfPower
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
-from netzooe_eservice_api.constants import ConsentsStatus
+from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import Granularity
 
 from .const import DOMAIN
@@ -127,7 +127,7 @@ class NetzOOEeServiceAggregatedSensorEntity(NetzOOEeServiceSensorEntity):
                 value
                 for device_identifier, data in self.coordinator.data.items()
                 if device_identifier.startswith(prefix)
-                and (data["status"] == ConsentsStatus.ACTIVE.value or self.coordinator.show_revoked_energy_communities)
+                and (data["status"] == ConsentStatus.ACTIVE.value or self.coordinator.show_revoked_energy_communities)
                 and isinstance(value := self.entity_description.value_fn(data), float)
             ),
             start=0.0,
@@ -281,7 +281,7 @@ def _trend_descriptions(key: Literal["monthly", "yearly"], /) -> list[NetzOOEeSe
     """Return the sensors of the monthly or yearly consumption trend of a meter point."""
     trend: str = f"{key}Trend"
 
-    def period(name: str, consumption: str, timerange: str) -> NetzOOEeServiceSensorEntityDescription:
+    def period(name: str, consumption: str) -> NetzOOEeServiceSensorEntityDescription:
         """Return the consumption sensor of one period of the trend."""
         return NetzOOEeServiceSensorEntityDescription(
             device_class=SensorDeviceClass.ENERGY,
@@ -293,8 +293,8 @@ def _trend_descriptions(key: Literal["monthly", "yearly"], /) -> list[NetzOOEeSe
             extra_state_attributes_fn=lambda data: {
                 "per_day": data[trend][consumption]["perDay"],
                 "days": data[trend][consumption]["days"],
-                "from": data[trend][timerange]["from"],
-                "to": data[trend][timerange]["to"],
+                "from": data[trend][consumption]["from"],
+                "to": data[trend][consumption]["to"],
             },
         )
 
@@ -305,8 +305,8 @@ def _trend_descriptions(key: Literal["monthly", "yearly"], /) -> list[NetzOOEeSe
         return (new - old) / old * 100 if old > 0 else 0
 
     return [
-        period("new", "consumptionNew", "timerangeNew"),
-        period("old", "consumptionOld", "timerangeOld"),
+        period("new", "consumptionNew"),
+        period("old", "consumptionOld"),
         NetzOOEeServiceSensorEntityDescription(
             key=f"{key}_trend",
             native_unit_of_measurement=PERCENTAGE,
