@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Renamed the field "Username" of the setup to "Email".
+- Allowed changing the email address in the reauthentication and the reconfiguration.
 
 ### Fixed
 

@@ -9,6 +9,7 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Final
+from typing import Literal
 
 import probatio as vol
 from homeassistant.config_entries import ConfigFlow
@@ -82,10 +83,7 @@ class NetzOOEeServiceConfigFlow(ConfigFlow, domain=DOMAIN):
             errors = await self._async_validate_or_error(user_input)
 
             if not errors:
-                return self.async_create_entry(
-                    title=f"{MANUFACTURER} {NAME} ({user_input[CONF_USERNAME]})",
-                    data=user_input,
-                )
+                return self.async_create_entry(title=self._title(user_input[CONF_USERNAME]), data=user_input)
 
         return self.async_show_form(
             step_id="user",
@@ -111,6 +109,11 @@ class NetzOOEeServiceConfigFlow(ConfigFlow, domain=DOMAIN):
         return errors
 
     @staticmethod
+    def _title(username: str, /) -> str:
+        """Return the title of the config entry of an account."""
+        return f"{MANUFACTURER} {NAME} ({username})"
+
+    @staticmethod
     def _credentials_schema(*, username: str) -> vol.Schema:
         """Return the schema of the username and password form."""
         return vol.Schema(
@@ -122,22 +125,55 @@ class NetzOOEeServiceConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Handle reconfiguration of the credentials."""
-        entry: NetzOOEeServiceConfigEntry = self._get_reconfigure_entry()
+        return await self._async_update_credentials(
+            self._get_reconfigure_entry(),
+            step_id="reconfigure",
+            user_input=user_input,
+        )
+
+    async def _async_update_credentials(
+        self,
+        entry: NetzOOEeServiceConfigEntry,
+        /,
+        *,
+        step_id: Literal["reauth_confirm", "reconfigure"],
+        user_input: dict[str, Any] | None,
+    ) -> ConfigFlowResult:
+        """Ask for the new credentials of the config entry and update it after a successful login.
+
+        The email address may change, e.g. since the portal requires it instead of the former username.
+        """
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            await self.async_set_unique_id(user_input[CONF_USERNAME])
-            self._abort_if_unique_id_mismatch(reason="wrong_account", description_placeholders=DESCRIPTION_PLACEHOLDERS)
+            username: str = user_input[CONF_USERNAME]
+
+            if username != entry.unique_id and self.hass.config_entries.async_entry_for_domain_unique_id(
+                DOMAIN,
+                username,
+            ):
+                return self.async_abort(reason="already_configured")
+
             errors = await self._async_validate_or_error(user_input)
 
             if not errors:
-                return self.async_update_reload_and_abort(entry, data_updates=user_input)
+                return self.async_update_reload_and_abort(
+                    entry,
+                    unique_id=username,
+                    # A title that the user has changed is kept.
+                    title=(
+                        self._title(username) if entry.title == self._title(entry.data[CONF_USERNAME]) else entry.title
+                    ),
+                    data_updates=user_input,
+                )
 
         return self.async_show_form(
-            step_id="reconfigure",
-            data_schema=self._credentials_schema(username=entry.data[CONF_USERNAME]),
+            step_id=step_id,
+            data_schema=self._credentials_schema(
+                username=user_input[CONF_USERNAME] if user_input else entry.data[CONF_USERNAME],
+            ),
             errors=errors,
-            description_placeholders=DESCRIPTION_PLACEHOLDERS,
+            description_placeholders=DESCRIPTION_PLACEHOLDERS | {CONF_USERNAME: entry.data[CONF_USERNAME]},
         )
 
     async def async_step_reauth(
@@ -148,21 +184,11 @@ class NetzOOEeServiceConfigFlow(ConfigFlow, domain=DOMAIN):
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Ask for the new password of the configured account."""
-        entry: NetzOOEeServiceConfigEntry = self._get_reauth_entry()
-        errors: dict[str, str] = {}
-
-        if user_input is not None:
-            errors = await self._async_validate_or_error(entry.data | user_input)
-
-            if not errors:
-                return self.async_update_reload_and_abort(entry, data_updates=user_input)
-
-        return self.async_show_form(
+        """Ask for the new credentials of the configured account."""
+        return await self._async_update_credentials(
+            self._get_reauth_entry(),
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
-            errors=errors,
-            description_placeholders=DESCRIPTION_PLACEHOLDERS | {CONF_USERNAME: entry.data[CONF_USERNAME]},
+            user_input=user_input,
         )
 
     @staticmethod

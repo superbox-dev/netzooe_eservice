@@ -4,8 +4,7 @@
       "already_configured": "Dieses Konto ist bereits konfiguriert",
       "already_in_progress": "Konfigurationsvorgang läuft bereits",
       "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
-      "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
-      "wrong_account": "Die E-Mail-Adresse passt nicht zum konfigurierten {name}-Konto"
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich"
     },
     "error": {
       "cannot_connect": "Verbindung fehlgeschlagen",
@@ -16,12 +15,14 @@
     "step": {
       "reauth_confirm": {
         "data": {
-          "password": "Passwort"
+          "password": "Passwort",
+          "username": "E-Mail"
         },
         "data_description": {
-          "password": "Das neue Passwort deines {name}-Portalkontos."
+          "password": "Das Passwort deines {name}-Portalkontos.",
+          "username": "Die E-Mail-Adresse deines {name}-Portalkontos."
         },
-        "description": "Das {name}-Portal hat das Passwort von {username} abgelehnt. Bitte gib das neue Passwort ein.",
+        "description": "Das {name}-Portal hat die Anmeldedaten von {username} abgelehnt. Bitte gib die E-Mail-Adresse und das Passwort ein.",
         "title": "Erneut authentifizieren"
       },
       "reconfigure": {

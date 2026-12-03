@@ -4,8 +4,7 @@
       "already_configured": "This account is already configured",
       "already_in_progress": "Configuration flow is already in progress",
       "reauth_successful": "Re-authentication was successful",
-      "reconfigure_successful": "Re-configuration was successful",
-      "wrong_account": "The email address does not match the configured {name} account"
+      "reconfigure_successful": "Re-configuration was successful"
     },
     "error": {
       "cannot_connect": "Failed to connect",
@@ -16,12 +15,14 @@
     "step": {
       "reauth_confirm": {
         "data": {
-          "password": "Password"
+          "password": "Password",
+          "username": "Email"
         },
         "data_description": {
-          "password": "The new password of your {name} portal account."
+          "password": "The password of your {name} portal account.",
+          "username": "The email address of your {name} portal account."
         },
-        "description": "The {name} portal rejected the password of {username}. Please enter the new password.",
+        "description": "The {name} portal rejected the credentials of {username}. Please enter the email address and password.",
         "title": "Re-authenticate"
       },
       "reconfigure": {

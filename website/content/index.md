@@ -74,8 +74,11 @@ Or go to **Settings** → **Devices & services**, select **+ Add integration** a
 | Email     | Email address of your eService portal account |
 | Password  | Password of your eService portal account      |
 
-- To change the credentials, select **Reconfigure** in the menu of the integration entry.
-- If the portal rejects the credentials, e.g. after a password change, Home Assistant asks for the new password.
+- To change the email address or the password, select **Reconfigure** in the menu of the integration entry.
+- If the portal rejects the credentials, e.g. after a password change, Home Assistant asks for the email address and
+  the password.
+- Since the portal migration in December 2026, the login needs the email address. If you set up the integration with
+  a username, enter your email address there.
 
 [redirect-config-flow]: https://my.home-assistant.io/redirect/config_flow_start/?domain=netzooe_eservice
 
