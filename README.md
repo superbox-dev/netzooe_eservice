@@ -7,6 +7,19 @@ A Home Assistant integration to read energy data from the [Netz OÖ eService por
 
 ![dashboard.png](assets/dashboard.png)
 
+## Features
+
+- Household and photovoltaics meter points with meter readings and the energy of the current and previous month and
+  year
+- Peak power of the last day and the previous month, permitted import and export power, last billing period and
+  SNAP status
+- Energy communities with their share, the part of the supplier, the contribution factor and the participation status
+- Statistics for the energy dashboard with the hourly energy of every meter point, energy community and supplier,
+  optionally since the start of the profile data, see
+  [how to set up the energy dashboard](https://superbox-dev.github.io/netzooe_eservice/#set-up-the-energy-dashboard)
+- Updates every 3 hours, optionally every 15 minutes
+- English and German
+
 ## Installation
 
 [![Open the repository in the Marketplace of your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)][redirect-hacs]
