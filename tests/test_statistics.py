@@ -55,7 +55,6 @@ from tests.test_statistics_data import MPAN_1
 from tests.test_statistics_data import OVER_COVERAGE
 from tests.test_statistics_data import OWN_COVERAGE
 from tests.test_statistics_data import REVOKED_STATISTIC_ID
-from tests.test_statistics_data import SECOND_ENERGY_COMMUNITY_CODE
 from tests.test_statistics_data import SECOND_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_UPDATE_HOURLY_DAYS
@@ -173,40 +172,6 @@ def _daily_sum(fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, /) -> f
     return total
 
 
-def _add_hourly_statistics(
-    hass: HomeAssistant,
-    fake_api: FakeNetzOOEeServiceAPI,
-    statistic_id: str,
-    key: ProfileRequestKey,
-    /,
-) -> None:
-    """Add hourly statistics of a meter point whose days match the daily values, the value in the last hour."""
-    statistics: list[StatisticData] = []
-    total: float = 0.0
-
-    for value in fake_api.profile_responses[key][0]["profileValues"]:
-        # The time zone of Home Assistant is only set with the integration, so the days are in that of the portal.
-        local_day: date = datetime.fromisoformat(value["datetime"]).astimezone(VIENNA).date()
-        day: datetime = datetime(local_day.year, local_day.month, local_day.day, tzinfo=VIENNA)
-        statistics += [StatisticData(start=day.replace(hour=hour), sum=total) for hour in range(HOURS_PER_DAY - 1)]
-        total += value["value"]
-        statistics.append(StatisticData(start=day.replace(hour=HOURS_PER_DAY - 1), sum=total))
-
-    async_add_external_statistics(
-        hass,
-        StatisticMetaData(
-            mean_type=StatisticMeanType.NONE,
-            has_sum=True,
-            name=None,
-            source=DOMAIN,
-            statistic_id=statistic_id,
-            unit_class=None,
-            unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        ),
-        statistics,
-    )
-
-
 @pytest.mark.parametrize(
     ("statistic_id", "window_key", "hourly_days", "name"),
     [
@@ -218,8 +183,8 @@ def _add_hourly_statistics(
         ),
         (
             IMPORT_STATISTIC_ID,
-            ("002", "", "2026-05-29", "2026-06-27"),
-            [date(2026, 6, 27)],
+            IMPORT_WINDOW_KEY,
+            FIRST_UPDATE_HOURLY_DAYS,
             "Statistic grid import - Haushalt (11111112)",
         ),
     ],
@@ -235,9 +200,9 @@ async def test_statistics_first_import(
     hourly_days: list[date],
     name: str,
 ) -> None:
-    """Test that the first import writes all 30 days, the first 10 requested and the newest day with hourly values.
+    """Test that the first import writes all 30 days, the newest days with hourly values.
 
-    The other days have their daily value at midnight, the meter points share the 10 requests of an update.
+    The other days have their daily value at midnight, all statistics share the 10 requests of an update.
     """
     await _setup(hass, mock_config_entry)
 
@@ -292,16 +257,16 @@ async def test_statistics_changed_daily_value_loaded_again(
     await _setup(hass, mock_config_entry)
 
     window: list[dict[str, Any]] = copy.deepcopy(fake_api.profile_responses[EXPORT_WINDOW_KEY])
-    # The second daily value of the window is the changed day.
+    # The second to last daily value of the window is the changed day.
     assert (
-        dt_util.parse_datetime(window[0]["profileValues"][1]["datetime"], raise_on_error=True)
+        dt_util.parse_datetime(window[0]["profileValues"][-2]["datetime"], raise_on_error=True)
         .astimezone(
             VIENNA,
         )
         .date()
         == CHANGED_DAY
     )
-    window[0]["profileValues"][1]["value"] += 1
+    window[0]["profileValues"][-2]["value"] += 1
     fake_api.profile_responses[EXPORT_WINDOW_KEY] = window
 
     await _next_update(hass, freezer, fake_api)
@@ -447,10 +412,7 @@ async def test_statistics_energy_community_first_import(
     subtracted: str | None,
     name: str,
 ) -> None:
-    """Test that the energy community statistics have the daily values of the last 30 days.
-
-    The meter points use the requests of single days of the first update.
-    """
+    """Test that the energy community statistics have the last 30 days, the newest days with hourly values."""
     await _setup(hass, mock_config_entry)
 
     rows: list[StatisticsRow] = await _statistics(hass, statistic_id)
@@ -458,8 +420,11 @@ async def test_statistics_energy_community_first_import(
         lambda: get_metadata(hass, statistic_ids={statistic_id}),
     )
 
-    assert set(_rows_per_day(rows).values()) == {1}
-    assert len(rows) == STATISTICS_DAYS
+    rows_per_day: Counter[date] = _rows_per_day(rows)
+
+    assert len(rows_per_day) == STATISTICS_DAYS
+    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(FIRST_UPDATE_HOURLY_DAYS)
+    assert {count for day, count in rows_per_day.items() if day not in FIRST_UPDATE_HOURLY_DAYS} == {1}
     assert rows[-1]["sum"] == pytest.approx(
         _type_sum(fake_api, window_key, added) - (_type_sum(fake_api, window_key, subtracted) if subtracted else 0.0),
     )
@@ -528,7 +493,7 @@ async def test_statistics_energy_community_incomplete_last_day(
 
     rows: list[StatisticsRow] = await _statistics(hass, statistic_id)
 
-    assert rows[-1]["start"] == LAST_COMPLETE_DAY.timestamp()
+    assert max(_rows_per_day(rows)) == LAST_COMPLETE_DAY
 
 
 @pytest.mark.parametrize(
@@ -560,7 +525,7 @@ async def test_statistics_supplier(
 ) -> None:
     """Test that the supplier statistic of a meter point is its energy minus the energy community shares.
 
-    The energy communities have only daily values in the first update, so the supplier has them as well.
+    The days of all statistics of a meter point are loaded together, so the supplier has the same hourly days.
     """
     await _setup(hass, mock_config_entry)
 
@@ -573,45 +538,13 @@ async def test_statistics_supplier(
         lambda: get_metadata(hass, statistic_ids={statistic_id}),
     )
 
-    assert set(_rows_per_day(rows).values()) == {1}
-    assert len(rows) == STATISTICS_DAYS
-    assert rows[-1]["sum"] == pytest.approx(_last_sum(total) - sum(_last_sum(share) for share in shares))
-    assert metadata[statistic_id][1]["name"] == name
-
-
-@pytest.mark.usefixtures("mock_portal")
-async def test_statistics_supplier_hourly_values(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    fake_api: FakeNetzOOEeServiceAPI,
-) -> None:
-    """Test that the supplier has hourly values on the days the meter point and the energy communities have them.
-
-    The meter points already have hourly statistics, so the energy communities get the requests of single days. The
-    photovoltaics meter point only has the energy community 7Energy.
-    """
-    _add_hourly_statistics(hass, fake_api, EXPORT_STATISTIC_ID, EXPORT_WINDOW_KEY)
-    _add_hourly_statistics(hass, fake_api, IMPORT_STATISTIC_ID, IMPORT_WINDOW_KEY)
-    pod_detail: dict[str, Any] = copy.deepcopy(fake_api.account.pod_details[MPAN_1])
-    pod_detail["energyCommunityData"]["timeslices"] = [
-        timeslice
-        for timeslice in pod_detail["energyCommunityData"]["timeslices"]
-        if SECOND_ENERGY_COMMUNITY_CODE not in timeslice["energyCommunityId"]
-    ]
-    fake_api.aioclient_mock.clear_requests()
-    fake_api.register_auth_request()
-    fake_api.register_requests(pod_details={MPAN_1: pod_detail})
-
-    await _setup(hass, mock_config_entry)
-
-    rows: list[StatisticsRow] = await _statistics(hass, SUPPLIER_EXPORT_STATISTIC_ID)
-    total: list[StatisticsRow] = await _statistics(hass, EXPORT_STATISTIC_ID)
-    share: list[StatisticsRow] = await _statistics(hass, SEVEN_STATISTIC_ID.format("energy_community_export"))
     rows_per_day: Counter[date] = _rows_per_day(rows)
 
-    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(ENERGY_COMMUNITY_HOURLY_DAYS)
-    assert {count for day, count in rows_per_day.items() if day not in ENERGY_COMMUNITY_HOURLY_DAYS} == {1}
-    assert rows[-1]["sum"] == pytest.approx(_last_sum(total) - _last_sum(share))
+    assert len(rows_per_day) == STATISTICS_DAYS
+    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(FIRST_UPDATE_HOURLY_DAYS)
+    assert {count for day, count in rows_per_day.items() if day not in FIRST_UPDATE_HOURLY_DAYS} == {1}
+    assert rows[-1]["sum"] == pytest.approx(_last_sum(total) - sum(_last_sum(share) for share in shares))
+    assert metadata[statistic_id][1]["name"] == name
 
 
 @pytest.mark.usefixtures("mock_portal")

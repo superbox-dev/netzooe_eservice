@@ -277,7 +277,8 @@ the statistic of the supplier.
 - The statistics start with the last 30 days up to the last day with data, there are no older values.
 - Every full update rewrites the last 30 days, so corrections of the portal are taken over.
 - A day first has its daily value at midnight. The hourly values follow with the next full updates, at most 10 days
-  per full update for all meter points and energy communities together, the meter points and the oldest days first.
+  per full update for all meter points and energy communities together. The newest days come first, each day of all
+  statistics of a meter point together, so the statistic of the supplier gets its hourly values with them.
 - The values are usually available up to yesterday, the energy dashboard shows today without values.
 - The energy community share of a day is usually complete a day later. The statistics of an energy community and of
   the supplier end before the days whose share is not complete yet.

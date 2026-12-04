@@ -111,6 +111,8 @@ type Statistic = StatisticSeries | SupplierStatistic
 class StatisticsSource:
     """Profile of a meter point or an energy community with the statistics calculated from it."""
 
+    # MPAN of the meter point, the days of all its sources are loaded together.
+    group: str
     # Days with profile data.
     days: DateRange
     fetch: ProfileFetcher
@@ -142,6 +144,7 @@ class StatisticsSource:
         device_name: str = f"{synth_profile} ({short_device_id(meter_point.mpan)})"
 
         return cls(
+            group=meter_point.mpan,
             days=days,
             fetch=fetch,
             series=(
@@ -191,6 +194,7 @@ class StatisticsSource:
         )
 
         return cls(
+            group=meter_point.mpan,
             days=DateRange(
                 min(timeslice.available.date_from for timeslice in timeslices),
                 max(timeslice.available.date_to for timeslice in timeslices),
@@ -208,6 +212,20 @@ class StatisticsSource:
         )
 
 
+@dataclass(frozen=True, kw_only=True)
+class SourcePlan:
+    """Days of a source to write, with their values of the portal and the statistics."""
+
+    source: StatisticsSource
+    days: list[date]
+    daily: DailyValues
+    existing: dict[str, dict[date, HourlyValues]]
+    # Quarter-hour values by the day, completed with the loaded days before the statistics are written.
+    loaded: dict[date, list[dict[str, Any]]]
+    # Days without hourly statistics or whose daily value changed.
+    needed: set[date]
+
+
 class EnergyStatistics:
     """Imports the hourly energy of the profiles as external statistics for the energy dashboard."""
 
@@ -216,46 +234,44 @@ class EnergyStatistics:
         self.hass: HomeAssistant = hass
 
     async def async_import(self, sources: list[StatisticsSource], /) -> None:
-        """Import the energy of the last days of all sources, the requests of single days are shared in this order.
+        """Rewrite the statistics of the last days of all sources, then those of the suppliers.
 
-        The statistics of the suppliers follow, calculated from the written days.
+        Every day gets the hourly sums of its quarter-hour values, or its daily value at midnight until they are
+        loaded. The statistics of the suppliers are calculated from the written days.
         """
-        remaining_requests: int = MAX_STATISTICS_REQUESTS
+        plans: list[SourcePlan] = [plan for source in sources if (plan := await self._async_plan(source)) is not None]
+        requests: list[tuple[SourcePlan, date]] = self._requests(plans)
+
+        for (plan, day), items in zip(
+            requests,
+            await async_gather_limited(
+                partial(plan.source.fetch, DateRange(day, day), granularity=Granularity.QUARTER_OF_AN_HOUR)
+                for plan, day in requests
+            ),
+            strict=True,
+        ):
+            plan.loaded[day] = items
+
         written: WrittenDays = {}
 
-        for source in sources:
-            remaining_requests -= await self._async_import_source(
-                source,
-                max_requests=remaining_requests,
-                written=written,
-            )
+        for plan in plans:
+            await self._async_write_plan(plan, written)
 
         for source in sources:
             if source.supplier is not None:
                 await self._async_write_supplier(source.supplier, written)
 
-    async def _async_import_source(
-        self,
-        source: StatisticsSource,
-        /,
-        *,
-        max_requests: int,
-        written: WrittenDays,
-    ) -> int:
-        """Rewrite the statistics of the last days of a source and return the number of day requests.
+    async def _async_plan(self, source: StatisticsSource, /) -> SourcePlan | None:
+        """Return the days of the last 30 days of a source to write, or `None` without days.
 
-        ``written`` gets the hourly energy of the written days of every statistic.
-
-        Every day gets the hourly sums of its quarter-hour values, or its daily value at midnight until they are
-        loaded. Days without hourly statistics or whose daily value changed are loaded, the oldest first. The last
-        days are left out while a value of the portal is missing or not complete.
+        The last days are left out while a value of the portal is missing or not complete.
         """
         # The portal has no values for today.
         last_day: date = min(source.days.date_to, dt_util.now().date() - timedelta(days=1))
         first_day: date = max(source.days.date_from, last_day - timedelta(days=STATISTICS_DAYS - 1))
 
         if first_day > last_day:
-            return 0
+            return None
 
         profile_types: set[str] = {profile_type for series in source.series for profile_type in series.profile_types}
         daily: DailyValues = self._daily_values(
@@ -268,7 +284,7 @@ class EnergyStatistics:
         )
 
         if not days:
-            return 0
+            return None
 
         start: datetime = dt_util.start_of_local_day(days[0])
         end: datetime = dt_util.start_of_local_day(days[-1] + timedelta(days=1))
@@ -277,43 +293,64 @@ class EnergyStatistics:
             for series in source.series
         }
         loaded: dict[date, list[dict[str, Any]]] = dict([source.loaded_day]) if source.loaded_day else {}
-        requested_days: list[date] = [
-            day
-            for day in days
-            if day not in loaded
-            and any(
-                self._needs_quarter_hours(
-                    existing[series.statistic_id].get(day),
-                    self._series_daily_value(series, daily, day),
+
+        return SourcePlan(
+            source=source,
+            days=days,
+            daily=daily,
+            existing=existing,
+            loaded=loaded,
+            needed={
+                day
+                for day in days
+                if day not in loaded
+                and any(
+                    self._needs_quarter_hours(
+                        existing[series.statistic_id].get(day),
+                        self._series_daily_value(series, daily, day),
+                    )
+                    for series in source.series
                 )
-                for series in source.series
-            )
-        ][:max_requests]
-        loaded |= dict(
-            zip(
-                requested_days,
-                await async_gather_limited(
-                    partial(source.fetch, DateRange(day, day), granularity=Granularity.QUARTER_OF_AN_HOUR)
-                    for day in requested_days
-                ),
-                strict=True,
-            ),
+            },
         )
 
-        for series in source.series:
+    @staticmethod
+    def _requests(plans: list[SourcePlan], /) -> list[tuple[SourcePlan, date]]:
+        """Return the days whose quarter-hour values are loaded in this update.
+
+        The newest days come first, each day of all sources of a meter point together, so its supplier statistic gets
+        hourly values with them.
+        """
+        groups: dict[str, list[SourcePlan]] = defaultdict(list)
+
+        for plan in plans:
+            groups[plan.source.group].append(plan)
+
+        requests: list[tuple[SourcePlan, date]] = [
+            (plan, day)
+            for day in sorted({day for plan in plans for day in plan.needed}, reverse=True)
+            for group in groups.values()
+            for plan in group
+            if day in plan.needed
+        ]
+        return requests[:MAX_STATISTICS_REQUESTS]
+
+    async def _async_write_plan(self, plan: SourcePlan, written: WrittenDays, /) -> None:
+        """Write the statistics of the days of a source, ``written`` gets their hourly energy."""
+        start: datetime = dt_util.start_of_local_day(plan.days[0])
+
+        for series in plan.source.series:
             written[series.statistic_id] = {
                 day: self._day_statistics(
                     day,
                     series,
-                    loaded=loaded.get(day),
-                    existing=existing[series.statistic_id].get(day),
-                    daily_value=self._series_daily_value(series, daily, day),
+                    loaded=plan.loaded.get(day),
+                    existing=plan.existing[series.statistic_id].get(day),
+                    daily_value=self._series_daily_value(series, plan.daily, day),
                 )
-                for day in days
+                for day in plan.days
             }
             await self._async_write_series(series, start, list(written[series.statistic_id].values()))
-
-        return len(requested_days)
 
     @staticmethod
     def _daily_values(items: list[dict[str, Any]], /) -> DailyValues:

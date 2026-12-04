@@ -40,22 +40,21 @@ LOGIN_REDIRECT_URL: Final[str] = "https://eservice.netzooe.at/app/portal/dashboa
 
 WSEG: Final[str] = "AT00300000000RC100930000000965743"
 SEVEN_ENERGY: Final[str] = "ATCC9999DYNAMCC100087000000000002"
+SECOND_ENERGY_COMMUNITY: Final[str] = "AT00300000000RC103550000000985681"
 
 MPAN_1: Final[str] = "AT0000000000000000000000011111111"
 # Quarter-hour profiles of single days for the statistics that only the second full update requests.
 SECOND_UPDATE_STATISTICS_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
-    ("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(8, 18)
-}
-# Quarter-hour profiles of single days for the statistics that are only requested without data of the first meter point.
-WITHOUT_FIRST_METER_POINT_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
     *(
-        (number, energy_community_id, day, day)
-        for number, energy_community_id in (("001", SEVEN_ENERGY), ("002", ""))
-        for day in (
-            *(f"2026-05-{day}" for day in range(29, 32)),
-            *(f"2026-06-{day:02d}" for day in range(1, 8)),
-        )
+        ("001", energy_community_id, day, day)
+        for energy_community_id in ("", SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
+        for day in ("2026-06-24", "2026-06-25")
     ),
+    ("002", "", "2026-06-24", "2026-06-24"),
+    ("002", "", "2026-06-25", "2026-06-25"),
+    # The 10 requests of the update end with the energy communities of the household meter point on 2026-06-25.
+    ("002", SEVEN_ENERGY, "2026-06-25", "2026-06-25"),
+    ("002", SECOND_ENERGY_COMMUNITY, "2026-06-25", "2026-06-25"),
 }
 # Number of meter points of the account without an active contract.
 INACTIVE_METER_POINTS: Final[int] = 2

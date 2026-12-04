@@ -1,0 +1,89 @@
+[
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-06-25T00:00:00",
+    "to": "2026-06-25T23:59:59",
+    "type": "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR",
+    "energyDirection": "CONSUMPTION",
+    "sum": {
+      "value": 4.0,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "ATCC9999DYNAMCC100087000000000002",
+    "energyCommunityName": "7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:1.9.0 G.01T",
+    "profileTypeContent": {
+      "header": "Reststrombezug vom Energielieferanten",
+      "body": "<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>",
+      "bodyText": "Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil."
+    },
+    "granularity": "QUARTER_OF_AN_HOUR",
+    "profileValues": [
+      {
+        "datetime": "2026-06-25T05:00:00Z",
+        "value": 0.4,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T09:15:00Z",
+        "value": 0.8,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T10:00:00Z",
+        "value": 1.2,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T14:45:00Z",
+        "value": 1.6,
+        "status": "VALID"
+      }
+    ]
+  },
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-06-25T00:00:00",
+    "to": "2026-06-25T23:59:59",
+    "type": "ENERGY_COMMUNITY_OWN_COVERAGE",
+    "sum": {
+      "value": 1.0,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "ATCC9999DYNAMCC100087000000000002",
+    "energyCommunityName": "7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 G.03",
+    "profileTypeContent": {
+      "header": "Restbezug vom Energielieferanten",
+      "body": "<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>",
+      "bodyText": "Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde."
+    },
+    "granularity": "QUARTER_OF_AN_HOUR",
+    "profileValues": [
+      {
+        "datetime": "2026-06-25T05:00:00Z",
+        "value": 0.1,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T09:15:00Z",
+        "value": 0.2,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T10:00:00Z",
+        "value": 0.3,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T14:45:00Z",
+        "value": 0.4,
+        "status": "VALID"
+      }
+    ]
+  }
+]

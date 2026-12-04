@@ -37,21 +37,22 @@ from tests.const import INACTIVE_METER_POINTS
 from tests.const import MPAN_1
 from tests.const import NOW
 from tests.const import PROFILE_URL
-from tests.const import SECOND_UPDATE_STATISTICS_PROFILE_KEYS
 from tests.const import SEVEN_ENERGY
-from tests.const import WITHOUT_FIRST_METER_POINT_PROFILE_KEYS
 from tests.const import WSEG
 from tests.test_coordinator_data import ACTIVE_CONTRACT_PROFILE_KEYS
+from tests.test_coordinator_data import ALL_DATA_LAST_DAYS_PROFILE_KEYS
 from tests.test_coordinator_data import DST_END
 from tests.test_coordinator_data import ENERGY_COMMUNITY_EXPORT_ENTITY_ID
 from tests.test_coordinator_data import FREQUENT_UPDATES_DISABLED
 from tests.test_coordinator_data import FREQUENT_UPDATES_ENABLED
 from tests.test_coordinator_data import HOUSEHOLD_METER_POINT
 from tests.test_coordinator_data import INACTIVE_METER_POINT
+from tests.test_coordinator_data import LAST_DAYS_PROFILE_KEYS
 from tests.test_coordinator_data import LAST_MONTH_CUTOFF_NOW
 from tests.test_coordinator_data import LAST_MONTH_ENTITY_ID
 from tests.test_coordinator_data import LAST_MONTH_PROFILE_RESPONSES
 from tests.test_coordinator_data import MORNING
+from tests.test_coordinator_data import NEWEST_DAYS_PROFILE_KEYS
 from tests.test_coordinator_data import OTHER_ENERGY_COMMUNITY_EXPORT_ENTITY_ID
 from tests.test_coordinator_data import PROFILE_DATA_AVAILABLE_TO_ENTITY_ID
 from tests.test_coordinator_data import REPEATED_PROFILE_KEYS
@@ -346,13 +347,9 @@ async def test_profile_requests(
     """Test that every consumption profile is requested once for the right contract account and time range."""
     assert sorted(profile_request_keys(fake_api.aioclient_mock)) == sorted(
         [
-            *(
-                fake_api.account.profile_responses.keys()
-                - ACTIVE_CONTRACT_PROFILE_KEYS
-                - SECOND_UPDATE_STATISTICS_PROFILE_KEYS
-                - WITHOUT_FIRST_METER_POINT_PROFILE_KEYS
-            ),
+            *(fake_api.account.profile_responses.keys() - ACTIVE_CONTRACT_PROFILE_KEYS - LAST_DAYS_PROFILE_KEYS),
             *REPEATED_PROFILE_KEYS,
+            *ALL_DATA_LAST_DAYS_PROFILE_KEYS,
         ],
     )
 
@@ -371,8 +368,10 @@ async def test_profile_requests(
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-12"),
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
                 ("001", SEVEN_ENERGY, "2026-05-01", "2026-05-31"),
-                # Statistics: the last 30 days up to yesterday.
+                # Statistics: the last 30 days up to yesterday and the quarter-hour values of the newest days.
                 ("001", SEVEN_ENERGY, "2026-05-29", "2026-06-27"),
+                ("001", SEVEN_ENERGY, "2026-06-25", "2026-06-25"),
+                ("001", SEVEN_ENERGY, "2026-06-26", "2026-06-26"),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
@@ -520,6 +519,7 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2026-05-01", "2026-05-31"),
                 ("002", "", "2026-06-27", "2026-06-27"),
                 *STATISTICS_PROFILE_KEYS,
+                *NEWEST_DAYS_PROFILE_KEYS,
                 ("002", "", "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(NOW),
@@ -534,6 +534,8 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
                 *STATISTICS_PROFILE_KEYS,
+                ("001", "", "2026-06-25", "2026-06-25"),
+                ("001", "", "2026-06-26", "2026-06-26"),
                 # The time range of the statistics is the same as the one of all data.
                 ("002", "", "2026-06-17", "2026-06-27"),
             ],
@@ -550,6 +552,16 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
                 *STATISTICS_PROFILE_KEYS,
+                ("001", "", "2026-06-18", "2026-06-18"),
+                ("001", "", "2026-06-19", "2026-06-19"),
+                ("001", "", "2026-06-20", "2026-06-20"),
+                ("001", "", "2026-06-21", "2026-06-21"),
+                ("001", "", "2026-06-22", "2026-06-22"),
+                ("001", "", "2026-06-23", "2026-06-23"),
+                ("001", "", "2026-06-24", "2026-06-24"),
+                ("001", "", "2026-06-25", "2026-06-25"),
+                ("001", "", "2026-06-26", "2026-06-26"),
+                ("002", "", "2026-06-20", "2026-06-20"),
                 # The time range of the statistics is the same as the one of all data.
                 ("002", "", "2026-06-17", "2026-06-27"),
             ],
@@ -564,6 +576,16 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2023-10-18", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
                 *STATISTICS_PROFILE_KEYS,
+                ("001", "", "2026-06-22", "2026-06-22"),
+                ("001", "", "2026-06-23", "2026-06-23"),
+                ("001", "", "2026-06-24", "2026-06-24"),
+                ("001", "", "2026-06-25", "2026-06-25"),
+                ("001", "", "2026-06-26", "2026-06-26"),
+                ("002", "", "2026-06-22", "2026-06-22"),
+                ("002", "", "2026-06-23", "2026-06-23"),
+                ("002", "", "2026-06-24", "2026-06-24"),
+                ("002", "", "2026-06-25", "2026-06-25"),
+                ("002", "", "2026-06-26", "2026-06-26"),
                 ("002", "", "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 9, 1, 12, 0, tzinfo=VIENNA)),
@@ -585,6 +607,7 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("006", "", "2026-05-01", "2026-05-31"),
                 ("006", "", "2026-06-01", "2026-06-01"),
                 *STATISTICS_PROFILE_KEYS,
+                *NEWEST_DAYS_PROFILE_KEYS,
                 ("002", "", "2026-05-29", "2026-06-27"),
                 # The time range of the statistics is the same as the one of all data.
                 ("005", "", "2026-05-16", "2026-06-10"),

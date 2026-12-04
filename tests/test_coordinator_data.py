@@ -9,6 +9,7 @@ from typing import Final
 from zoneinfo import ZoneInfo
 
 from custom_components.netzooe_eservice.const import CONF_FREQUENT_UPDATES
+from tests.const import SECOND_ENERGY_COMMUNITY
 from tests.const import SEVEN_ENERGY
 from tests.const import ProfileRequestKey
 
@@ -69,12 +70,32 @@ LAST_MONTH_PROFILE_RESPONSES: Final[dict[ProfileRequestKey, list[dict[str, Any]]
 
 # Profiles of the household meter point that are only requested without the data of inactive contract accounts,
 # they start with the active contract on 2026-06-17.
-# Statistics of the first meter point: the daily values of the last 30 days and the quarter-hour values of the first
-# 10 days, the requests are shared by all meter points.
-STATISTICS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
-    ("001", "", "2026-05-29", "2026-06-27"),
-    *(("001", "", f"2026-05-{day}", f"2026-05-{day}") for day in range(29, 32)),
-    *(("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(1, 8)),
+# Statistics of the first meter point: the daily values of the last 30 days.
+STATISTICS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [("001", "", "2026-05-29", "2026-06-27")]
+# Statistics of the meter points: the quarter-hour values of the newest days, the requests are shared by all meter
+# points and energy communities.
+NEWEST_DAYS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
+    (number, "", day, day) for number in ("001", "002") for day in ("2026-06-25", "2026-06-26")
+]
+# Profiles of single days of the last days: the last day profiles of the sensors and the quarter-hour values for the
+# statistics, which days depend on the date, the options and the update.
+LAST_DAYS_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
+    (number, energy_community_id, f"2026-06-{day}", f"2026-06-{day}")
+    for number in ("001", "002")
+    for energy_community_id in ("", SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
+    for day in range(17, 28)
+}
+# Profiles of single days of the last days with all data: the last day profiles of the meter points and the
+# quarter-hour values of the newest days of all statistics of a meter point, the requests are shared by all of them.
+ALL_DATA_LAST_DAYS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
+    *((number, "", day, day) for number in ("001", "002") for day in ("2026-06-25", "2026-06-26", "2026-06-27")),
+    *(
+        ("001", energy_community_id, day, day)
+        for energy_community_id in (SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
+        for day in ("2026-06-25", "2026-06-26")
+    ),
+    ("002", SEVEN_ENERGY, "2026-06-26", "2026-06-26"),
+    ("002", SECOND_ENERGY_COMMUNITY, "2026-06-26", "2026-06-26"),
 ]
 # The statistics request the same time range as the L1 sensors of the inactive household meter point.
 REPEATED_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [

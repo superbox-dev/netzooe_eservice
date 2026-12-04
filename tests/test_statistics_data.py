@@ -27,22 +27,19 @@ SUPPLIER_IMPORT_STATISTIC_ID: Final[str] = "netzooe_eservice:at00000000000000000
 # The last 30 days up to the last day with profile data (2026-06-27).
 WINDOW_START: Final[datetime] = datetime(2026, 5, 29, tzinfo=VIENNA)
 WINDOW_END: Final[datetime] = datetime(2026, 6, 28, tzinfo=VIENNA)
-# Days of the export whose quarter-hour values the first full update loads, the newest from the last day profile.
-FIRST_UPDATE_HOURLY_DAYS: Final[list[date]] = [
-    *(date(2026, 5, day) for day in range(29, 32)),
-    *(date(2026, 6, day) for day in range(1, 8)),
-    date(2026, 6, 27),
-]
+# Days whose quarter-hour values the first full update loads for all statistics of a meter point, the newest days
+# first. The meter points have the last day from the last day profile.
+FIRST_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 26), date(2026, 6, 27)]
 # Days of the export whose quarter-hour values the second full update loads.
-SECOND_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, day) for day in range(8, 18)]
+SECOND_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 24), date(2026, 6, 25)]
 # Without data from before the current contract, the import starts with the contract on 2026-06-17.
 CONTRACT_START: Final[datetime] = datetime(2026, 6, 17, tzinfo=VIENNA)
 
 # Daily profile of the export window, the value of 2026-05-30 is changed after the first update.
 EXPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("001", "", "2026-05-29", "2026-06-27")
 IMPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", "", "2026-05-29", "2026-06-27")
-CHANGED_DAY: Final[date] = date(2026, 5, 30)
-CHANGED_DAY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-05-30", "2026-05-30")
+CHANGED_DAY: Final[date] = date(2026, 6, 26)
+CHANGED_DAY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-06-26", "2026-06-26")
 
 # Sum of the import statistics before the window, shortly before and long before it.
 SUM_BEFORE: Final[float] = 100.0
@@ -59,7 +56,6 @@ SEVEN_IMPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", SEVEN_ENERGY, "2026-
 SEVEN_STATISTIC_ID: Final[str] = "netzooe_eservice:at0000000000000000000000011111111_cc100087_{}"
 SEVEN_IMPORT_STATISTIC_ID: Final[str] = "netzooe_eservice:at0000000000000000000000011111112_cc100087_{}"
 # Second active energy community of the photovoltaics and household meter point.
-SECOND_ENERGY_COMMUNITY_CODE: Final[str] = "RC103550"
 SECOND_EXPORT_STATISTIC_ID: Final[str] = (
     "netzooe_eservice:at0000000000000000000000011111111_rc103550_energy_community_export"
 )
@@ -72,12 +68,9 @@ GENERATION: Final[str] = "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR"
 OVER_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR"
 OWN_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OWN_COVERAGE"
 # Days whose quarter-hour values of the energy community are loaded when the meter points have no profile data.
-ENERGY_COMMUNITY_HOURLY_DAYS: Final[list[date]] = [
-    *(date(2026, 5, day) for day in range(29, 32)),
-    *(date(2026, 6, day) for day in range(1, 8)),
-]
+ENERGY_COMMUNITY_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 25), date(2026, 6, 26), date(2026, 6, 27)]
 # Last day of the statistics while the energy community share of the last day of the portal is not complete.
-LAST_COMPLETE_DAY: Final[datetime] = datetime(2026, 6, 26, tzinfo=VIENNA)
+LAST_COMPLETE_DAY: Final[date] = date(2026, 6, 26)
 # Names of the devices of the energy community 7Energy, the names of their statistics start with them.
 SEVEN_EXPORT_DEVICE_NAME: Final[str] = (
     "Photovoltaik: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
