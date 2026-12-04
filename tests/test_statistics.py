@@ -10,6 +10,7 @@ from collections import defaultdict
 from datetime import date
 from datetime import datetime
 from datetime import timedelta
+from functools import partial
 from http import HTTPStatus
 from typing import TYPE_CHECKING
 from typing import Any
@@ -17,6 +18,7 @@ from typing import Final
 
 import pytest
 from homeassistant.components.recorder import get_instance
+from homeassistant.components.recorder.history import get_significant_states
 from homeassistant.components.recorder.models import StatisticData
 from homeassistant.components.recorder.models import StatisticMeanType
 from homeassistant.components.recorder.models import StatisticMetaData
@@ -24,6 +26,7 @@ from homeassistant.components.recorder.statistics import async_add_external_stat
 from homeassistant.components.recorder.statistics import get_metadata
 from homeassistant.components.recorder.statistics import statistics_during_period
 from homeassistant.config_entries import SOURCE_REAUTH
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import UnitOfEnergy
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant.components.recorder.common import async_block_recorder
@@ -65,6 +68,7 @@ from tests.test_statistics_data import LAST_COMPLETE_DAY
 from tests.test_statistics_data import MPAN_1
 from tests.test_statistics_data import OVER_COVERAGE
 from tests.test_statistics_data import OWN_COVERAGE
+from tests.test_statistics_data import QUEUED_ENTITY_ID
 from tests.test_statistics_data import RECORDER_BLOCK_SECONDS
 from tests.test_statistics_data import REVOKED_STATISTIC_ID
 from tests.test_statistics_data import SECOND_EXPORT_HISTORY_KEY
@@ -902,3 +906,24 @@ async def _start_update(
     fake_api.register_auth_request()
     fake_api.register_requests()
     await next_update(hass, freezer)
+
+
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_setup_before_recorder_ready(hass: HomeAssistant, mock_config_entry: MockConfigEntry) -> None:
+    """Test that the setup does not wait for the recorder before it is ready.
+
+    The recorder writes only after Home Assistant has started, which waits for the setup.
+    """
+    await hass.config.async_set_time_zone("Europe/Vienna")
+    get_instance(hass).async_recorder_ready.clear()
+    await async_block_recorder(hass, RECORDER_BLOCK_SECONDS)
+    # During the start, the recorder has the events of the other integrations in its queue.
+    hass.states.async_set(QUEUED_ENTITY_ID, "on")
+
+    await setup_integration(hass, mock_config_entry)
+    states: dict[str, list[State | dict[str, Any]]] = await get_instance(hass).async_add_executor_job(
+        partial(get_significant_states, hass, dt_util.utcnow() - timedelta(hours=1), entity_ids=[QUEUED_ENTITY_ID])
+    )
+
+    assert mock_config_entry.state is ConfigEntryState.LOADED
+    assert not states

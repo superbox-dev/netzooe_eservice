@@ -85,7 +85,9 @@ SECOND_HISTORY_START: Final[datetime] = datetime(2026, 3, 30, tzinfo=VIENNA)
 # The third full update adds the 30 days before them.
 THIRD_HISTORY_START: Final[datetime] = datetime(2026, 2, 28, tzinfo=VIENNA)
 # Seconds the recorder is blocked, so two full updates run before it writes the statistics of the first one.
-RECORDER_BLOCK_SECONDS: Final[float] = 1.0
+RECORDER_BLOCK_SECONDS: Final[float] = 2.0
+# Entity of another integration whose state is in the queue of the recorder during the start.
+QUEUED_ENTITY_ID: Final[str] = "switch.other_integration"
 EXPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-04-29", "2026-05-28")
 IMPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-04-29", "2026-05-28")
 SECOND_EXPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-03-30", "2026-04-28")

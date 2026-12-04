@@ -275,8 +275,10 @@ class EnergyStatistics:
         days, and at last the days before the first day of every statistic get their daily values.
         """
         # The reads wait for the writes of an earlier update, e.g. one cancelled by a reload, so they see its raised
-        # sums.
-        await get_instance(self.hass).async_block_till_done()
+        # sums. Before the recorder is ready, it does not write until Home Assistant has started, which waits for the
+        # setup of the integration, and there is no earlier update yet.
+        if get_instance(self.hass).async_recorder_ready.is_set():
+            await get_instance(self.hass).async_block_till_done()
         plans: list[SourcePlan] = [plan for source in sources if (plan := await self._async_plan(source)) is not None]
 
         if self.history:
