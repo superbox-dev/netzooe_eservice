@@ -1,0 +1,61 @@
+[
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-06-02T00:00:00",
+    "to": "2026-06-02T23:59:59",
+    "type": "ACTIVE_CURRENT",
+    "unit": "KWH",
+    "granularity": "QUARTER_OF_AN_HOUR",
+    "contractPower": 4.0,
+    "profileTypeContent": {
+      "header": "Wirkenergie",
+      "body": "Bezogene oder eingespeiste Wirkenergie des Zählpunkts.",
+      "bodyText": "Bezogene oder eingespeiste Wirkenergie des Zählpunkts."
+    },
+    "sum": {
+      "value": 7.5,
+      "unit": "KWH"
+    },
+    "profileValues": [
+      {
+        "datetime": "2026-06-02T04:00:00Z",
+        "value": 0.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-02T04:15:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-02T10:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-02T10:30:00Z",
+        "value": 2.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-02T17:45:00Z",
+        "value": 2.5,
+        "status": "VALID"
+      }
+    ],
+    "average": {
+      "value": 1.5,
+      "unit": "KWH"
+    },
+    "maximum": {
+      "value": 2.5,
+      "unit": "KWH",
+      "dateTime": "2026-06-02T17:45:00Z"
+    },
+    "minimum": {
+      "value": 0.5,
+      "unit": "KWH",
+      "dateTime": "2026-06-02T04:00:00Z"
+    }
+  }
+]
