@@ -47,3 +47,29 @@ SUM_BEFORE: Final[float] = 100.0
 HOUSEHOLD_MPAN: Final[str] = "AT0000000000000000000000011111112"
 # Sensor whose new value shows that the sensors are updated although the statistics fail.
 SNAP_STATUS_ENTITY_ID: Final[str] = "sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status"
+
+MPAN_1: Final[str] = "AT0000000000000000000000011111111"
+SEVEN_ENERGY: Final[str] = "ATCC9999DYNAMCC100087000000000002"
+# Daily profiles of the last 30 days of the energy community 7Energy of the photovoltaics and household meter point.
+SEVEN_EXPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("001", SEVEN_ENERGY, "2026-05-29", "2026-06-27")
+SEVEN_IMPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", SEVEN_ENERGY, "2026-05-29", "2026-06-27")
+SEVEN_STATISTIC_ID: Final[str] = "netzooe_eservice:at0000000000000000000000011111111_cc100087_{}"
+SEVEN_IMPORT_STATISTIC_ID: Final[str] = "netzooe_eservice:at0000000000000000000000011111112_cc100087_{}"
+# Revoked energy community of the photovoltaics meter point.
+REVOKED_STATISTIC_ID: Final[str] = "netzooe_eservice:at0000000000000000000000011111111_rc100930_energy_community_export"
+GENERATION: Final[str] = "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR"
+OVER_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR"
+CONSUMPTION: Final[str] = "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR"
+OWN_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OWN_COVERAGE"
+# Days whose quarter-hour values of the energy community are loaded when the meter points have no profile data.
+ENERGY_COMMUNITY_HOURLY_DAYS: Final[list[date]] = [
+    *(date(2026, 5, day) for day in range(29, 32)),
+    *(date(2026, 6, day) for day in range(1, 8)),
+]
+# Last day of the statistics while the energy community share of the last day of the portal is not complete.
+LAST_COMPLETE_DAY: Final[datetime] = datetime(2026, 6, 26, tzinfo=VIENNA)
+# Names of the devices of the energy community 7Energy, the names of their statistics start with them.
+SEVEN_EXPORT_DEVICE_NAME: Final[str] = (
+    "Photovoltaik: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
+)
+SEVEN_IMPORT_DEVICE_NAME: Final[str] = "Haushalt: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111112)"

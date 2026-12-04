@@ -13,6 +13,7 @@ from homeassistant.const import CONF_PASSWORD
 from homeassistant.const import CONF_USERNAME
 from homeassistant.const import Platform
 from netzooe_eservice_api.constants import ConsentStatus
+from netzooe_eservice_api.constants import ProfileType
 from netzooe_eservice_api.constants import SnapStatus
 from netzooe_eservice_api.constants import SynthProfile
 
@@ -83,6 +84,25 @@ METER_POINT_DEVICE_TYPES: Final[dict[str, str]] = {
 STATISTICS_DIRECTIONS: Final[dict[str, str]] = {
     DeviceType.HOUSEHOLD.value: "import",
     DeviceType.PHOTOVOLTAICS.value: "export",
+}
+# Profile type whose values are added and profile type whose values are subtracted, if any.
+type ProfileTypes = tuple[ProfileType, ProfileType | None]
+# Profile types of the energy of the energy community and of the supplier by the direction of the meter point.
+ENERGY_COMMUNITY_PROFILE_TYPES: Final[dict[str, dict[str, ProfileTypes]]] = {
+    "import": {
+        "energy_community": (ProfileType.ENERGY_COMMUNITY_OWN_COVERAGE, None),
+        "supplier": (
+            ProfileType.ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR,
+            ProfileType.ENERGY_COMMUNITY_OWN_COVERAGE,
+        ),
+    },
+    "export": {
+        "energy_community": (
+            ProfileType.ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR,
+            ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR,
+        ),
+        "supplier": (ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR, None),
+    },
 }
 ENERGY_COMMUNITY_DEVICE_TYPES: Final[dict[str, str]] = {
     SynthProfile.HOUSEHOLD.value: DeviceType.ENERGY_COMMUNITY_IMPORT.value,

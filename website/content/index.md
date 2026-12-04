@@ -253,11 +253,26 @@ Every meter point has a statistic with its hourly energy (L1) for the energy das
 The meter point number is in lower case, e.g. `netzooe_eservice:at0000000000000000000000000000001_import`. Add the
 statistic in the energy dashboard settings under "Electricity grid".
 
+Every energy community has two statistics with the hourly energy of its sensors "L1/L2/L3", the energy shared with
+the energy community and the energy of the supplier:
+
+| Meter point   | Statistic ID                                                           |
+|---------------|------------------------------------------------------------------------|
+| Household     | `netzooe_eservice:<meter point number>_<code>_energy_community_import` |
+|               | `netzooe_eservice:<meter point number>_<code>_supplier_import`         |
+| Photovoltaics | `netzooe_eservice:<meter point number>_<code>_energy_community_export` |
+|               | `netzooe_eservice:<meter point number>_<code>_supplier_export`         |
+
+The code is the one in the entity IDs of the energy community, e.g. `cc100001`. Revoked energy communities only have
+statistics with the option to show them.
+
 - The statistics start with the last 30 days up to the last day with data, there are no older values.
 - Every full update rewrites the last 30 days, so corrections of the portal are taken over.
 - A day first has its daily value at midnight. The hourly values follow with the next full updates, at most 10 days
-  per full update for all meter points together, the oldest first.
+  per full update for all meter points and energy communities together, the meter points and the oldest days first.
 - The values are usually available up to yesterday, the energy dashboard shows today without values.
+- The energy community share of a day is usually complete a day later. The statistics of an energy community end
+  before the days whose share is not complete yet.
 - If the portal fails while the statistics are loaded, the sensors are still updated. The statistics catch up with
   the next full update.
 
@@ -315,7 +330,8 @@ automation:
 - The requests of an update run in parallel, at most 4 at the same time.
 - New meter points and energy communities are added after an update, without a restart.
 - Devices that the portal no longer returns are removed.
-- A full update also loads the statistics for the energy dashboard, with at most 10 additional requests.
+- A full update also loads the statistics for the energy dashboard, with one request per meter point and energy
+  community and at most 10 additional requests.
 
 ## Known limitations
 

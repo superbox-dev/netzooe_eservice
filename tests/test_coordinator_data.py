@@ -77,9 +77,15 @@ STATISTICS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
     *(("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(1, 8)),
 ]
 # The statistics request the same time range as the L1 sensors of the inactive household meter point.
-REPEATED_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [("005", "", "2026-05-16", "2026-06-10")]
+REPEATED_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
+    ("005", "", "2026-05-16", "2026-06-10"),
+    ("005", SEVEN_ENERGY, "2026-05-16", "2026-06-10"),
+]
 ACTIVE_CONTRACT_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
     ("002", "", "2026-06-17", "2026-06-27"),
     ("002", SEVEN_ENERGY, "2026-06-17", "2026-06-28"),
     ("002", "AT00300000000RC103550000000985681", "2026-06-17", "2026-06-28"),
+    # The statistics of the energy communities end yesterday.
+    ("002", SEVEN_ENERGY, "2026-06-17", "2026-06-27"),
+    ("002", "AT00300000000RC103550000000985681", "2026-06-17", "2026-06-27"),
 }

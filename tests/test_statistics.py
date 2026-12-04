@@ -28,6 +28,7 @@ from pytest_homeassistant.components.recorder.common import async_wait_recording
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMockResponse
 
 from custom_components.netzooe_eservice.const import CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
+from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
 from custom_components.netzooe_eservice.const import DOMAIN
 from custom_components.netzooe_eservice.const import STATISTICS_DAYS
 from tests import next_update
@@ -39,14 +40,28 @@ from tests.const import PROFILE_URL
 from tests.const import SECOND_UPDATE_STATISTICS_PROFILE_KEYS
 from tests.test_statistics_data import CHANGED_DAY
 from tests.test_statistics_data import CHANGED_DAY_KEY
+from tests.test_statistics_data import CONSUMPTION
 from tests.test_statistics_data import CONTRACT_START
+from tests.test_statistics_data import ENERGY_COMMUNITY_HOURLY_DAYS
 from tests.test_statistics_data import EXPORT_STATISTIC_ID
 from tests.test_statistics_data import EXPORT_WINDOW_KEY
 from tests.test_statistics_data import FIRST_UPDATE_HOURLY_DAYS
+from tests.test_statistics_data import GENERATION
 from tests.test_statistics_data import HOURS_PER_DAY
 from tests.test_statistics_data import HOUSEHOLD_MPAN
 from tests.test_statistics_data import IMPORT_STATISTIC_ID
+from tests.test_statistics_data import LAST_COMPLETE_DAY
+from tests.test_statistics_data import MPAN_1
+from tests.test_statistics_data import OVER_COVERAGE
+from tests.test_statistics_data import OWN_COVERAGE
+from tests.test_statistics_data import REVOKED_STATISTIC_ID
 from tests.test_statistics_data import SECOND_UPDATE_HOURLY_DAYS
+from tests.test_statistics_data import SEVEN_EXPORT_DEVICE_NAME
+from tests.test_statistics_data import SEVEN_EXPORT_WINDOW_KEY
+from tests.test_statistics_data import SEVEN_IMPORT_DEVICE_NAME
+from tests.test_statistics_data import SEVEN_IMPORT_STATISTIC_ID
+from tests.test_statistics_data import SEVEN_IMPORT_WINDOW_KEY
+from tests.test_statistics_data import SEVEN_STATISTIC_ID
 from tests.test_statistics_data import SNAP_STATUS_ENTITY_ID
 from tests.test_statistics_data import SUM_BEFORE
 from tests.test_statistics_data import VIENNA
@@ -127,6 +142,17 @@ async def _statistics(hass: HomeAssistant, statistic_id: str, /) -> list[Statist
 def _rows_per_day(rows: list[StatisticsRow], /) -> Counter[date]:
     """Return the number of statistics rows of every local day."""
     return Counter(dt_util.utc_from_timestamp(row["start"]).astimezone(VIENNA).date() for row in rows)
+
+
+def _type_sum(fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, profile_type: str, /) -> float:
+    """Return the sum of the values of a profile type of a profile response."""
+    total: float = sum(
+        value["value"]
+        for item in fake_api.profile_responses[key]
+        if item["type"] == profile_type
+        for value in item["profileValues"]
+    )
+    return total
 
 
 def _daily_sum(fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, /) -> float:
@@ -337,3 +363,156 @@ async def test_statistics_authentication_error_starts_reauth(
     assert [(flow["handler"], flow["context"].get("source")) for flow in hass.config_entries.flow.async_progress()] == [
         (DOMAIN, SOURCE_REAUTH)
     ]
+
+
+@pytest.mark.parametrize(
+    ("statistic_id", "window_key", "added", "subtracted", "name"),
+    [
+        (
+            SEVEN_STATISTIC_ID.format("energy_community_export"),
+            SEVEN_EXPORT_WINDOW_KEY,
+            GENERATION,
+            OVER_COVERAGE,
+            f"{SEVEN_EXPORT_DEVICE_NAME} energy community export",
+        ),
+        (
+            SEVEN_STATISTIC_ID.format("supplier_export"),
+            SEVEN_EXPORT_WINDOW_KEY,
+            OVER_COVERAGE,
+            None,
+            f"{SEVEN_EXPORT_DEVICE_NAME} supplier export",
+        ),
+        (
+            SEVEN_IMPORT_STATISTIC_ID.format("energy_community_import"),
+            SEVEN_IMPORT_WINDOW_KEY,
+            OWN_COVERAGE,
+            None,
+            f"{SEVEN_IMPORT_DEVICE_NAME} energy community import",
+        ),
+        (
+            SEVEN_IMPORT_STATISTIC_ID.format("supplier_import"),
+            SEVEN_IMPORT_WINDOW_KEY,
+            CONSUMPTION,
+            OWN_COVERAGE,
+            f"{SEVEN_IMPORT_DEVICE_NAME} supplier import",
+        ),
+    ],
+    ids=["energy_community_export", "supplier_export", "energy_community_import", "supplier_import"],
+)
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_energy_community_first_import(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    statistic_id: str,
+    window_key: ProfileRequestKey,
+    added: str,
+    subtracted: str | None,
+    name: str,
+) -> None:
+    """Test that the energy community and supplier statistics have the daily values of the last 30 days.
+
+    The meter points use the requests of single days of the first update.
+    """
+    await _setup(hass, mock_config_entry)
+
+    rows: list[StatisticsRow] = await _statistics(hass, statistic_id)
+    metadata: dict[str, tuple[int, StatisticMetaData]] = await get_instance(hass).async_add_executor_job(
+        lambda: get_metadata(hass, statistic_ids={statistic_id}),
+    )
+
+    assert set(_rows_per_day(rows).values()) == {1}
+    assert len(rows) == STATISTICS_DAYS
+    assert rows[-1]["sum"] == pytest.approx(
+        _type_sum(fake_api, window_key, added) - (_type_sum(fake_api, window_key, subtracted) if subtracted else 0.0),
+    )
+    assert metadata[statistic_id][1]["name"] == name
+
+
+@pytest.mark.parametrize("kind", ["energy_community_export", "supplier_export"])
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_energy_community_hourly_values(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    kind: str,
+) -> None:
+    """Test that the energy communities get hourly values from the requests of single days the meter points leave."""
+    fake_api.aioclient_mock.clear_requests()
+    fake_api.register_auth_request()
+    fake_api.register_requests(
+        pod_details={
+            mpan: {
+                key: value for key, value in fake_api.account.pod_details[mpan].items() if key != "availableTimeRange"
+            }
+            for mpan in (MPAN_1, HOUSEHOLD_MPAN)
+        },
+    )
+
+    await _setup(hass, mock_config_entry)
+
+    rows: list[StatisticsRow] = await _statistics(hass, SEVEN_STATISTIC_ID.format(kind))
+    rows_per_day: Counter[date] = _rows_per_day(rows)
+
+    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(ENERGY_COMMUNITY_HOURLY_DAYS)
+    assert {count for day, count in rows_per_day.items() if day not in ENERGY_COMMUNITY_HOURLY_DAYS} == {1}
+    assert rows[-1]["sum"] == pytest.approx(
+        _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, GENERATION)
+        - _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, OVER_COVERAGE)
+        if kind == "energy_community_export"
+        else _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, OVER_COVERAGE),
+    )
+
+
+@pytest.mark.parametrize(
+    "last_value",
+    [{"status": "MISSING"}, None],
+    ids=["not_complete", "missing"],
+)
+@pytest.mark.parametrize("kind", ["energy_community_import", "supplier_import"])
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_energy_community_incomplete_last_day(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    last_value: dict[str, Any] | None,
+    kind: str,
+) -> None:
+    """Test that the statistics end before the last day while its energy community share is not complete."""
+    window: list[dict[str, Any]] = copy.deepcopy(fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY])
+    own_coverage: dict[str, Any] = next(item for item in window if item["type"] == OWN_COVERAGE)
+    own_coverage["profileValues"] = [
+        *own_coverage["profileValues"][:-1],
+        *([own_coverage["profileValues"][-1] | last_value] if last_value else []),
+    ]
+    fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY] = window
+
+    await _setup(hass, mock_config_entry)
+
+    rows: list[StatisticsRow] = await _statistics(hass, SEVEN_IMPORT_STATISTIC_ID.format(kind))
+
+    assert rows[-1]["start"] == LAST_COMPLETE_DAY.timestamp()
+
+
+@pytest.mark.parametrize(
+    ("entry_options", "expected"),
+    [
+        ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: True}, {REVOKED_STATISTIC_ID}),
+        ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: False}, set()),
+    ],
+    ids=["revoked_shown", "revoked_hidden"],
+)
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_revoked_energy_community(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    expected: set[str],
+) -> None:
+    """Test that a revoked energy community only has statistics if revoked energy communities are shown."""
+    await _setup(hass, mock_config_entry)
+
+    metadata: dict[str, tuple[int, StatisticMetaData]] = await get_instance(hass).async_add_executor_job(
+        lambda: get_metadata(hass, statistic_ids={REVOKED_STATISTIC_ID}),
+    )
+
+    assert set(metadata) == expected

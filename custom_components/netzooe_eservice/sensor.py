@@ -30,10 +30,12 @@ from netzooe_eservice_api.constants import ProfileType
 
 from .const import ATTRIBUTE_PRECISION
 from .const import DOMAIN
+from .const import ENERGY_COMMUNITY_PROFILE_TYPES
 from .const import QUARTER_HOURS_PER_HOUR
 from .const import SNAP_STATUS_OPTIONS
 from .const import STATUS_OPTIONS
 from .const import DeviceType
+from .const import ProfileTypes
 from .entity import NetzOOEeServiceEntity
 from .util import short_device_id
 
@@ -54,7 +56,6 @@ PARALLEL_UPDATES: Final[int] = 0
 
 type Direction = Literal["import", "export"]
 # Profile type whose values are added and the optional one whose values are subtracted.
-type ProfileTypes = tuple[ProfileType, ProfileType | None]
 
 
 class NetzOOEeServiceSensorEntity(NetzOOEeServiceEntity, SensorEntity):
@@ -589,22 +590,16 @@ SENSOR_ENERGY_COMMUNITY_DEFAULT_TYPES: Final[list[NetzOOEeServiceSensorEntityDes
 SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = (
     _energy_community_descriptions(
         "import",
-        energy_community=(ProfileType.ENERGY_COMMUNITY_OWN_COVERAGE, None),
-        supplier=(
-            ProfileType.ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR,
-            ProfileType.ENERGY_COMMUNITY_OWN_COVERAGE,
-        ),
+        energy_community=ENERGY_COMMUNITY_PROFILE_TYPES["import"]["energy_community"],
+        supplier=ENERGY_COMMUNITY_PROFILE_TYPES["import"]["supplier"],
     )
 )
 
 SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = (
     _energy_community_descriptions(
         "export",
-        energy_community=(
-            ProfileType.ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR,
-            ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR,
-        ),
-        supplier=(ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR, None),
+        energy_community=ENERGY_COMMUNITY_PROFILE_TYPES["export"]["energy_community"],
+        supplier=ENERGY_COMMUNITY_PROFILE_TYPES["export"]["supplier"],
     )
 )
 

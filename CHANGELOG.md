@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added the attribute `timeline` with the peak power of every month to `last_month_peak_import_power`
   ([Issue #72][issue-72]).
 - Added statistics of the hourly energy for the energy dashboard ([Issue #73][issue-73]).
+- Added statistics of the energy communities for the energy dashboard ([Issue #74][issue-74]).
 
 ### Changed
 
@@ -29,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [issue-71]: https://github.com/superbox-dev/netzooe_eservice/issues/71
 [issue-72]: https://github.com/superbox-dev/netzooe_eservice/issues/72
 [issue-73]: https://github.com/superbox-dev/netzooe_eservice/issues/73
+[issue-74]: https://github.com/superbox-dev/netzooe_eservice/issues/74
 
 ## [1.4.0] - 2026-12-03
 

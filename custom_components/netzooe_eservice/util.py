@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import asyncio
 from typing import TYPE_CHECKING
+from typing import NamedTuple
 
 from .const import MAX_PARALLEL_REQUESTS
 from .const import SHORT_DEVICE_ID_PATTERN
@@ -15,6 +16,20 @@ if TYPE_CHECKING:
     from collections.abc import Awaitable
     from collections.abc import Callable
     from collections.abc import Iterable
+    from datetime import date
+
+
+class DateRange(NamedTuple):
+    """First and last day of a time range."""
+
+    date_from: date
+    date_to: date
+
+    def intersection(self, other: DateRange) -> DateRange | None:
+        """Return the days of both time ranges, or `None` if they have no day in common."""
+        date_from: date = max(self.date_from, other.date_from)
+        date_to: date = min(self.date_to, other.date_to)
+        return DateRange(date_from, date_to) if date_from <= date_to else None
 
 
 def short_device_id(device_id: str) -> str:

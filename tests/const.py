@@ -46,6 +46,17 @@ MPAN_1: Final[str] = "AT0000000000000000000000011111111"
 SECOND_UPDATE_STATISTICS_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
     ("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(8, 18)
 }
+# Quarter-hour profiles of single days for the statistics that are only requested without data of the first meter point.
+WITHOUT_FIRST_METER_POINT_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
+    *(
+        (number, energy_community_id, day, day)
+        for number, energy_community_id in (("001", SEVEN_ENERGY), ("002", ""))
+        for day in (
+            *(f"2026-05-{day}" for day in range(29, 32)),
+            *(f"2026-06-{day:02d}" for day in range(1, 8)),
+        )
+    ),
+}
 # Number of meter points of the account without an active contract.
 INACTIVE_METER_POINTS: Final[int] = 2
 

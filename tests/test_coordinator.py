@@ -39,6 +39,7 @@ from tests.const import NOW
 from tests.const import PROFILE_URL
 from tests.const import SECOND_UPDATE_STATISTICS_PROFILE_KEYS
 from tests.const import SEVEN_ENERGY
+from tests.const import WITHOUT_FIRST_METER_POINT_PROFILE_KEYS
 from tests.const import WSEG
 from tests.test_coordinator_data import ACTIVE_CONTRACT_PROFILE_KEYS
 from tests.test_coordinator_data import DST_END
@@ -349,6 +350,7 @@ async def test_profile_requests(
                 fake_api.account.profile_responses.keys()
                 - ACTIVE_CONTRACT_PROFILE_KEYS
                 - SECOND_UPDATE_STATISTICS_PROFILE_KEYS
+                - WITHOUT_FIRST_METER_POINT_PROFILE_KEYS
             ),
             *REPEATED_PROFILE_KEYS,
         ],
@@ -369,6 +371,8 @@ async def test_profile_requests(
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-12"),
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
                 ("001", SEVEN_ENERGY, "2026-05-01", "2026-05-31"),
+                # Statistics: the last 30 days up to yesterday.
+                ("001", SEVEN_ENERGY, "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
@@ -379,6 +383,8 @@ async def test_profile_requests(
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
                 ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-19"),
                 ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-28"),
+                # Statistics: the last 30 days up to yesterday.
+                ("001", SEVEN_ENERGY, "2026-05-30", "2026-06-28"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 7, 5, 12, 0, tzinfo=VIENNA)),
         ),
@@ -389,6 +395,8 @@ async def test_profile_requests(
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
                 ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-27"),
                 ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-28"),
+                # Statistics: the last 30 days up to yesterday.
+                ("001", SEVEN_ENERGY, "2026-05-30", "2026-06-28"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 7, 13, 12, 0, tzinfo=VIENNA)),
         ),
@@ -397,6 +405,8 @@ async def test_profile_requests(
             [
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
                 ("001", SEVEN_ENERGY, "2026-06-01", "2026-06-28"),
+                # Statistics: the last 30 days up to yesterday.
+                ("001", SEVEN_ENERGY, "2026-05-30", "2026-06-28"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 7, 14, 12, 0, tzinfo=VIENNA)),
         ),
@@ -407,6 +417,8 @@ async def test_profile_requests(
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-01-26"),
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-01-31"),
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
+                # Statistics: the last 30 days up to yesterday.
+                ("001", SEVEN_ENERGY, "2026-01-26", "2026-02-10"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 2, 11, 12, 0, tzinfo=VIENNA)),
         ),
@@ -415,6 +427,8 @@ async def test_profile_requests(
             [
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-01-31"),
                 ("001", SEVEN_ENERGY, "2026-01-26", "2026-06-28"),
+                # Statistics: the last 30 days up to yesterday.
+                ("001", SEVEN_ENERGY, "2026-01-26", "2026-02-09"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 2, 10, 12, 0, tzinfo=VIENNA)),
         ),
@@ -426,6 +440,8 @@ async def test_profile_requests(
                 ("002", WSEG, "2024-09-10", "2025-09-30"),
                 ("002", WSEG, "2024-12-01", "2024-12-25"),
                 ("002", WSEG, "2024-12-01", "2024-12-31"),
+                # Statistics: the last 30 days up to yesterday.
+                ("002", WSEG, "2024-12-11", "2025-01-09"),
             ],
             marks=pytest.mark.freeze_time(datetime(2025, 1, 10, 12, 0, tzinfo=VIENNA)),
         ),
@@ -456,10 +472,9 @@ async def test_profile_request_time_ranges(
     energy_communities: set[tuple[str, str]] = {
         (number, energy_community_id) for number, energy_community_id, *_ in expected
     }
-    assert (
-        sorted(key for key in profile_request_keys(fake_api.aioclient_mock) if key[:2] in energy_communities)
-        == expected
-    )
+    assert sorted(
+        key for key in profile_request_keys(fake_api.aioclient_mock) if key[:2] in energy_communities
+    ) == sorted(expected)
 
 
 @pytest.mark.parametrize(
@@ -618,9 +633,8 @@ async def test_meter_point_profile_request_time_ranges(
             [
                 ("001", "", "2026-06-01", "2026-06-27"),
                 ("001", "", "2026-06-27", "2026-06-27"),
-                # The statistics of the days of the contract.
+                # The statistics of the days of the contract, without daily values no single days are requested.
                 ("001", "", "2026-06-01", "2026-06-27"),
-                *(("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(1, 11)),
             ],
         ),
     ],
@@ -988,6 +1002,8 @@ async def test_frequent_updates_full_update_across_dst_change(
     freezer: FrozenDateTimeFactory,
 ) -> None:
     """Test that the full scan interval is measured in real time when DST ends."""
+    # The statistics request other time ranges at this date than the consumption profiles in the responses.
+    fake_api.allow_unknown_profile_requests = True
     # 3.5 hours later, but only 2.5 hours on the wall clock, because DST ends at 03:00.
     _register_full_update(fake_api)
     await next_update(hass, freezer, interval=timedelta(hours=3, minutes=30))
