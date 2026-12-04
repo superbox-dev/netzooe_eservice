@@ -37,6 +37,8 @@ PROFILE_DATA_DELAY: Final[timedelta] = timedelta(days=16)
 MAX_PARALLEL_REQUESTS: Final[int] = 4
 # Converts the energy of a quarter of an hour in kWh to the average power in kW.
 QUARTER_HOURS_PER_HOUR: Final[int] = 4
+# Decimal places of the numbers in the extra state attributes.
+ATTRIBUTE_PRECISION: Final[int] = 2
 
 
 class DeviceType(Enum):

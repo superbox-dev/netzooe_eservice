@@ -97,6 +97,8 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 
 ## Supported functionality
 
+Numbers in the attributes are rounded to 2 decimal places.
+
 ### Sensors of a meter point
 
 | Sensor                                            | Description                                                         |

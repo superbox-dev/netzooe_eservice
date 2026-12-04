@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added the sensors `last_day_peak_import_power` and `last_day_peak_export_power` ([Issue #70][issue-70]).
 - Added the sensors `last_billing_period_import` and `last_billing_period_export` ([Issue #71][issue-71]).
 
+### Changed
+
+- Rounded the numbers in the attributes to 2 decimal places.
+
 [issue-68]: https://github.com/superbox-dev/netzooe_eservice/issues/68
 [issue-69]: https://github.com/superbox-dev/netzooe_eservice/issues/69
 [issue-70]: https://github.com/superbox-dev/netzooe_eservice/issues/70

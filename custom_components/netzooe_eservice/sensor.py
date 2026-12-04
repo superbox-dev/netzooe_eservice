@@ -28,6 +28,7 @@ from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import Granularity
 from netzooe_eservice_api.constants import ProfileType
 
+from .const import ATTRIBUTE_PRECISION
 from .const import DOMAIN
 from .const import QUARTER_HOURS_PER_HOUR
 from .const import SNAP_STATUS_OPTIONS
@@ -180,6 +181,11 @@ def _date(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
+def _round(value: float | None) -> float | None:
+    """Return a number of an extra state attribute rounded to `ATTRIBUTE_PRECISION` decimal places."""
+    return round(value, ATTRIBUTE_PRECISION) if value is not None else None
+
+
 def _sum_by_type(items: list[dict[str, Any]], target_type: ProfileType) -> float:
     """Return the sum of all profile values of the given type."""
     # Start with a float, the portal may return whole numbers as integers.
@@ -232,11 +238,11 @@ def _profile_statistics(item: Mapping[str, Any]) -> dict[str, Any]:
 
     return {
         "resolution": _resolution(item.get("granularity")),
-        "sum": item["sum"]["value"],
-        "average": (item.get("average") or {}).get("value"),
-        "maximum": maximum.get("value"),
+        "sum": _round(item["sum"]["value"]),
+        "average": _round((item.get("average") or {}).get("value")),
+        "maximum": _round(maximum.get("value")),
         "maximum_timestamp": _local_timestamp(maximum.get("dateTime")),
-        "minimum": minimum.get("value"),
+        "minimum": _round(minimum.get("value")),
         "minimum_timestamp": _local_timestamp(minimum.get("dateTime")),
     }
 
@@ -298,7 +304,7 @@ def _trend_descriptions(key: Literal["monthly", "yearly"], /) -> list[NetzOOEeSe
             translation_key=f"{key}_trend_{name}",
             value_fn=lambda data: data[trend][consumption]["sum"],
             extra_state_attributes_fn=lambda data: {
-                "per_day": data[trend][consumption]["perDay"],
+                "per_day": _round(data[trend][consumption]["perDay"]),
                 "days": data[trend][consumption]["days"],
                 "from": data[trend][consumption]["from"],
                 "to": data[trend][consumption]["to"],
@@ -439,7 +445,7 @@ def _last_billing_period_description(direction: Direction, /) -> NetzOOEeService
             return {}
 
         return {
-            "per_day": period["consumptionPerDay"],
+            "per_day": _round(period["consumptionPerDay"]),
             "days": period["nrOfDays"],
             "from": period["from"],
             "to": period["to"],
