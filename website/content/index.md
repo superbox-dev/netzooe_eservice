@@ -87,12 +87,13 @@ Or go to **Settings** → **Devices & services**, select **+ Add integration** a
 
 Go to **Settings** → **Devices & services** → **Netz OÖ eService** and select **Configure**.
 
-| Option                                        | Default  | Description                                                                                                       |
-|-----------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------|
-| Frequent updates (every 15 minutes)           | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                        |
-| Show revoked energy communities               | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                |
-| Include data from before the current contract | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors |
-| Show inactive meter points                    | Disabled | Shows meter points without an active contract, e.g. after moving out                                              |
+| Option                                                    | Default  | Description                                                                                                                   |
+|-----------------------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------------------|
+| Frequent updates (every 15 minutes)                       | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                                    |
+| Show revoked energy communities                           | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                            |
+| Include data from before the current contract             | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors             |
+| Show inactive meter points                                | Disabled | Shows meter points without an active contract, e.g. after moving out                                                          |
+| Import the statistics since the start of the profile data | Disabled | Extends the [statistics for the energy dashboard](#statistics-for-the-energy-dashboard) back to the start of the profile data |
 
 Without **Frequent updates**, all data is refreshed every 3 hours.
 
@@ -250,10 +251,8 @@ Every meter point has a statistic with its hourly energy (L1) for the energy das
 | Household     | `netzooe_eservice:<meter point number>_import` | Statistic grid import - `<device>` | Grid consumption |
 | Photovoltaics | `netzooe_eservice:<meter point number>_export` | Statistic grid export - `<device>` | Return to grid   |
 
-The meter point number is in lower case, e.g. `netzooe_eservice:at0000000000000000000000000000001_import`. Add the
-statistic in the energy dashboard settings under "Electricity grid". All names start with "Statistic" in the language
-of Home Assistant (in German "Statistik"). In the energy dashboard settings, search for `netzooe` to find them among
-the sensors.
+The meter point number is in lower case, e.g. `netzooe_eservice:at0000000000000000000000000000001_import`. All names
+start with "Statistic" in the language of Home Assistant (in German "Statistik").
 
 With energy communities, the energy is split into the energy of every energy community (the energy community share
 of its sensors "L1/L2/L3") and the energy of the supplier:
@@ -274,7 +273,27 @@ point, each with its price.
 Revoked energy communities only have statistics with the option to show them. Without the option, their energy is in
 the statistic of the supplier.
 
-- The statistics start with the last 30 days up to the last day with data, there are no older values.
+#### Set up the energy dashboard
+
+1. Go to **Settings** → **Dashboards** → **Energy** and add a source under **Electricity grid**.
+2. Search for `netzooe` to find the statistics, the search does not find them by their names.
+3. Choose the statistics of every meter point:
+   - Without energy communities: the statistic of the meter point, "Statistic grid import" as grid consumption and
+     "Statistic grid export" as return to grid.
+   - With energy communities, to see them separately: the statistic of the supplier and the one of every energy
+     community, each as its own source with its price.
+4. Never add the statistic of a meter point together with the ones of its supplier and energy communities, its
+   energy would count twice.
+
+The statistic of a photovoltaics meter point is the energy returned to the grid, not the production of the system.
+
+- The statistics start with the last 30 days up to the last day with data. Older days only come with the option
+  **Import the statistics since the start of the profile data**:
+  - Every full update adds the daily values of up to 30 days before the first day of every statistic, at most 6
+    requests per full update, until the start of the profile data is reached.
+  - Then the older days get their hourly values with the requests of a full update the last 30 days do not need, the
+    newest days first. With several years of data this takes several weeks.
+  - When the option is disabled again, the imported days are kept.
 - Every full update rewrites the last 30 days, so corrections of the portal are taken over.
 - A day first has its daily value at midnight. The hourly values follow with the next full updates, at most 10 days
   per full update for all meter points and energy communities together. The newest days come first, each day of all

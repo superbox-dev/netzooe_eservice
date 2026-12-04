@@ -45,6 +45,7 @@ from tests.test_coordinator_data import DST_END
 from tests.test_coordinator_data import ENERGY_COMMUNITY_EXPORT_ENTITY_ID
 from tests.test_coordinator_data import FREQUENT_UPDATES_DISABLED
 from tests.test_coordinator_data import FREQUENT_UPDATES_ENABLED
+from tests.test_coordinator_data import HISTORY_PROFILE_KEYS
 from tests.test_coordinator_data import HOUSEHOLD_METER_POINT
 from tests.test_coordinator_data import INACTIVE_METER_POINT
 from tests.test_coordinator_data import LAST_DAYS_PROFILE_KEYS
@@ -347,7 +348,12 @@ async def test_profile_requests(
     """Test that every consumption profile is requested once for the right contract account and time range."""
     assert sorted(profile_request_keys(fake_api.aioclient_mock)) == sorted(
         [
-            *(fake_api.account.profile_responses.keys() - ACTIVE_CONTRACT_PROFILE_KEYS - LAST_DAYS_PROFILE_KEYS),
+            *(
+                fake_api.account.profile_responses.keys()
+                - ACTIVE_CONTRACT_PROFILE_KEYS
+                - LAST_DAYS_PROFILE_KEYS
+                - HISTORY_PROFILE_KEYS
+            ),
             *REPEATED_PROFILE_KEYS,
             *ALL_DATA_LAST_DAYS_PROFILE_KEYS,
         ],

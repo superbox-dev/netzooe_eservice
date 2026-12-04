@@ -1,0 +1,186 @@
+[
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111111",
+    "from": "2026-03-30T00:00:00",
+    "to": "2026-04-28T23:59:59",
+    "type": "ACTIVE_CURRENT",
+    "unit": "KWH",
+    "granularity": "DAY",
+    "contractPower": 4.0,
+    "profileTypeContent": {
+      "header": "Wirkenergie",
+      "body": "Bezogene oder eingespeiste Wirkenergie des Zählpunkts.",
+      "bodyText": "Bezogene oder eingespeiste Wirkenergie des Zählpunkts."
+    },
+    "sum": {
+      "value": 90.0,
+      "unit": "KWH"
+    },
+    "profileValues": [
+      {
+        "datetime": "2026-03-29T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-03-30T22:00:00Z",
+        "value": 2.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-03-31T22:00:00Z",
+        "value": 3.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-01T22:00:00Z",
+        "value": 3.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-02T22:00:00Z",
+        "value": 4.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-03T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-04T22:00:00Z",
+        "value": 2.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-05T22:00:00Z",
+        "value": 3.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-06T22:00:00Z",
+        "value": 3.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-07T22:00:00Z",
+        "value": 4.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-08T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-09T22:00:00Z",
+        "value": 2.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-10T22:00:00Z",
+        "value": 3.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-11T22:00:00Z",
+        "value": 3.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-12T22:00:00Z",
+        "value": 4.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-13T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-14T22:00:00Z",
+        "value": 2.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-15T22:00:00Z",
+        "value": 3.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-16T22:00:00Z",
+        "value": 3.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-17T22:00:00Z",
+        "value": 4.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-18T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-19T22:00:00Z",
+        "value": 2.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-20T22:00:00Z",
+        "value": 3.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-21T22:00:00Z",
+        "value": 3.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-22T22:00:00Z",
+        "value": 4.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-23T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-24T22:00:00Z",
+        "value": 2.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-25T22:00:00Z",
+        "value": 3.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-26T22:00:00Z",
+        "value": 3.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-27T22:00:00Z",
+        "value": 4.5,
+        "status": "VALID"
+      }
+    ],
+    "average": {
+      "value": 3.0,
+      "unit": "KWH"
+    },
+    "maximum": {
+      "value": 4.5,
+      "unit": "KWH",
+      "dateTime": "2026-04-02T22:00:00Z"
+    },
+    "minimum": {
+      "value": 1.5,
+      "unit": "KWH",
+      "dateTime": "2026-03-29T22:00:00Z"
+    }
+  }
+]

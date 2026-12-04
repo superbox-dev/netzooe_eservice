@@ -31,10 +31,12 @@ from netzooe_eservice_api.error import APIError
 from netzooe_eservice_api.error import AuthenticationError
 
 from .const import CONF_FREQUENT_UPDATES
+from .const import CONF_IMPORT_STATISTICS_HISTORY
 from .const import CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
 from .const import CONF_SHOW_INACTIVE_METER_POINTS
 from .const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
 from .const import DEFAULT_FREQUENT_UPDATES
+from .const import DEFAULT_IMPORT_STATISTICS_HISTORY
 from .const import DEFAULT_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
 from .const import DEFAULT_SHOW_INACTIVE_METER_POINTS
 from .const import DEFAULT_SHOW_REVOKED_ENERGY_COMMUNITIES
@@ -177,7 +179,10 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         )
 
         self._last_full_update: datetime | None = None
-        self._statistics: EnergyStatistics = EnergyStatistics(hass)
+        self._statistics: EnergyStatistics = EnergyStatistics(
+            hass,
+            history=entry.options.get(CONF_IMPORT_STATISTICS_HISTORY, DEFAULT_IMPORT_STATISTICS_HISTORY),
+        )
         self._logged_warnings: set[str] = set()
 
         self.frequent_updates: bool = entry.options.get(CONF_FREQUENT_UPDATES, DEFAULT_FREQUENT_UPDATES)

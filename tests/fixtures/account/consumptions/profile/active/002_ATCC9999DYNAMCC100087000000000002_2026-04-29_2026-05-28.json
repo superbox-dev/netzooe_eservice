@@ -1,0 +1,349 @@
+[
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-04-29T00:00:00",
+    "to": "2026-05-28T23:59:59",
+    "type": "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR",
+    "energyDirection": "CONSUMPTION",
+    "sum": {
+      "value": 165.0,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "ATCC9999DYNAMCC100087000000000002",
+    "energyCommunityName": "7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:1.9.0 G.01T",
+    "profileTypeContent": {
+      "header": "Reststrombezug vom Energielieferanten",
+      "body": "<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>",
+      "bodyText": "Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil."
+    },
+    "granularity": "DAY",
+    "profileValues": [
+      {
+        "datetime": "2026-04-28T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-29T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-30T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-01T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-02T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-03T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-04T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-05T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-06T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-07T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-08T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-09T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-10T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-11T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-12T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-13T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-14T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-15T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-16T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-17T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-18T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-19T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-20T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-21T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-22T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-23T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-24T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-25T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-26T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-27T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      }
+    ]
+  },
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-04-29T00:00:00",
+    "to": "2026-05-28T23:59:59",
+    "type": "ENERGY_COMMUNITY_OWN_COVERAGE",
+    "sum": {
+      "value": 41.25,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "ATCC9999DYNAMCC100087000000000002",
+    "energyCommunityName": "7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 G.03",
+    "profileTypeContent": {
+      "header": "Restbezug vom Energielieferanten",
+      "body": "<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>",
+      "bodyText": "Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde."
+    },
+    "granularity": "DAY",
+    "profileValues": [
+      {
+        "datetime": "2026-04-28T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-29T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-04-30T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-01T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-02T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-03T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-04T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-05T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-06T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-07T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-08T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-09T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-10T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-11T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-12T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-13T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-14T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-15T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-16T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-17T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-18T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-19T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-20T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-21T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-22T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-23T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-24T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-25T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-26T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-27T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      }
+    ]
+  }
+]

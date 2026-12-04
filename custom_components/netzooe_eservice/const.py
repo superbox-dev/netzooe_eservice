@@ -19,10 +19,12 @@ from netzooe_eservice_api.constants import SynthProfile
 
 CONFIG_ENTRY_VERSION: Final[int] = 1
 CONF_FREQUENT_UPDATES: Final[str] = "frequent_updates"
+CONF_IMPORT_STATISTICS_HISTORY: Final[str] = "import_statistics_history"
 CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: Final[str] = "include_inactive_contract_account_data"
 CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: Final[str] = "show_revoked_energy_communities"
 CONF_SHOW_INACTIVE_METER_POINTS: Final[str] = "show_inactive_meter_points"
 DEFAULT_FREQUENT_UPDATES: Final[bool] = False
+DEFAULT_IMPORT_STATISTICS_HISTORY: Final[bool] = False
 DEFAULT_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: Final[bool] = True
 DEFAULT_SHOW_REVOKED_ENERGY_COMMUNITIES: Final[bool] = False
 DEFAULT_SHOW_INACTIVE_METER_POINTS: Final[bool] = False
@@ -44,6 +46,10 @@ ATTRIBUTE_PRECISION: Final[int] = 2
 STATISTICS_DAYS: Final[int] = 30
 # Maximum number of quarter-hour profile requests of single days for the statistics per full update.
 MAX_STATISTICS_REQUESTS: Final[int] = 10
+# Maximum number of daily profile requests of up to 30 days before the imported days per full update.
+MAX_STATISTICS_HISTORY_REQUESTS: Final[int] = 6
+# Days of the statistics rows that are read from the recorder at once to find the days of the history.
+STATISTICS_HISTORY_PAGE_DAYS: Final[int] = 90
 # Maximum difference in kWh between the statistics of a day and the daily value of the portal.
 STATISTICS_TOLERANCE: Final[float] = 0.001
 
@@ -67,6 +73,7 @@ OPTIONS: Final[dict[str, bool]] = {
     CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: DEFAULT_SHOW_REVOKED_ENERGY_COMMUNITIES,
     CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: DEFAULT_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA,
     CONF_SHOW_INACTIVE_METER_POINTS: DEFAULT_SHOW_INACTIVE_METER_POINTS,
+    CONF_IMPORT_STATISTICS_HISTORY: DEFAULT_IMPORT_STATISTICS_HISTORY,
 }
 DESCRIPTION_PLACEHOLDERS: Final[dict[str, str]] = {
     "name": f"{MANUFACTURER} {NAME}",

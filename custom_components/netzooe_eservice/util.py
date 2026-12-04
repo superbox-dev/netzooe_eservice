@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import timedelta
 from typing import TYPE_CHECKING
 from typing import NamedTuple
 
@@ -24,6 +25,10 @@ class DateRange(NamedTuple):
 
     date_from: date
     date_to: date
+
+    def days(self) -> list[date]:
+        """Return all days of the time range."""
+        return [self.date_from + timedelta(days=offset) for offset in range((self.date_to - self.date_from).days + 1)]
 
     def intersection(self, other: DateRange) -> DateRange | None:
         """Return the days of both time ranges, or `None` if they have no day in common."""

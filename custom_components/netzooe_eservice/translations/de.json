@@ -219,12 +219,14 @@
       "init": {
         "data": {
           "frequent_updates": "Häufige Updates (alle 15 Minuten)",
+          "import_statistics_history": "Statistiken seit Beginn der Profildaten importieren",
           "include_inactive_contract_account_data": "Daten vor dem aktuellen Vertrag einbeziehen",
           "show_inactive_meter_points": "Inaktive Zählpunkte anzeigen",
           "show_revoked_energy_communities": "Widerrufene Energiegemeinschaften anzeigen"
         },
         "data_description": {
           "frequent_updates": "Wenn aktiviert, werden Status und Teilnahmefaktor der Energiegemeinschaften alle 15 Minuten aktualisiert. Wenn deaktiviert, werden alle Daten nur alle 3 Stunden aktualisiert.",
+          "import_statistics_history": "Wenn aktiviert, werden die Statistiken für das Energie-Dashboard von den letzten 30 Tagen bis zum Beginn der Profildaten erweitert, zuerst mit Tageswerten und danach schrittweise mit Stundenwerten. Wenn deaktiviert, bleiben bereits importierte Tage erhalten.",
           "include_inactive_contract_account_data": "Wenn aktiviert, zählen die Sensoren für Bezug und Einspeisung alle Daten des Zählpunkts, auch aus der Zeit vor dem aktuellen Vertrag, z. B. vor einem Lieferantenwechsel. Wenn deaktiviert, zählen sie nur die Tage seit Beginn des aktuellen Vertrags, und Energiegemeinschaften, die davor geendet haben, werden ausgeblendet. Bei inaktiven Zählpunkten zählen die Tage ihres letzten Vertrags.",
           "show_inactive_meter_points": "Wenn aktiviert, werden auch Zählpunkte ohne aktiven Vertrag angezeigt, z. B. nach einem Auszug.",
           "show_revoked_energy_communities": "Wenn aktiviert, werden Energiegemeinschaften mit widerrufener Teilnahme als eigene Geräte mit eigenen Sensoren angezeigt, anstatt nur aktive Mitgliedschaften. Ihre Verbrauchs-/Erzeugungsdaten werden außerdem in die Gesamt-Bezugs-/Einspeisungssensoren des Zählpunkts mit eingerechnet."

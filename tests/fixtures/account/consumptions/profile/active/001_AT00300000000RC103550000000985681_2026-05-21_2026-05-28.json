@@ -1,0 +1,130 @@
+[
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111111",
+    "from": "2026-05-21T00:00:00",
+    "to": "2026-05-28T23:59:59",
+    "type": "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR",
+    "energyDirection": "GENERATION",
+    "sum": {
+      "value": 108.0,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "AT00300000000RC103550000000985681",
+    "energyCommunityName": "EEG Oberösterreich RID-11",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 G.01T",
+    "profileTypeContent": {
+      "header": "Erzeugung lt. Messung entsprechend dem Teilnahmefaktor je Gemeinschaft",
+      "body": "<p>Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors.\n <br>\n Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>",
+      "bodyText": "Erzeugungsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil."
+    },
+    "granularity": "DAY",
+    "profileValues": [
+      {
+        "datetime": "2026-05-20T22:00:00Z",
+        "value": 13.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-21T22:00:00Z",
+        "value": 14.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-22T22:00:00Z",
+        "value": 15.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-23T22:00:00Z",
+        "value": 12.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-24T22:00:00Z",
+        "value": 13.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-25T22:00:00Z",
+        "value": 14.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-26T22:00:00Z",
+        "value": 15.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-27T22:00:00Z",
+        "value": 12.0,
+        "status": "VALID"
+      }
+    ]
+  },
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111111",
+    "from": "2026-05-21T00:00:00",
+    "to": "2026-05-28T23:59:59",
+    "type": "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR",
+    "energyDirection": "GENERATION",
+    "sum": {
+      "value": 64.8,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "AT00300000000RC103550000000985681",
+    "energyCommunityName": "EEG Oberösterreich RID-11",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 P.01T",
+    "profileTypeContent": {
+      "header": "Lieferung an Energielieferanten",
+      "body": "<p>Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt.</p>",
+      "bodyText": "Verbleibende, nicht aufteilbare Erzeugungsmenge in der Energiegemeinschaft je Zählpunkt."
+    },
+    "granularity": "DAY",
+    "profileValues": [
+      {
+        "datetime": "2026-05-20T22:00:00Z",
+        "value": 7.8,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-21T22:00:00Z",
+        "value": 8.4,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-22T22:00:00Z",
+        "value": 9.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-23T22:00:00Z",
+        "value": 7.2,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-24T22:00:00Z",
+        "value": 7.8,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-25T22:00:00Z",
+        "value": 8.4,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-26T22:00:00Z",
+        "value": 9.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-27T22:00:00Z",
+        "value": 7.2,
+        "status": "VALID"
+      }
+    ]
+  }
+]

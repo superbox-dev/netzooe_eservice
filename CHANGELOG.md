@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ([Issue #72][issue-72]).
 - Added statistics of the hourly energy for the energy dashboard ([Issue #73][issue-73]).
 - Added statistics of the energy communities and of the supplier for the energy dashboard ([Issue #74][issue-74]).
+- Added the option `import_statistics_history` to import the statistics since the start of the profile data
+  ([Issue #76][issue-76]).
 
 ### Changed
 
@@ -31,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [issue-72]: https://github.com/superbox-dev/netzooe_eservice/issues/72
 [issue-73]: https://github.com/superbox-dev/netzooe_eservice/issues/73
 [issue-74]: https://github.com/superbox-dev/netzooe_eservice/issues/74
+[issue-76]: https://github.com/superbox-dev/netzooe_eservice/issues/76
 
 ## [1.4.0] - 2026-12-03
 

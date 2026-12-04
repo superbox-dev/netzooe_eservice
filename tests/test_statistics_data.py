@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 from typing import Final
 from zoneinfo import ZoneInfo
 
+from tests.const import SECOND_ENERGY_COMMUNITY
+
 if TYPE_CHECKING:
     from tests.const import ProfileRequestKey
 
@@ -76,3 +78,24 @@ SEVEN_EXPORT_DEVICE_NAME: Final[str] = (
     "Photovoltaik: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
 )
 SEVEN_IMPORT_DEVICE_NAME: Final[str] = "Haushalt: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111112)"
+# With the history, the first full update adds the daily values of the 30 days before the last 30 days, the second
+# full update those of the 30 days before them.
+HISTORY_START: Final[datetime] = datetime(2026, 4, 29, tzinfo=VIENNA)
+SECOND_HISTORY_START: Final[datetime] = datetime(2026, 3, 30, tzinfo=VIENNA)
+EXPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-04-29", "2026-05-28")
+IMPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-04-29", "2026-05-28")
+SECOND_EXPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-03-30", "2026-04-28")
+SECOND_IMPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-03-30", "2026-04-28")
+# The photovoltaics meter point and its share of 7Energy miss the value of 2026-05-01 in the first added days.
+EXPORT_HISTORY_DAYS: Final[int] = 2 * 30 - 1
+IMPORT_HISTORY_DAYS: Final[int] = 2 * 30
+# Row of the supplier statistic before the added days, its days before it are only added after those of the meter point
+# and the shares.
+SUPPLIER_ROW_BEFORE: Final[datetime] = datetime(2026, 4, 1, tzinfo=VIENNA)
+SECOND_EXPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("001", SECOND_ENERGY_COMMUNITY, "2026-05-29", "2026-06-27")
+SECOND_IMPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", SECOND_ENERGY_COMMUNITY, "2026-05-29", "2026-06-27")
+# Older days whose quarter-hour values the second full update loads when the last 30 days have hourly values: the
+# newest days first, each day of all statistics of a meter point together, 10 requests.
+HISTORY_HOURLY_DAYS: Final[list[date]] = [date(2026, 5, 27), date(2026, 5, 28)]
+# The household meter point only gets the meter point of 2026-05-27, so its supplier keeps the daily value.
+HISTORY_HOURLY_SUPPLIER_IMPORT_DAYS: Final[list[date]] = [date(2026, 5, 28)]

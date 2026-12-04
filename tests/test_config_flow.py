@@ -426,6 +426,7 @@ async def test_option_flow(
         "show_revoked_energy_communities",
         "include_inactive_contract_account_data",
         "show_inactive_meter_points",
+        "import_statistics_history",
     ]
 
     result_create_entry: ConfigFlowResult = await hass.config_entries.options.async_configure(
@@ -435,6 +436,7 @@ async def test_option_flow(
             "show_revoked_energy_communities": True,
             "include_inactive_contract_account_data": False,
             "show_inactive_meter_points": True,
+            "import_statistics_history": False,
         },
     )
     await hass.async_block_till_done()
@@ -445,6 +447,7 @@ async def test_option_flow(
         "show_revoked_energy_communities": True,
         "include_inactive_contract_account_data": False,
         "show_inactive_meter_points": True,
+        "import_statistics_history": False,
     }
     assert mock_config_entry.state is ConfigEntryState.LOADED
 
@@ -472,6 +475,7 @@ async def test_option_flow_defaults(
         "show_revoked_energy_communities": False,
         "include_inactive_contract_account_data": True,
         "show_inactive_meter_points": False,
+        "import_statistics_history": False,
     }
     assert mock_config_entry.state is ConfigEntryState.LOADED
 
