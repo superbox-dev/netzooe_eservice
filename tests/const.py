@@ -42,6 +42,10 @@ WSEG: Final[str] = "AT00300000000RC100930000000965743"
 SEVEN_ENERGY: Final[str] = "ATCC9999DYNAMCC100087000000000002"
 
 MPAN_1: Final[str] = "AT0000000000000000000000011111111"
+# Quarter-hour profiles of single days for the statistics that only the second full update requests.
+SECOND_UPDATE_STATISTICS_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
+    ("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(8, 18)
+}
 # Number of meter points of the account without an active contract.
 INACTIVE_METER_POINTS: Final[int] = 2
 

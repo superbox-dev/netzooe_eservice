@@ -39,6 +39,12 @@ MAX_PARALLEL_REQUESTS: Final[int] = 4
 QUARTER_HOURS_PER_HOUR: Final[int] = 4
 # Decimal places of the numbers in the extra state attributes.
 ATTRIBUTE_PRECISION: Final[int] = 2
+# Days up to the last day with profile data whose statistics are rewritten on every full update.
+STATISTICS_DAYS: Final[int] = 30
+# Maximum number of quarter-hour profile requests of single days for the statistics per full update.
+MAX_STATISTICS_REQUESTS: Final[int] = 10
+# Maximum difference in kWh between the statistics of a day and the daily value of the portal.
+STATISTICS_TOLERANCE: Final[float] = 0.001
 
 
 class DeviceType(Enum):
@@ -72,6 +78,11 @@ ELECTRICITY_SYNTH_PROFILES: Final[set[str]] = {
 METER_POINT_DEVICE_TYPES: Final[dict[str, str]] = {
     SynthProfile.HOUSEHOLD.value: DeviceType.HOUSEHOLD.value,
     SynthProfile.PHOTOVOLTAICS.value: DeviceType.PHOTOVOLTAICS.value,
+}
+# Direction of the energy of a meter point in the ID of its statistics.
+STATISTICS_DIRECTIONS: Final[dict[str, str]] = {
+    DeviceType.HOUSEHOLD.value: "import",
+    DeviceType.PHOTOVOLTAICS.value: "export",
 }
 ENERGY_COMMUNITY_DEVICE_TYPES: Final[dict[str, str]] = {
     SynthProfile.HOUSEHOLD.value: DeviceType.ENERGY_COMMUNITY_IMPORT.value,

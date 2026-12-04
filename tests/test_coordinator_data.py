@@ -69,6 +69,15 @@ LAST_MONTH_PROFILE_RESPONSES: Final[dict[ProfileRequestKey, list[dict[str, Any]]
 
 # Profiles of the household meter point that are only requested without the data of inactive contract accounts,
 # they start with the active contract on 2026-06-17.
+# Statistics of the first meter point: the daily values of the last 30 days and the quarter-hour values of the first
+# 10 days, the requests are shared by all meter points.
+STATISTICS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
+    ("001", "", "2026-05-29", "2026-06-27"),
+    *(("001", "", f"2026-05-{day}", f"2026-05-{day}") for day in range(29, 32)),
+    *(("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(1, 8)),
+]
+# The statistics request the same time range as the L1 sensors of the inactive household meter point.
+REPEATED_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [("005", "", "2026-05-16", "2026-06-10")]
 ACTIVE_CONTRACT_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
     ("002", "", "2026-06-17", "2026-06-27"),
     ("002", SEVEN_ENERGY, "2026-06-17", "2026-06-28"),

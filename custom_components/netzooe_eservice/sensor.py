@@ -35,6 +35,7 @@ from .const import SNAP_STATUS_OPTIONS
 from .const import STATUS_OPTIONS
 from .const import DeviceType
 from .entity import NetzOOEeServiceEntity
+from .util import short_device_id
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -101,7 +102,7 @@ class NetzOOEeServiceEnergyCommunitySensorEntity(NetzOOEeServiceSensorEntity):
         """Return the name of the device."""
         return (
             f"{self.data['synthProfile']}: {self.data['deviceName']} "
-            f"({self._short_device_id(self.data['meterPointAdministrationNumber'])})"
+            f"({short_device_id(self.data['meterPointAdministrationNumber'])})"
         )
 
     @property

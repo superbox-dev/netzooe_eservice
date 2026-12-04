@@ -39,7 +39,9 @@ if TYPE_CHECKING:
     from collections.abc import Generator
     from pathlib import Path
 
+    from homeassistant.components.recorder import Recorder
     from homeassistant.core import HomeAssistant
+    from pytest_homeassistant.typing import RecorderInstanceContextManager
     from yarl import URL
 
 
@@ -206,6 +208,16 @@ class FakeNetzOOEeServiceAPI:
             url=url,
             json=[item for pod in data["pods"] for item in items if item["type"] == pod["type"]],
         )
+
+
+@pytest.fixture(autouse=True)
+def mock_recorder_before_hass(async_test_recorder: RecorderInstanceContextManager) -> None:
+    """Prepare the recorder before Home Assistant starts, the integration depends on it."""
+
+
+@pytest.fixture(autouse=True)
+def auto_recorder(recorder_mock: Recorder) -> None:
+    """Start the recorder in every test, the integration depends on it."""
 
 
 @pytest.fixture(autouse=True)

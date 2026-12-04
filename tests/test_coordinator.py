@@ -37,6 +37,7 @@ from tests.const import INACTIVE_METER_POINTS
 from tests.const import MPAN_1
 from tests.const import NOW
 from tests.const import PROFILE_URL
+from tests.const import SECOND_UPDATE_STATISTICS_PROFILE_KEYS
 from tests.const import SEVEN_ENERGY
 from tests.const import WSEG
 from tests.test_coordinator_data import ACTIVE_CONTRACT_PROFILE_KEYS
@@ -52,6 +53,8 @@ from tests.test_coordinator_data import LAST_MONTH_PROFILE_RESPONSES
 from tests.test_coordinator_data import MORNING
 from tests.test_coordinator_data import OTHER_ENERGY_COMMUNITY_EXPORT_ENTITY_ID
 from tests.test_coordinator_data import PROFILE_DATA_AVAILABLE_TO_ENTITY_ID
+from tests.test_coordinator_data import REPEATED_PROFILE_KEYS
+from tests.test_coordinator_data import STATISTICS_PROFILE_KEYS
 from tests.test_coordinator_data import STATUS_ENTITY_ID
 from tests.test_coordinator_data import SUPPLIER_ENTITY_ID
 from tests.test_coordinator_data import TOTAL_EXPORT_ENTITY_ID
@@ -341,7 +344,14 @@ async def test_profile_requests(
 ) -> None:
     """Test that every consumption profile is requested once for the right contract account and time range."""
     assert sorted(profile_request_keys(fake_api.aioclient_mock)) == sorted(
-        fake_api.account.profile_responses.keys() - ACTIVE_CONTRACT_PROFILE_KEYS,
+        [
+            *(
+                fake_api.account.profile_responses.keys()
+                - ACTIVE_CONTRACT_PROFILE_KEYS
+                - SECOND_UPDATE_STATISTICS_PROFILE_KEYS
+            ),
+            *REPEATED_PROFILE_KEYS,
+        ],
     )
 
 
@@ -494,6 +504,8 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2023-10-18", "2026-06-27"),
                 ("002", "", "2026-05-01", "2026-05-31"),
                 ("002", "", "2026-06-27", "2026-06-27"),
+                *STATISTICS_PROFILE_KEYS,
+                ("002", "", "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
@@ -506,6 +518,9 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("001", "", "2026-06-27", "2026-06-27"),
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
+                *STATISTICS_PROFILE_KEYS,
+                # The time range of the statistics is the same as the one of all data.
+                ("002", "", "2026-06-17", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
@@ -519,6 +534,9 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
+                *STATISTICS_PROFILE_KEYS,
+                # The time range of the statistics is the same as the one of all data.
+                ("002", "", "2026-06-17", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 7, 5, 12, 0, tzinfo=VIENNA)),
         ),
@@ -530,6 +548,8 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("001", "", "2026-06-27", "2026-06-27"),
                 ("002", "", "2023-10-18", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
+                *STATISTICS_PROFILE_KEYS,
+                ("002", "", "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 9, 1, 12, 0, tzinfo=VIENNA)),
         ),
@@ -549,6 +569,11 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("006", "", "2025-01-01", "2026-06-01"),
                 ("006", "", "2026-05-01", "2026-05-31"),
                 ("006", "", "2026-06-01", "2026-06-01"),
+                *STATISTICS_PROFILE_KEYS,
+                ("002", "", "2026-05-29", "2026-06-27"),
+                # The time range of the statistics is the same as the one of all data.
+                ("005", "", "2026-05-16", "2026-06-10"),
+                ("006", "", "2026-05-03", "2026-06-01"),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
@@ -574,7 +599,7 @@ async def test_meter_point_profile_request_time_ranges(
 
     await setup_integration(hass, mock_config_entry)
 
-    assert sorted(key for key in profile_request_keys(fake_api.aioclient_mock) if not key[1]) == expected
+    assert sorted(key for key in profile_request_keys(fake_api.aioclient_mock) if not key[1]) == sorted(expected)
 
 
 @pytest.mark.parametrize(
@@ -593,6 +618,9 @@ async def test_meter_point_profile_request_time_ranges(
             [
                 ("001", "", "2026-06-01", "2026-06-27"),
                 ("001", "", "2026-06-27", "2026-06-27"),
+                # The statistics of the days of the contract.
+                ("001", "", "2026-06-01", "2026-06-27"),
+                *(("001", "", f"2026-06-{day:02d}", f"2026-06-{day:02d}") for day in range(1, 11)),
             ],
         ),
     ],
@@ -614,10 +642,9 @@ async def test_meter_point_profile_request_time_ranges_of_contract(
 
     await setup_integration(hass, mock_config_entry)
 
-    assert (
-        sorted(key for key in profile_request_keys(fake_api.aioclient_mock) if key[0] == "001" and not key[1])
-        == expected
-    )
+    assert sorted(
+        key for key in profile_request_keys(fake_api.aioclient_mock) if key[0] == "001" and not key[1]
+    ) == sorted(expected)
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
