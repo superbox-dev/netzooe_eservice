@@ -12,6 +12,7 @@ from datetime import timedelta
 from functools import partial
 from typing import TYPE_CHECKING
 from typing import Any
+from typing import NamedTuple
 from typing import Protocol
 
 from homeassistant.components.recorder import get_instance
@@ -54,6 +55,8 @@ type HourlyValues = list[tuple[datetime, float]]
 type LoadedDay = tuple[date, list[dict[str, Any]]]
 # Value and status of every profile type by its local day.
 type DailyValues = dict[str, dict[date, tuple[float, str]]]
+# Hourly energy of every written day by the statistic ID.
+type WrittenDays = dict[str, dict[date, HourlyValues]]
 
 
 class ProfileFetcher(Protocol):
@@ -80,6 +83,30 @@ class StatisticSeries:
         return [profile_type.value for profile_type in (self.added, self.subtracted) if profile_type is not None]
 
 
+class Share(NamedTuple):
+    """Statistic of an energy community share and the days it can have values."""
+
+    statistic_id: str
+    days: DateRange
+
+
+@dataclass(frozen=True, kw_only=True)
+class SupplierStatistic:
+    """Statistic of the energy of the supplier: the energy of a meter point minus all energy community shares."""
+
+    statistic_id: str
+    # Key of the name in the translations of the category `common`, the name ends with the device name.
+    translation_key: str
+    device_name: str
+    # Statistic of the energy of the meter point.
+    total: str
+    shares: tuple[Share, ...]
+
+
+# Statistic that is written with a name.
+type Statistic = StatisticSeries | SupplierStatistic
+
+
 @dataclass(frozen=True, kw_only=True)
 class StatisticsSource:
     """Profile of a meter point or an energy community with the statistics calculated from it."""
@@ -90,6 +117,8 @@ class StatisticsSource:
     series: tuple[StatisticSeries, ...]
     # Day whose quarter-hour values are already loaded, e.g. by a request for the sensors.
     loaded_day: LoadedDay | None = None
+    # Statistic of the supplier, calculated after all sources are imported.
+    supplier: SupplierStatistic | None = None
 
     @classmethod
     def for_meter_point(
@@ -100,23 +129,43 @@ class StatisticsSource:
         *,
         fetch: ProfileFetcher,
         loaded_day: LoadedDay,
+        energy_communities: list[StatisticsSource],
     ) -> StatisticsSource:
-        """Return the source of the L1 statistic of a meter point, e.g. `netzooe_eservice:at00…1_import`."""
+        """Return the source of the L1 statistic of a meter point, e.g. `netzooe_eservice:at00…1_import`.
+
+        With energy communities, the meter point also gets the statistic of the supplier, e.g.
+        `netzooe_eservice:at00…1_supplier_import`.
+        """
         synth_profile: str = meter_point.pod["synthProfile"]
         direction: str = STATISTICS_DIRECTIONS[METER_POINT_DEVICE_TYPES[synth_profile]]
+        statistic_id: str = f"{DOMAIN}:{slugify(meter_point.mpan)}_{direction}"
+        device_name: str = f"{synth_profile} ({short_device_id(meter_point.mpan)})"
 
         return cls(
             days=days,
             fetch=fetch,
             series=(
                 StatisticSeries(
-                    statistic_id=f"{DOMAIN}:{slugify(meter_point.mpan)}_{direction}",
+                    statistic_id=statistic_id,
                     translation_key=f"statistic_{direction}",
-                    device_name=f"{synth_profile} ({short_device_id(meter_point.mpan)})",
+                    device_name=device_name,
                     added=ProfileType.ACTIVE_CURRENT,
                 ),
             ),
             loaded_day=loaded_day,
+            supplier=SupplierStatistic(
+                statistic_id=f"{DOMAIN}:{slugify(meter_point.mpan)}_supplier_{direction}",
+                translation_key=f"statistic_supplier_{direction}",
+                device_name=device_name,
+                total=statistic_id,
+                shares=tuple(
+                    Share(statistic_id=series.statistic_id, days=source.days)
+                    for source in energy_communities
+                    for series in source.series
+                ),
+            )
+            if energy_communities
+            else None,
         )
 
     @classmethod
@@ -128,13 +177,14 @@ class StatisticsSource:
         *,
         fetch: ProfileFetcher,
     ) -> StatisticsSource:
-        """Return the source of the energy community and the supplier statistic of an energy community device.
+        """Return the source of the statistic of the share of an energy community device.
 
-        The IDs start with the key of the device, e.g. `netzooe_eservice:at00…1_cc100001_supplier_import`.
+        The ID starts with the key of the device, e.g. `netzooe_eservice:at00…1_cc100001_energy_community_import`.
         """
         meter_point: MeterPoint = timeslices[0].meter_point
         synth_profile: str = meter_point.pod["synthProfile"]
         direction: str = STATISTICS_DIRECTIONS[METER_POINT_DEVICE_TYPES[synth_profile]]
+        added, subtracted = ENERGY_COMMUNITY_PROFILE_TYPES[direction]["energy_community"]
         # The same name as the device of the energy community.
         device_name: str = (
             f"{synth_profile}: {timeslices[0].data['energyCommunityName']} ({short_device_id(meter_point.mpan)})"
@@ -146,15 +196,14 @@ class StatisticsSource:
                 max(timeslice.available.date_to for timeslice in timeslices),
             ),
             fetch=fetch,
-            series=tuple(
+            series=(
                 StatisticSeries(
-                    statistic_id=f"{DOMAIN}:{slugify(device_key)}_{kind}_{direction}",
-                    translation_key=f"statistic_{kind}_{direction}",
+                    statistic_id=f"{DOMAIN}:{slugify(device_key)}_energy_community_{direction}",
+                    translation_key=f"statistic_energy_community_{direction}",
                     device_name=device_name,
                     added=added,
                     subtracted=subtracted,
-                )
-                for kind, (added, subtracted) in ENERGY_COMMUNITY_PROFILE_TYPES[direction].items()
+                ),
             ),
         )
 
@@ -167,14 +216,35 @@ class EnergyStatistics:
         self.hass: HomeAssistant = hass
 
     async def async_import(self, sources: list[StatisticsSource], /) -> None:
-        """Import the energy of the last days of all sources, the requests of single days are shared in this order."""
+        """Import the energy of the last days of all sources, the requests of single days are shared in this order.
+
+        The statistics of the suppliers follow, calculated from the written days.
+        """
         remaining_requests: int = MAX_STATISTICS_REQUESTS
+        written: WrittenDays = {}
 
         for source in sources:
-            remaining_requests -= await self._async_import_source(source, max_requests=remaining_requests)
+            remaining_requests -= await self._async_import_source(
+                source,
+                max_requests=remaining_requests,
+                written=written,
+            )
 
-    async def _async_import_source(self, source: StatisticsSource, /, *, max_requests: int) -> int:
+        for source in sources:
+            if source.supplier is not None:
+                await self._async_write_supplier(source.supplier, written)
+
+    async def _async_import_source(
+        self,
+        source: StatisticsSource,
+        /,
+        *,
+        max_requests: int,
+        written: WrittenDays,
+    ) -> int:
         """Rewrite the statistics of the last days of a source and return the number of day requests.
+
+        ``written`` gets the hourly energy of the written days of every statistic.
 
         Every day gets the hourly sums of its quarter-hour values, or its daily value at midnight until they are
         loaded. Days without hourly statistics or whose daily value changed are loaded, the oldest first. The last
@@ -231,20 +301,17 @@ class EnergyStatistics:
         )
 
         for series in source.series:
-            await self._async_write_series(
-                series,
-                start,
-                [
-                    self._day_statistics(
-                        day,
-                        series,
-                        loaded=loaded.get(day),
-                        existing=existing[series.statistic_id].get(day),
-                        daily_value=self._series_daily_value(series, daily, day),
-                    )
-                    for day in days
-                ],
-            )
+            written[series.statistic_id] = {
+                day: self._day_statistics(
+                    day,
+                    series,
+                    loaded=loaded.get(day),
+                    existing=existing[series.statistic_id].get(day),
+                    daily_value=self._series_daily_value(series, daily, day),
+                )
+                for day in days
+            }
+            await self._async_write_series(series, start, list(written[series.statistic_id].values()))
 
         return len(requested_days)
 
@@ -323,7 +390,52 @@ class EnergyStatistics:
         )
         return added[0] - (subtracted[0] if subtracted else 0.0)
 
-    async def _async_write_series(self, series: StatisticSeries, start: datetime, days: list[HourlyValues], /) -> None:
+    async def _async_write_supplier(self, supplier: SupplierStatistic, written: WrittenDays, /) -> None:
+        """Write the energy of the supplier on the written days of the meter point.
+
+        The days end before the first one whose share of an energy community with values on that day is not written.
+        """
+        days: dict[date, HourlyValues] = {}
+
+        for day, total in sorted(written.get(supplier.total, {}).items()):
+            shares: list[HourlyValues | None] = [
+                written.get(share.statistic_id, {}).get(day)
+                for share in supplier.shares
+                if share.days.date_from <= day <= share.days.date_to
+            ]
+            complete_shares: list[HourlyValues] = [share for share in shares if share is not None]
+
+            if len(complete_shares) < len(shares):
+                break
+
+            days[day] = self._supplier_day(day, total, complete_shares)
+
+        if days:
+            await self._async_write_series(supplier, dt_util.start_of_local_day(min(days)), list(days.values()))
+
+    @staticmethod
+    def _supplier_day(day: date, total: HourlyValues, shares: list[HourlyValues], /) -> HourlyValues:
+        """Return the hourly energy of the meter point minus the shares, or the daily difference at midnight.
+
+        A day with only a daily value of the meter point or of a share gets the difference of the daily values.
+        """
+        if len(total) > 1 and all(len(share) != 1 for share in shares):
+            hourly: dict[datetime, float] = dict(total)
+
+            for share in shares:
+                for hour, value in share:
+                    hourly[hour] = hourly.get(hour, 0.0) - value
+
+            return list(hourly.items())
+
+        return [
+            (
+                dt_util.as_utc(dt_util.start_of_local_day(day)),
+                sum(value for _hour, value in total) - sum(value for share in shares for _hour, value in share),
+            ),
+        ]
+
+    async def _async_write_series(self, series: Statistic, start: datetime, days: list[HourlyValues], /) -> None:
         """Write the hourly energy of the days of a statistic, continuing the sum of the last row before the start."""
         total: float = await self._async_sum_before(series.statistic_id, start)
         statistics: list[StatisticData] = []
@@ -339,7 +451,7 @@ class EnergyStatistics:
             statistics,
         )
 
-    async def _async_statistic_name(self, series: StatisticSeries, /) -> str:
+    async def _async_statistic_name(self, series: Statistic, /) -> str:
         """Return the name of a statistic in the language of Home Assistant, e.g. `Statistic grid import - Haushalt`.
 
         The names start with the same word, so the statistics are easy to find in the energy dashboard.
@@ -377,7 +489,7 @@ class EnergyStatistics:
         return (before[-1].get("sum") or 0.0) if before else 0.0
 
     @staticmethod
-    def _statistic_metadata(series: StatisticSeries, /, *, name: str) -> StatisticMetaData:
+    def _statistic_metadata(series: Statistic, /, *, name: str) -> StatisticMetaData:
         """Return the metadata of a statistic."""
         return StatisticMetaData(
             mean_type=StatisticMeanType.NONE,
@@ -420,11 +532,13 @@ class EnergyStatistics:
             sums[hour] = 0.0
             hour += timedelta(hours=1)
 
-        for item in items:
-            if item["type"] not in series.profile_types:
-                continue
+        # Other profile types of the items do not count.
+        signs: dict[str, int] = {series.added.value: 1} | (
+            {series.subtracted.value: -1} if series.subtracted is not None else {}
+        )
 
-            sign: int = 1 if item["type"] == series.added.value else -1
+        for item in items:
+            sign: int = signs.get(item["type"], 0)
 
             for value in item.get("profileValues", []):
                 # The values start at full quarter-hours in UTC, the start of their hour is the same in local time.

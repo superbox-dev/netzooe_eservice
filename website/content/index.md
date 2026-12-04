@@ -252,29 +252,35 @@ Every meter point has a statistic with its hourly energy (L1) for the energy das
 
 The meter point number is in lower case, e.g. `netzooe_eservice:at0000000000000000000000000000001_import`. Add the
 statistic in the energy dashboard settings under "Electricity grid". All names start with "Statistic" in the language
-of Home Assistant (in German "Statistik"), search for it to find them among the sensors.
+of Home Assistant (in German "Statistik"). In the energy dashboard settings, search for `netzooe` to find them among
+the sensors.
 
-Every energy community has two statistics with the hourly energy of its sensors "L1/L2/L3", the energy shared with
-the energy community and the energy of the supplier:
+With energy communities, the energy is split into the energy of every energy community (the energy community share
+of its sensors "L1/L2/L3") and the energy of the supplier:
 
 | Meter point   | Statistic ID                                          | Name                                           |
 |---------------|-------------------------------------------------------|------------------------------------------------|
 | Household     | `netzooe_eservice:<…>_<code>_energy_community_import` | Statistic energy community import - `<device>` |
-|               | `netzooe_eservice:<…>_<code>_supplier_import`         | Statistic supplier import - `<device>`         |
+|               | `netzooe_eservice:<…>_supplier_import`                | Statistic supplier import - `<device>`         |
 | Photovoltaics | `netzooe_eservice:<…>_<code>_energy_community_export` | Statistic energy community export - `<device>` |
-|               | `netzooe_eservice:<…>_<code>_supplier_export`         | Statistic supplier export - `<device>`         |
+|               | `netzooe_eservice:<…>_supplier_export`                | Statistic supplier export - `<device>`         |
 
 `<…>` is the meter point number, the code is the one in the entity IDs of the energy community, e.g. `cc100001`,
-and `<device>` is the name of the device. Revoked energy communities only have statistics with the option to show
-them.
+and `<device>` is the name of the device. Every energy community has its own statistic, the meter point has one
+statistic of the supplier: its hourly energy (L1) minus the energy of all energy communities. To track the costs
+separately, add the statistic of every energy community and the one of the supplier instead of the one of the meter
+point, each with its price.
+
+Revoked energy communities only have statistics with the option to show them. Without the option, their energy is in
+the statistic of the supplier.
 
 - The statistics start with the last 30 days up to the last day with data, there are no older values.
 - Every full update rewrites the last 30 days, so corrections of the portal are taken over.
 - A day first has its daily value at midnight. The hourly values follow with the next full updates, at most 10 days
   per full update for all meter points and energy communities together, the meter points and the oldest days first.
 - The values are usually available up to yesterday, the energy dashboard shows today without values.
-- The energy community share of a day is usually complete a day later. The statistics of an energy community end
-  before the days whose share is not complete yet.
+- The energy community share of a day is usually complete a day later. The statistics of an energy community and of
+  the supplier end before the days whose share is not complete yet.
 - If the portal fails while the statistics are loaded, the sensors are still updated. The statistics catch up with
   the next full update.
 

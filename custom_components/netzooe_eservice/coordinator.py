@@ -296,6 +296,17 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         /,
     ) -> list[StatisticsSource]:
         """Return the statistics sources, the meter points first, they share the requests of single days."""
+        energy_communities: dict[str, list[StatisticsSource]] = {}
+
+        for device_key, timeslices in energy_community_timeslices.items():
+            energy_communities.setdefault(timeslices[0].meter_point.mpan, []).append(
+                StatisticsSource.for_energy_community(
+                    device_key,
+                    timeslices,
+                    fetch=partial(self._async_fetch_energy_community_items, timeslices),
+                ),
+            )
+
         sources: list[StatisticsSource] = []
 
         for request in meter_point_requests:
@@ -309,20 +320,11 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
                         available,
                         fetch=partial(self._async_fetch_l1_profile, request.meter_point),
                         loaded_day=(request.date_range.date_from, request.profile_items),
+                        energy_communities=energy_communities.get(request.meter_point.mpan, []),
                     ),
                 )
 
-        return [
-            *sources,
-            *(
-                StatisticsSource.for_energy_community(
-                    device_key,
-                    timeslices,
-                    fetch=partial(self._async_fetch_energy_community_items, timeslices),
-                )
-                for device_key, timeslices in energy_community_timeslices.items()
-            ),
-        ]
+        return [*sources, *(source for sources_of_mpan in energy_communities.values() for source in sources_of_mpan)]
 
     async def _async_import_statistics(self, sources: list[StatisticsSource], /) -> None:
         """Import the statistics for the energy dashboard, a failed request of the portal keeps the sensor data."""
