@@ -941,6 +941,65 @@
     'state': '9.6',
   })
 # ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
+  })
+# ---
 # name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -3583,6 +3642,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -6293,6 +6411,65 @@
     'state': '9.6',
   })
 # ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
+  })
+# ---
 # name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -8935,6 +9112,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -11643,6 +11879,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -14361,6 +14656,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -17158,6 +17512,65 @@
     'state': '9.6',
   })
 # ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
+  })
+# ---
 # name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -19874,6 +20287,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -22669,6 +23141,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -25946,6 +26477,65 @@
     'state': '12.0',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -28652,6 +29242,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -31929,6 +32578,65 @@
     'state': '12.0',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -34635,6 +35343,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -37984,6 +38751,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -41442,6 +42268,65 @@
     'state': '9.6',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -44789,6 +45674,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -48247,6 +49191,65 @@
     'state': '9.6',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -50889,6 +51892,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -53588,6 +54650,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -55675,6 +56796,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -57718,6 +58898,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -60362,6 +61601,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -63061,6 +64359,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -65148,6 +66505,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -67191,6 +68607,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -69909,6 +71384,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -72695,6 +74229,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -75455,6 +77048,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -77498,6 +79150,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -80216,6 +81927,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -83002,6 +84772,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -85762,6 +87591,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -87805,6 +89693,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -91082,6 +93029,65 @@
     'state': '12.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -93779,6 +95785,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -95866,6 +97931,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -97909,6 +100033,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -101186,6 +103369,65 @@
     'state': '12.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -103883,6 +106125,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -105970,6 +108271,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -108013,6 +110373,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -111362,6 +113781,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -114809,6 +117287,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Bezugsleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -117569,6 +120106,65 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximale Einspeiseleistung (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximale Einspeiseleistung (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -119612,6 +122208,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '9.6',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111111')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111111_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111111) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T12:15:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.4',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2-entry]
@@ -122961,6 +125616,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '12.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111112_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': '2026-06-27T19:00:00+02:00',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.2',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
@@ -126408,6 +129122,65 @@
     'state': '0.0',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum import power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_import_power',
+    'unique_id': 'at0000000000000000000000011111113_last_day_peak_import_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_last_day_peak_import_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -129166,6 +131939,65 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111114')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.POWER: 'power'>,
+    'original_icon': None,
+    'original_name': 'Maximum export power (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'supported_features': 0,
+    'translation_key': 'last_day_peak_export_power',
+    'unique_id': 'at0000000000000000000000011111114_last_day_peak_export_power',
+    'unit_of_measurement': <UnitOfPower.KILO_WATT: 'kW'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'power',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Photovoltaik (11111114) Maximum export power (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timestamp': None,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111114_last_day_peak_export_power',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111114_last_month_energy_community_export_l2-entry]

@@ -78,6 +78,12 @@
       "last_day_import_l1": {
         "name": "Import L1 (last day)"
       },
+      "last_day_peak_export_power": {
+        "name": "Maximum export power (last day)"
+      },
+      "last_day_peak_import_power": {
+        "name": "Maximum import power (last day)"
+      },
       "last_month_energy_community_export_l2": {
         "name": "Energy community export L1/L2 (previous month, 16-day delay)"
       },

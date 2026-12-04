@@ -25,6 +25,12 @@
       "last_day_import_l1": {
         "default": "mdi:transmission-tower-export"
       },
+      "last_day_peak_export_power": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "last_day_peak_import_power": {
+        "default": "mdi:transmission-tower-export"
+      },
       "last_month_energy_community_export_l2": {
         "default": "mdi:transmission-tower-import"
       },

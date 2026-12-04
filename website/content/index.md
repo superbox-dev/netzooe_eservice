@@ -103,6 +103,7 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 |---------------------------------------------------|---------------------------------------------------------------------|
 | Meter reading                                     | Last meter reading in kWh                                           |
 | Maximum import/export power (previous month)      | Peak power of the previous month in kW                              |
+| Maximum import/export power (last day)            | Highest quarter-hour power of the last day in kW, see below         |
 | Maximum permitted import/export power             | Permitted power of the connection in kW, unknown if `0` (household) |
 | Monthly/Yearly trend (current/previous period)    | Energy of the current and previous period in kWh                    |
 | Monthly/Yearly trend                              | Change between the current and previous period in %                 |
@@ -114,6 +115,13 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 | Import/Export L1                                  | Energy of all profile data in kWh                                   |
 | Import/Export L1 (previous month)                 | Energy of the previous calendar month in kWh                        |
 | Import/Export L1 (last day)                       | Energy of the last day with data (usually yesterday) in kWh         |
+
+#### Maximum power of the last day
+
+- The state is the highest quarter-hour value of the L1 profile of the last day in kWh times 4, so the average
+  power of this quarter of an hour in kW.
+- `timestamp` is the start of this quarter of an hour in local time.
+- It is unknown if the portal has no quarter-hour values for the last day, e.g. without a smart meter.
 
 #### SNAP status sensor
 

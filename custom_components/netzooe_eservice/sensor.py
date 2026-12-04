@@ -29,6 +29,7 @@ from netzooe_eservice_api.constants import Granularity
 from netzooe_eservice_api.constants import ProfileType
 
 from .const import DOMAIN
+from .const import QUARTER_HOURS_PER_HOUR
 from .const import SNAP_STATUS_OPTIONS
 from .const import STATUS_OPTIONS
 from .const import DeviceType
@@ -422,6 +423,39 @@ def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEnt
     )
 
 
+def _last_day_peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the peak power of the last day with profile data of a meter point."""
+
+    def maximum(data: Mapping[str, Any]) -> Mapping[str, Any] | None:
+        """Return the highest quarter-hour maximum of the last day, or `None` without quarter-hour values."""
+        maxima: list[Mapping[str, Any]] = [
+            item["maximum"]
+            for item in data["dailyL1"]
+            if item.get("granularity") == Granularity.QUARTER_OF_AN_HOUR.value and item.get("maximum")
+        ]
+        return max(maxima, key=lambda item: item["value"]) if maxima else None
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the energy of the highest quarter of an hour as average power in kW."""
+        peak: Mapping[str, Any] | None = maximum(data)
+        return peak["value"] * QUARTER_HOURS_PER_HOUR if peak else None
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the start of the highest quarter of an hour in local time."""
+        peak: Mapping[str, Any] | None = maximum(data)
+        return {"timestamp": _local_timestamp(peak.get("dateTime")) if peak else None}
+
+    return NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.POWER,
+        key=f"last_day_peak_{direction}_power",
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        translation_key=f"last_day_peak_{direction}_power",
+        value_fn=value,
+        extra_state_attributes_fn=attributes,
+    )
+
+
 def _permitted_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
     """Return the sensor with the maximum permitted power of a meter point."""
 
@@ -525,6 +559,7 @@ SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("import"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES),
     _peak_power_description("import"),
+    _last_day_peak_power_description("import"),
     _permitted_power_description("import"),
     NetzOOEeServiceSensorEntityDescription(
         device_class=SensorDeviceClass.ENUM,
@@ -539,6 +574,7 @@ SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] 
     *_meter_point_profile_descriptions("export"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES),
     _peak_power_description("export"),
+    _last_day_peak_power_description("export"),
     _permitted_power_description("export"),
 ]
 

@@ -35,6 +35,8 @@ SCAN_INTERVAL_FULL: Final[timedelta] = timedelta(hours=3)
 PROFILE_DATA_DELAY: Final[timedelta] = timedelta(days=16)
 # Maximum number of consumption profile requests that are sent to the portal at the same time.
 MAX_PARALLEL_REQUESTS: Final[int] = 4
+# Converts the energy of a quarter of an hour in kWh to the average power in kW.
+QUARTER_HOURS_PER_HOUR: Final[int] = 4
 
 
 class DeviceType(Enum):

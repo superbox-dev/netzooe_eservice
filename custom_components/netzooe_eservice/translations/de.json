@@ -78,6 +78,12 @@
       "last_day_import_l1": {
         "name": "Bezug L1 (letzter Tag)"
       },
+      "last_day_peak_export_power": {
+        "name": "Maximale Einspeiseleistung (letzter Tag)"
+      },
+      "last_day_peak_import_power": {
+        "name": "Maximale Bezugsleistung (letzter Tag)"
+      },
       "last_month_energy_community_export_l2": {
         "name": "Energiegemeinschaft Einspeisung L1/L2 (Vormonat, Stand: vor 16 Tagen)"
       },
