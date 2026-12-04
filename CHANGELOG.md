@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added the sensors `permitted_import_power` and `permitted_export_power` ([Issue #69][issue-69]).
 - Added the sensors `last_day_peak_import_power` and `last_day_peak_export_power` ([Issue #70][issue-70]).
 - Added the sensors `last_billing_period_import` and `last_billing_period_export` ([Issue #71][issue-71]).
+- Added the attribute `timeline` with the peak power of every month to `last_month_peak_import_power`
+  ([Issue #72][issue-72]).
 
 ### Changed
 
@@ -24,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [issue-69]: https://github.com/superbox-dev/netzooe_eservice/issues/69
 [issue-70]: https://github.com/superbox-dev/netzooe_eservice/issues/70
 [issue-71]: https://github.com/superbox-dev/netzooe_eservice/issues/71
+[issue-72]: https://github.com/superbox-dev/netzooe_eservice/issues/72
 
 ## [1.4.0] - 2026-12-03
 

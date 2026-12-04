@@ -4046,6 +4046,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -9636,6 +9638,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -15328,6 +15332,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -21083,6 +21104,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -27367,6 +27405,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -33588,6 +33628,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -39911,6 +39953,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -46958,6 +47017,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -53272,6 +53348,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -56099,6 +56177,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -63221,6 +63311,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -66048,6 +66140,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (previous month)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -73272,6 +73376,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -76162,6 +76283,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -84059,6 +84192,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -86949,6 +87099,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (previous month)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -95375,6 +95537,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -98202,6 +98366,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -105955,6 +106131,8 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -108782,6 +108960,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (previous month)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -116637,6 +116827,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -120188,6 +120395,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximale Bezugsleistung (Vormonat)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -128716,6 +128935,23 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) Maximum import power (previous month)',
       'meter_number': '3000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-03-01',
+          'peak': 3.51,
+          'to': '2026-03-31',
+        }),
+        dict({
+          'from': '2026-05-01',
+          'peak': 5.25,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 4.14,
+          'to': '2026-06-16',
+        }),
+      ]),
       'timestamp': '2026-09-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),
@@ -132267,6 +132503,18 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) Maximum import power (previous month)',
       'meter_number': '5000000',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'timeline': list([
+        dict({
+          'from': '2026-05-16',
+          'peak': 2.5,
+          'to': '2026-05-31',
+        }),
+        dict({
+          'from': '2026-06-01',
+          'peak': 1.75,
+          'to': '2026-06-10',
+        }),
+      ]),
       'timestamp': '2026-06-01T00:00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPower.KILO_WATT: 'kW'>,
     }),

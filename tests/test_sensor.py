@@ -76,8 +76,9 @@ async def test_sensors(
     [
         ("sensor.netzooe_eservice_at0000000000000000000000011111111_export_l1", False),
         ("sensor.netzooe_eservice_at0000000000000000000000011111111_cc100087_energy_community_export_l3", True),
+        ("sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_peak_import_power", True),
     ],
-    ids=["meter_point_l1", "energy_community"],
+    ids=["meter_point_l1", "energy_community", "monthly_peak_power"],
 )
 @pytest.mark.usefixtures("init_integration")
 async def test_sensor_timeline_recorded(
@@ -86,7 +87,7 @@ async def test_sensor_timeline_recorded(
     *,
     unrecorded: bool,
 ) -> None:
-    """Test that only the small timeline of the L1 sensors is recorded, not the growing one of energy communities."""
+    """Test that only the small timeline of the L1 sensors is recorded, not the growing ones of the other sensors."""
     state: State | None = hass.states.get(entity_id)
 
     assert state is not None

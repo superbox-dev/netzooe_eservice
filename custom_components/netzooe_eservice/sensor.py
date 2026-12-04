@@ -414,7 +414,23 @@ def _aggregated_descriptions(
 
 
 def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
-    """Return the sensor with the maximum power of the previous month of a meter point."""
+    """Return the sensor with the maximum power of the previous month of a meter point.
+
+    Only the import sensor has the peak power of every month as timeline, the portal has none for the export.
+    """
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the time of the maximum, the meter number and, for the import, the monthly timeline."""
+        timeline: dict[str, Any] = (
+            {"timeline": [month | {"peak": _round(month["peak"])} for month in data["monthlyPeakPower"]]}
+            if direction == "import"
+            else {}
+        )
+        return {
+            "timestamp": data["lastMonthPeakPower"].get("newResult", {}).get("timestamp"),
+            "meter_number": data["meterNumber"],
+        } | timeline
+
     return NetzOOEeServiceSensorEntityDescription(
         device_class=SensorDeviceClass.POWER,
         key=f"last_month_peak_{direction}_power",
@@ -422,10 +438,7 @@ def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEnt
         state_class=SensorStateClass.MEASUREMENT,
         translation_key=f"last_month_peak_{direction}_power",
         value_fn=lambda data: data["lastMonthPeakPower"].get("newResult", {}).get("readingValue"),
-        extra_state_attributes_fn=lambda data: {
-            "timestamp": data["lastMonthPeakPower"].get("newResult", {}).get("timestamp"),
-            "meter_number": data["meterNumber"],
-        },
+        extra_state_attributes_fn=attributes,
     )
 
 

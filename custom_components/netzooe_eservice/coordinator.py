@@ -423,6 +423,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             "snapStatus": pod.get("snapStatus"),
             "permittedPower": pod.get("permittedPower"),
             "lastBillingPeriod": cls._last_billing_period(pod["consumptions"], meter_point.usable),
+            "monthlyPeakPower": cls._monthly_peak_power(meter_point, meter_number),
             "monthlyTrend": trends[TrendType.DAILY.value],
             "yearlyTrend": trends[TrendType.YEARLY.value],
             "supplier": pod["supplier"],
@@ -472,6 +473,31 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             period for period in consumptions if date.fromisoformat(period["from"]) >= usable.date_from
         ]
         return max(periods, key=lambda period: period["to"]) if periods else None
+
+    @classmethod
+    def _monthly_peak_power(cls, meter_point: MeterPoint, meter_number: str, /) -> list[dict[str, Any]]:
+        """Return the peak power of every month of the meter that starts in the used days, sorted by the first day."""
+        readings: list[dict[str, Any]] = (meter_point.contract.get("monthlyPeakReadings") or {}).get("values", [])
+        months: list[tuple[date, date, float]] = sorted(
+            (
+                cls._local_day(item["oldResult"]["timestamp"]),
+                cls._local_day(item["newResult"]["timestamp"]),
+                item["newResult"]["readingValue"],
+            )
+            for item in readings
+            if item["meternumber"] == meter_number
+        )
+
+        return [
+            {"from": date_from.isoformat(), "to": date_to.isoformat(), "peak": peak}
+            for date_from, date_to, peak in months
+            if date_from >= meter_point.usable.date_from
+        ]
+
+    @staticmethod
+    def _local_day(value: str, /) -> date:
+        """Return the local day of a timestamp of the portal in UTC without a time zone, e.g. `2026-06-16T22:00:00`."""
+        return dt_util.as_local(datetime.fromisoformat(value).replace(tzinfo=dt_util.UTC)).date()
 
     def _append_energy_communities(
         self,

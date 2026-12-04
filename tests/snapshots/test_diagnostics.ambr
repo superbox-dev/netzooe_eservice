@@ -136,6 +136,8 @@
             'unit': 'KWH',
           }),
         ]),
+        'monthlyPeakPower': list([
+        ]),
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 30,
@@ -898,6 +900,23 @@
             'to': '2026-05-12T23:59:59',
             'type': 'ACTIVE_CURRENT',
             'unit': 'KWH',
+          }),
+        ]),
+        'monthlyPeakPower': list([
+          dict({
+            'from': '2026-02-28',
+            'peak': 3.512,
+            'to': '2026-03-30',
+          }),
+          dict({
+            'from': '2026-04-30',
+            'peak': 5.25,
+            'to': '2026-05-30',
+          }),
+          dict({
+            'from': '2026-05-31',
+            'peak': 4.137,
+            'to': '2026-06-15',
           }),
         ]),
         'monthlyTrend': dict({

@@ -119,6 +119,18 @@ Numbers in the attributes are rounded to 2 decimal places.
 | Import/Export L1 (previous month)                 | Energy of the previous calendar month in kWh                        |
 | Import/Export L1 (last day)                       | Energy of the last day with data (usually yesterday) in kWh         |
 
+#### Maximum power of the previous month
+
+The import sensor has the attribute `timeline` with one entry per month of the meter, sorted by `from`:
+
+| Attribute    | Description                       |
+|--------------|-----------------------------------|
+| `from`, `to` | First and last day of the month   |
+| `peak`       | Highest power of the month in kW  |
+
+- Months before the current contract only count if **Include data from before the current contract** is enabled.
+- The timeline grows every month, so it is not recorded in the database.
+
 #### Last billing period
 
 - The state is the energy of the billing period with the latest end in kWh, as in the portal.
