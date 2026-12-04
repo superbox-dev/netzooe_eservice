@@ -422,6 +422,23 @@ def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEnt
     )
 
 
+def _permitted_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the maximum permitted power of a meter point."""
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the permitted power, like the portal `0` is unknown on household meter points."""
+        power: float | None = data["permittedPower"]
+        return (power or None) if direction == "import" else power
+
+    return NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.POWER,
+        key=f"permitted_{direction}_power",
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        translation_key=f"permitted_{direction}_power",
+        value_fn=value,
+    )
+
+
 SENSOR_DEFAULT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     NetzOOEeServiceSensorEntityDescription(
         key="scale_type",
@@ -508,6 +525,7 @@ SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("import"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES),
     _peak_power_description("import"),
+    _permitted_power_description("import"),
     NetzOOEeServiceSensorEntityDescription(
         device_class=SensorDeviceClass.ENUM,
         key="snap_status",
@@ -521,6 +539,7 @@ SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] 
     *_meter_point_profile_descriptions("export"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES),
     _peak_power_description("export"),
+    _permitted_power_description("export"),
 ]
 
 SENSOR_TYPES: Final[dict[str, list[NetzOOEeServiceSensorEntityDescription]]] = {

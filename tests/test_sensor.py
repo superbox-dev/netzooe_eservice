@@ -18,6 +18,9 @@ from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_CO
 from tests import setup_integration
 from tests.const import NOW
 from tests.test_sensor_data import HOUSEHOLD_MPAN
+from tests.test_sensor_data import PERMITTED_EXPORT_POWER_ENTITY_ID
+from tests.test_sensor_data import PERMITTED_IMPORT_POWER_ENTITY_ID
+from tests.test_sensor_data import PHOTOVOLTAICS_MPAN
 from tests.test_sensor_data import SNAP_STATUS_ENTITY_ID
 
 if TYPE_CHECKING:
@@ -142,5 +145,38 @@ async def test_sensor_snap_status(
     await setup_integration(hass, mock_config_entry)
 
     state: State | None = hass.states.get(SNAP_STATUS_ENTITY_ID)
+    assert state is not None
+    assert state.state == expected
+
+
+@pytest.mark.parametrize(
+    ("mpan", "entity_id", "permitted_power", "expected"),
+    [
+        (HOUSEHOLD_MPAN, PERMITTED_IMPORT_POWER_ENTITY_ID, 0.0, "unknown"),
+        (HOUSEHOLD_MPAN, PERMITTED_IMPORT_POWER_ENTITY_ID, 3.5, "3.5"),
+        (HOUSEHOLD_MPAN, PERMITTED_IMPORT_POWER_ENTITY_ID, None, "unknown"),
+        (PHOTOVOLTAICS_MPAN, PERMITTED_EXPORT_POWER_ENTITY_ID, 0.0, "0.0"),
+        (PHOTOVOLTAICS_MPAN, PERMITTED_EXPORT_POWER_ENTITY_ID, 4.6, "4.6"),
+        (PHOTOVOLTAICS_MPAN, PERMITTED_EXPORT_POWER_ENTITY_ID, None, "unknown"),
+    ],
+    ids=["import_zero", "import", "import_missing", "export_zero", "export", "export_missing"],
+)
+async def test_sensor_permitted_power(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    mpan: str,
+    entity_id: str,
+    permitted_power: float | None,
+    expected: str,
+) -> None:
+    """Test the permitted power sensors, `0` is unknown on household meter points like in the portal."""
+    pod_detail: dict[str, Any] = fake_api.account.pod_details[mpan] | {"permittedPower": permitted_power}
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={mpan: pod_detail})
+
+    await setup_integration(hass, mock_config_entry)
+
+    state: State | None = hass.states.get(entity_id)
     assert state is not None
     assert state.state == expected

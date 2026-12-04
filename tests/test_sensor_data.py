@@ -6,4 +6,11 @@
 from typing import Final
 
 HOUSEHOLD_MPAN: Final[str] = "AT0000000000000000000000011111112"
+PHOTOVOLTAICS_MPAN: Final[str] = "AT0000000000000000000000011111111"
 SNAP_STATUS_ENTITY_ID: Final[str] = f"sensor.netzooe_eservice_{HOUSEHOLD_MPAN.lower()}_snap_status"
+PERMITTED_IMPORT_POWER_ENTITY_ID: Final[str] = (
+    f"sensor.netzooe_eservice_{HOUSEHOLD_MPAN.lower()}_permitted_import_power"
+)
+PERMITTED_EXPORT_POWER_ENTITY_ID: Final[str] = (
+    f"sensor.netzooe_eservice_{PHOTOVOLTAICS_MPAN.lower()}_permitted_export_power"
+)

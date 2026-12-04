@@ -172,7 +172,7 @@
   ])
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[default]
-  85
+  87
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[default].1
   set({
@@ -200,6 +200,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_energy_community_export_l2',
@@ -242,6 +243,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_energy_community_import_l2',
@@ -264,7 +266,7 @@
   })
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[inactive_contracts]
-  85
+  87
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[inactive_contracts].1
   set({
@@ -292,6 +294,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_energy_community_export_l2',
@@ -334,6 +337,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_energy_community_import_l2',
@@ -356,7 +360,7 @@
   })
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[revoked]
-  95
+  97
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[revoked].1
   set({
@@ -384,6 +388,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_energy_community_export_l2',
@@ -436,6 +441,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_energy_community_import_l2',
@@ -458,7 +464,7 @@
   })
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[revoked_inactive_contracts]
-  105
+  107
 # ---
 # name: test_load_entry_with_disabled_inactive_meter_points[revoked_inactive_contracts].1
   set({
@@ -486,6 +492,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_energy_community_export_l2',
@@ -538,6 +545,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc100930_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc100930_energy_community_import_l2',
@@ -570,7 +578,7 @@
   })
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[default]
-  150
+  154
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[default].1
   set({
@@ -598,6 +606,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_energy_community_export_l2',
@@ -640,6 +649,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_energy_community_import_l2',
@@ -683,6 +693,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111113_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_scale_type',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
@@ -716,6 +727,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111114_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_scale_type',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_supplier',
@@ -727,7 +739,7 @@
   })
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[inactive_contracts]
-  160
+  164
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[inactive_contracts].1
   set({
@@ -755,6 +767,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc103550_energy_community_export_l2',
@@ -797,6 +810,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_energy_community_import_l2',
@@ -840,6 +854,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111113_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_rc103550_energy_community_import_l2',
@@ -883,6 +898,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111114_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_scale_type',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_supplier',
@@ -894,7 +910,7 @@
   })
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[revoked]
-  160
+  164
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[revoked].1
   set({
@@ -922,6 +938,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_energy_community_export_l2',
@@ -974,6 +991,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc103550_energy_community_import_l2',
@@ -1017,6 +1035,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111113_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_scale_type',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
@@ -1050,6 +1069,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111114_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_scale_type',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_supplier',
@@ -1061,7 +1081,7 @@
   })
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[revoked_inactive_contracts]
-  180
+  184
 # ---
 # name: test_load_entry_with_enabled_inactive_meter_points[revoked_inactive_contracts].1
   set({
@@ -1089,6 +1109,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_energy_community_export_l2',
@@ -1141,6 +1162,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc100930_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111112_rc100930_energy_community_import_l2',
@@ -1194,6 +1216,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111113_permitted_import_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_rc103550_contribution_factor',
     'sensor.netzooe_eservice_at0000000000000000000000011111113_rc103550_energy_community_import_l2',
@@ -1237,6 +1260,7 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_new',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_monthly_trend_old',
+    'sensor.netzooe_eservice_at0000000000000000000000011111114_permitted_export_power',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_profile_data_available_to',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_scale_type',
     'sensor.netzooe_eservice_at0000000000000000000000011111114_supplier',

@@ -103,6 +103,7 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 |---------------------------------------------------|---------------------------------------------------------------------|
 | Meter reading                                     | Last meter reading in kWh                                           |
 | Maximum import/export power (previous month)      | Peak power of the previous month in kW                              |
+| Maximum permitted import/export power             | Permitted power of the connection in kW, unknown if `0` (household) |
 | Monthly/Yearly trend (current/previous period)    | Energy of the current and previous period in kWh                    |
 | Monthly/Yearly trend                              | Change between the current and previous period in %                 |
 | Supplier                                          | Supplier name, market partner ID in `id`, start in `contract_start` |

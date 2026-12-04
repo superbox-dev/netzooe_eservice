@@ -12,8 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added the sensor `snap_status` for household meter points ([Issue #68][issue-68]).
+- Added the sensors `permitted_import_power` and `permitted_export_power` ([Issue #69][issue-69]).
 
 [issue-68]: https://github.com/superbox-dev/netzooe_eservice/issues/68
+[issue-69]: https://github.com/superbox-dev/netzooe_eservice/issues/69
 
 ## [1.4.0] - 2026-12-03
 

@@ -421,6 +421,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             "deviceType": METER_POINT_DEVICE_TYPES[pod["synthProfile"]],
             "scaleType": pod["scaleType"],
             "snapStatus": pod.get("snapStatus"),
+            "permittedPower": pod.get("permittedPower"),
             "monthlyTrend": trends[TrendType.DAILY.value],
             "yearlyTrend": trends[TrendType.YEARLY.value],
             "supplier": pod["supplier"],

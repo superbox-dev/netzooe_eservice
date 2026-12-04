@@ -70,6 +70,9 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old': dict({
       'default': 'mdi:transmission-tower-export',
     }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power': dict({
+      'default': 'mdi:transmission-tower-import',
+    }),
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to': None,
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_contribution_factor': None,
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_energy_community_export_l2': dict({
@@ -217,6 +220,9 @@
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old': dict({
+      'default': 'mdi:transmission-tower-export',
+    }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power': dict({
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to': None,

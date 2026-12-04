@@ -126,6 +126,12 @@
       "monthly_trend_old": {
         "name": "vorheriger 30-Tage-Trend"
       },
+      "permitted_export_power": {
+        "name": "Maximal zulässige Einspeiseleistung"
+      },
+      "permitted_import_power": {
+        "name": "Maximal zulässige Bezugsleistung"
+      },
       "profile_data_available_to": {
         "name": "Profildaten verfügbar bis"
       },

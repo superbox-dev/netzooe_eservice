@@ -126,6 +126,12 @@
       "monthly_trend_old": {
         "name": "Monthly trend (previous period)"
       },
+      "permitted_export_power": {
+        "name": "Maximum permitted export power"
+      },
+      "permitted_import_power": {
+        "name": "Maximum permitted import power"
+      },
       "profile_data_available_to": {
         "name": "Profile data available until"
       },
