@@ -275,17 +275,33 @@ the statistic of the supplier.
 
 #### Set up the energy dashboard
 
-1. Go to **Settings** → **Dashboards** → **Energy** and add a source under **Electricity grid**.
-2. Search for `netzooe` to find the statistics, the search does not find them by their names.
-3. Choose the statistics of every meter point:
-   - Without energy communities: the statistic of the meter point, "Statistic grid import" as grid consumption and
-     "Statistic grid export" as return to grid.
-   - With energy communities, to see them separately: the statistic of the supplier and the one of every energy
-     community, each as its own source with its price.
-4. Never add the statistic of a meter point together with the ones of its supplier and energy communities, its
-   energy would count twice.
+Go to **Settings** → **Dashboards** → **Energy** and add the statistics under **Electricity grid**. Every grid
+source has a field for the energy imported from the grid and one for the energy exported to it. Search for `netzooe`
+in these fields, the search does not find the statistics by their names.
 
-The statistic of a photovoltaics meter point is the energy returned to the grid, not the production of the system.
+**Import (household meter point):** add one grid source with the imported energy for every statistic:
+
+| Setup                    | Imported energy                                                                                            |
+|--------------------------|------------------------------------------------------------------------------------------------------------|
+| Without energy community | "Statistic grid import - Haushalt (…)"                                                                     |
+| With energy communities  | "Statistic supplier import - Haushalt (…)" and every "Statistic energy community import - Haushalt: … (…)" |
+
+**Export (photovoltaics meter point):** add one grid source with the exported energy for every statistic:
+
+| Setup                    | Exported energy                                                                                                    |
+|--------------------------|--------------------------------------------------------------------------------------------------------------------|
+| Without energy community | "Statistic grid export - Photovoltaik (…)"                                                                         |
+| With energy communities  | "Statistic supplier export - Photovoltaik (…)" and every "Statistic energy community export - Photovoltaik: … (…)" |
+
+- With energy communities, every source gets its own price, e.g. the price of the supplier and the price of each
+  energy community. The names of the sources in the energy dashboard can be changed, e.g. to "Supplier", "BEG" and
+  "EEG".
+- Never add the statistic of a meter point together with the ones of its supplier and energy communities, its energy
+  would count twice. The supplier and all energy communities together are the energy of the meter point.
+- The statistic of a photovoltaics meter point is the energy exported to the grid, not the production of the system.
+  Add the production of the system with a sensor of the inverter under **Solar panels**.
+
+#### Imported days
 
 - The statistics start with the last 30 days up to the last day with data. Older days only come with the option
   **Import the statistics since the start of the profile data**:
@@ -347,6 +363,32 @@ automation:
             The status of {{ device_attr(trigger.entity_id, 'name') }}
             is now {{ state_translated(trigger.entity_id) }}.
 ```
+
+### Daily energy of the supplier and the energy communities
+
+The [statistics](#statistics-for-the-energy-dashboard) have the energy at the right day and hour, unlike sensors whose
+history shows a value at the time of the update. This statistics graph card shows the daily import of a household
+from the supplier and from two energy communities. Replace the statistic IDs with yours, you find them under
+**Developer tools** → **Statistics** when you search for `netzooe`.
+
+```yaml
+type: statistics-graph
+title: Household import
+chart_type: bar
+period: day
+days_to_show: 30
+stat_types:
+  - change
+entities:
+  - entity: netzooe_eservice:at0000000000000000000000000000001_supplier_import
+    name: Supplier
+  - entity: netzooe_eservice:at0000000000000000000000000000001_cc100001_energy_community_import
+    name: BEG
+  - entity: netzooe_eservice:at0000000000000000000000000000001_rc100002_energy_community_import
+    name: EEG
+```
+
+Use `period: hour` and fewer `days_to_show` for the hourly energy, or `period: month` for the monthly energy.
 
 ## Data updates
 
