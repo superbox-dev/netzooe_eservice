@@ -104,7 +104,11 @@ HISTORY_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
         (number, energy_community_id, date_from, date_to)
         for number in ("001", "002")
         for energy_community_id in ("", SEVEN_ENERGY)
-        for date_from, date_to in (("2026-03-30", "2026-04-28"), ("2026-04-29", "2026-05-28"))
+        for date_from, date_to in (
+            ("2026-02-28", "2026-03-29"),
+            ("2026-03-30", "2026-04-28"),
+            ("2026-04-29", "2026-05-28"),
+        )
     ),
     ("001", SECOND_ENERGY_COMMUNITY, "2026-05-21", "2026-05-28"),
     ("002", SECOND_ENERGY_COMMUNITY, "2026-05-21", "2026-05-28"),
@@ -114,6 +118,10 @@ HISTORY_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
         for energy_community_id in ("", SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
         for day in ("2026-05-27", "2026-05-28")
     ),
+    # Quick updates one after the other also add the newest days of the export energy communities.
+    ("001", SEVEN_ENERGY, "2026-06-22", "2026-06-22"),
+    ("001", SEVEN_ENERGY, "2026-06-23", "2026-06-23"),
+    ("001", SECOND_ENERGY_COMMUNITY, "2026-06-23", "2026-06-23"),
 }
 # The statistics request the same time range as the L1 sensors of the inactive household meter point.
 REPEATED_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [

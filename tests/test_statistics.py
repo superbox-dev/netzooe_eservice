@@ -26,6 +26,7 @@ from homeassistant.components.recorder.statistics import statistics_during_perio
 from homeassistant.config_entries import SOURCE_REAUTH
 from homeassistant.const import UnitOfEnergy
 from homeassistant.util import dt as dt_util
+from pytest_homeassistant.components.recorder.common import async_block_recorder
 from pytest_homeassistant.components.recorder.common import async_wait_recording_done
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMockResponse
 
@@ -64,6 +65,7 @@ from tests.test_statistics_data import LAST_COMPLETE_DAY
 from tests.test_statistics_data import MPAN_1
 from tests.test_statistics_data import OVER_COVERAGE
 from tests.test_statistics_data import OWN_COVERAGE
+from tests.test_statistics_data import RECORDER_BLOCK_SECONDS
 from tests.test_statistics_data import REVOKED_STATISTIC_ID
 from tests.test_statistics_data import SECOND_EXPORT_HISTORY_KEY
 from tests.test_statistics_data import SECOND_EXPORT_STATISTIC_ID
@@ -84,6 +86,7 @@ from tests.test_statistics_data import SUM_BEFORE
 from tests.test_statistics_data import SUPPLIER_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_ROW_BEFORE
+from tests.test_statistics_data import THIRD_HISTORY_START
 from tests.test_statistics_data import VIENNA
 from tests.test_statistics_data import WINDOW_END
 from tests.test_statistics_data import WINDOW_START
@@ -865,3 +868,37 @@ async def test_statistics_history_supplier_waits_for_older_days(
     assert [row["start"] for row in rows if row["start"] < WINDOW_START.timestamp()] == [
         SUPPLIER_ROW_BEFORE.timestamp(),
     ]
+
+
+@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_waits_for_previous_writes(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test that an update reads the statistics after the writes of the previous one, e.g. after a quick reload.
+
+    Otherwise it reads the sums before they are raised and the energy of a day gets negative.
+    """
+    await _setup(hass, mock_config_entry)
+    await async_block_recorder(hass, RECORDER_BLOCK_SECONDS)
+
+    await _start_update(hass, freezer, fake_api)
+    await _start_update(hass, freezer, fake_api)
+    await async_wait_recording_done(hass)
+
+    rows: list[StatisticsRow] = await _statistics(hass, EXPORT_STATISTIC_ID, start=THIRD_HISTORY_START)
+
+    assert min(row["change"] or 0.0 for row in rows) >= 0
+
+
+async def _start_update(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, fake_api: FakeNetzOOEeServiceAPI, /
+) -> None:
+    """Run the next full update with the responses of the account, without waiting for the statistics."""
+    fake_api.aioclient_mock.clear_requests()
+    fake_api.register_auth_request()
+    fake_api.register_requests()
+    await next_update(hass, freezer)

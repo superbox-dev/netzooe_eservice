@@ -12,6 +12,7 @@ from datetime import timedelta
 from functools import partial
 from typing import TYPE_CHECKING
 from typing import Any
+from typing import Literal
 from typing import NamedTuple
 from typing import Protocol
 
@@ -106,6 +107,13 @@ class SupplierStatistic:
     total: str
     shares: tuple[Share, ...]
 
+    def statistic_ids(self, day: date, /) -> list[str]:
+        """Return the statistic of the meter point and those of the shares that can have values on the day."""
+        return [
+            self.total,
+            *(share.statistic_id for share in self.shares if share.days.date_from <= day <= share.days.date_to),
+        ]
+
 
 # Statistic that is written with a name.
 type Statistic = StatisticSeries | SupplierStatistic
@@ -125,6 +133,11 @@ class StatisticsSource:
     loaded_day: LoadedDay | None = None
     # Statistic of the supplier, calculated after all sources are imported.
     supplier: SupplierStatistic | None = None
+
+    @property
+    def statistics(self) -> tuple[Statistic, ...]:
+        """Return the statistics of the source, with the one of the supplier."""
+        return (*self.series, *((self.supplier,) if self.supplier is not None else ()))
 
     @classmethod
     def for_meter_point(
@@ -261,6 +274,9 @@ class EnergyStatistics:
         With the history, the older days with only a daily value also get their quarter-hour values after the last
         days, and at last the days before the first day of every statistic get their daily values.
         """
+        # The reads wait for the writes of an earlier update, e.g. one cancelled by a reload, so they see its raised
+        # sums.
+        await get_instance(self.hass).async_block_till_done()
         plans: list[SourcePlan] = [plan for source in sources if (plan := await self._async_plan(source)) is not None]
 
         if self.history:
@@ -308,7 +324,7 @@ class EnergyStatistics:
             await source.fetch(DateRange(first_day, last_day), granularity=Granularity.DAY),
         )
         days: list[date] = self._complete_days(
-            [first_day + timedelta(days=offset) for offset in range((last_day - first_day).days + 1)],
+            DateRange(first_day, last_day).days(),
             daily,
             profile_types=profile_types,
         )
@@ -346,20 +362,15 @@ class EnergyStatistics:
 
     async def _async_load_history(self, plan: SourcePlan, /) -> None:
         """Read the history of the statistics of a source once, its older days with only a daily value are needed."""
-        statistic_ids: list[str] = [series.statistic_id for series in plan.source.series]
-
-        if plan.source.supplier is not None:
-            statistic_ids.append(plan.source.supplier.statistic_id)
-
-        for statistic_id in statistic_ids:
-            if statistic_id not in self._histories:
-                self._histories[statistic_id] = await self._async_read_history(
-                    statistic_id,
+        for statistic in plan.source.statistics:
+            if statistic.statistic_id not in self._histories:
+                self._histories[statistic.statistic_id] = await self._async_read_history(
+                    statistic.statistic_id,
                     plan.source.days.date_from,
                     plan.days[0],
                 )
 
-            self._histories[statistic_id].end = plan.days[0]
+            self._histories[statistic.statistic_id].end = plan.days[0]
 
         plan.needed.update(
             day
@@ -479,14 +490,18 @@ class EnergyStatistics:
     @staticmethod
     def _complete_days(days: list[date], daily: DailyValues, /, *, profile_types: set[str]) -> list[date]:
         """Return the days without the last ones whose value of a profile type is missing or not complete."""
-        while days and any(
-            daily[profile_type].get(days[-1], (0.0, ProfileValueStatus.MISSING.value))[1]
-            == ProfileValueStatus.MISSING.value
-            for profile_type in profile_types
-        ):
+        while days and not EnergyStatistics._is_complete(daily, days[-1], profile_types=profile_types):
             days = days[:-1]
 
         return days
+
+    @staticmethod
+    def _is_complete(daily: DailyValues, day: date, /, *, profile_types: set[str] | list[str]) -> bool:
+        """Return whether the portal has a complete value of every profile type on the day."""
+        return all(
+            daily[profile_type].get(day, (0.0, ProfileValueStatus.MISSING.value))[1] != ProfileValueStatus.MISSING.value
+            for profile_type in profile_types
+        )
 
     async def _async_hourly_statistics(
         self,
@@ -496,16 +511,7 @@ class EnergyStatistics:
         /,
     ) -> dict[date, HourlyValues]:
         """Return the hourly energy of the statistics in the time range, grouped by the local day."""
-        rows: dict[str, list[StatisticsRow]] = await get_instance(self.hass).async_add_executor_job(
-            statistics_during_period,
-            self.hass,
-            start,
-            end,
-            {statistic_id},
-            "hour",
-            None,
-            {"change"},
-        )
+        rows: dict[str, list[StatisticsRow]] = await self._async_rows(statistic_id, start, end, types={"change"})
         hourly: dict[date, HourlyValues] = defaultdict(list)
 
         for row in rows.get(statistic_id, []):
@@ -513,6 +519,27 @@ class EnergyStatistics:
             hourly[dt_util.as_local(hour).date()].append((hour, row.get("change") or 0.0))
 
         return hourly
+
+    async def _async_rows(
+        self,
+        statistic_id: str,
+        start: datetime,
+        end: datetime,
+        /,
+        *,
+        types: set[Literal["change", "sum"]],
+    ) -> dict[str, list[StatisticsRow]]:
+        """Return the hourly statistics rows of a statistic in the time range."""
+        return await get_instance(self.hass).async_add_executor_job(
+            statistics_during_period,
+            self.hass,
+            start,
+            end,
+            {statistic_id},
+            "hour",
+            None,
+            types,
+        )
 
     @staticmethod
     def _needs_quarter_hours(existing: HourlyValues | None, daily_value: float | None, /) -> bool:
@@ -548,9 +575,7 @@ class EnergyStatistics:
 
         for day, total in sorted(written.get(supplier.total, {}).items()):
             shares: list[HourlyValues | None] = [
-                written.get(share.statistic_id, {}).get(day)
-                for share in supplier.shares
-                if share.days.date_from <= day <= share.days.date_to
+                written.get(statistic_id, {}).get(day) for statistic_id in supplier.statistic_ids(day)[1:]
             ]
             complete_shares: list[HourlyValues] = [share for share in shares if share is not None]
 
@@ -577,27 +602,32 @@ class EnergyStatistics:
     ) -> None:
         """Write the hourly energy of the supplier on the older days whose statistics all have hourly values."""
         for day in sorted(day for day in history.daily_days if day < history.end):
-            statistic_ids: list[str] = [
-                supplier.total,
-                *(share.statistic_id for share in supplier.shares if share.days.date_from <= day <= share.days.date_to),
-            ]
+            statistic_ids: list[str] = supplier.statistic_ids(day)
 
             if not all(self._has_hourly_values(statistic_id, day, written) for statistic_id in statistic_ids):
                 continue
 
-            start: datetime = dt_util.start_of_local_day(day)
-            end: datetime = dt_util.start_of_local_day(day + timedelta(days=1))
             values: list[HourlyValues] = [
                 written[statistic_id][day]
                 if day in written.get(statistic_id, {})
-                else (await self._async_hourly_statistics(statistic_id, start, end)).get(day, [])
+                else await self._async_day_statistics(statistic_id, day)
                 for statistic_id in statistic_ids
             ]
 
             # A share without rows on the day, e.g. without a value of the portal, has no energy.
             hourly: HourlyValues = self._supplier_day(day, values[0], values[1:])
-            await self._async_write_series(supplier, start, [hourly])
+            await self._async_write_series(supplier, dt_util.start_of_local_day(day), [hourly])
             self._remember_days(supplier.statistic_id, {day: hourly})
+
+    async def _async_day_statistics(self, statistic_id: str, day: date, /) -> HourlyValues:
+        """Return the hourly energy of the statistics rows of a day."""
+        return (
+            await self._async_hourly_statistics(
+                statistic_id,
+                dt_util.start_of_local_day(day),
+                dt_util.start_of_local_day(day + timedelta(days=1)),
+            )
+        ).get(day, [])
 
     def _has_hourly_values(self, statistic_id: str, day: date, written: WrittenDays, /) -> bool:
         """Return whether a statistic has hourly values on a day of its history, written now or before."""
@@ -624,10 +654,15 @@ class EnergyStatistics:
 
         return [
             (
-                dt_util.as_utc(dt_util.start_of_local_day(day)),
+                EnergyStatistics._midnight(day),
                 sum(value for _hour, value in total) - sum(value for share in shares for _hour, value in share),
             ),
         ]
+
+    @staticmethod
+    def _midnight(day: date, /) -> datetime:
+        """Return the start of a local day in UTC, the start of its first row."""
+        return dt_util.as_utc(dt_util.start_of_local_day(day))
 
     async def _async_write_older_days(self, plans: list[SourcePlan], /) -> None:
         """Write the daily values of up to 30 days before the first day of every statistic, the newest days first.
@@ -669,7 +704,7 @@ class EnergyStatistics:
                 first_days[plan.source.supplier.statistic_id] = first_day
 
         for plan in plans:
-            for series in (*plan.source.series, *((plan.source.supplier,) if plan.source.supplier else ())):
+            for series in plan.source.statistics:
                 if series.statistic_id in first_days:
                     await self._async_prepend(series, older[series.statistic_id], first_days[series.statistic_id])
 
@@ -696,10 +731,7 @@ class EnergyStatistics:
     @classmethod
     def _older_daily_value(cls, series: StatisticSeries, daily: DailyValues, day: date, /) -> float | None:
         """Return the daily value of a statistic, or `None` if a value of the portal is missing or not complete."""
-        if any(
-            daily[profile_type].get(day, (0.0, ProfileValueStatus.MISSING.value))[1] == ProfileValueStatus.MISSING.value
-            for profile_type in series.profile_types
-        ):
+        if not cls._is_complete(daily, day, profile_types=series.profile_types):
             return None
 
         return cls._series_daily_value(series, daily, day)
@@ -724,14 +756,7 @@ class EnergyStatistics:
 
         while day > lower:
             previous: date = day - timedelta(days=1)
-            statistic_ids: list[str] = [
-                supplier.total,
-                *(
-                    share.statistic_id
-                    for share in supplier.shares
-                    if share.days.date_from <= previous <= share.days.date_to
-                ),
-            ]
+            statistic_ids: list[str] = supplier.statistic_ids(previous)
 
             # The days of a statistic before its first day are loaded later.
             if any(
@@ -760,13 +785,7 @@ class EnergyStatistics:
         if day in older.get(statistic_id, {}):
             return older[statistic_id][day]
 
-        hourly: HourlyValues = (
-            await self._async_hourly_statistics(
-                statistic_id,
-                dt_util.start_of_local_day(day),
-                dt_util.start_of_local_day(day + timedelta(days=1)),
-            )
-        ).get(day, [])
+        hourly: HourlyValues = await self._async_day_statistics(statistic_id, day)
         return sum(value for _hour, value in hourly) if hourly else None
 
     async def _async_prepend(self, series: Statistic, days: dict[date, float], first_day: date, /) -> None:
@@ -778,7 +797,7 @@ class EnergyStatistics:
             await self._async_write_series(
                 series,
                 start,
-                [[(dt_util.as_utc(dt_util.start_of_local_day(day)), value)] for day, value in sorted(days.items())],
+                [[(self._midnight(day), value)] for day, value in sorted(days.items())],
                 base=0.0,
             )
             get_instance(self.hass).async_adjust_statistics(
@@ -835,15 +854,11 @@ class EnergyStatistics:
 
     async def _async_sum_before(self, statistic_id: str, start: datetime, /) -> float:
         """Return the sum of the last statistics row before the start, or 0 without one."""
-        rows: dict[str, list[StatisticsRow]] = await get_instance(self.hass).async_add_executor_job(
-            statistics_during_period,
-            self.hass,
+        rows: dict[str, list[StatisticsRow]] = await self._async_rows(
+            statistic_id,
             start - timedelta(days=STATISTICS_DAYS),
             start,
-            {statistic_id},
-            "hour",
-            None,
-            {"sum"},
+            types={"sum"},
         )
 
         if not rows.get(statistic_id):
@@ -886,13 +901,13 @@ class EnergyStatistics:
         if existing is not None and (len(existing) > 1 or daily_value is None):
             return existing
 
-        return [(dt_util.as_utc(dt_util.start_of_local_day(day)), daily_value)] if daily_value is not None else []
+        return [(cls._midnight(day), daily_value)] if daily_value is not None else []
 
     @staticmethod
     def _hourly_values(day: date, series: StatisticSeries, items: list[dict[str, Any]], /) -> HourlyValues:
         """Return the energy of a statistic in every hour of the local day, also of hours without values."""
-        hour: datetime = dt_util.as_utc(dt_util.start_of_local_day(day))
-        end: datetime = dt_util.as_utc(dt_util.start_of_local_day(day + timedelta(days=1)))
+        hour: datetime = EnergyStatistics._midnight(day)
+        end: datetime = EnergyStatistics._midnight(day + timedelta(days=1))
         sums: dict[datetime, float] = {}
 
         while hour < end:
