@@ -1,4 +1,12 @@
 {
+  "common": {
+    "statistic_energy_community_export": "Statistic energy community export - {device_name}",
+    "statistic_energy_community_import": "Statistic energy community import - {device_name}",
+    "statistic_export": "Statistic grid export - {device_name}",
+    "statistic_import": "Statistic grid import - {device_name}",
+    "statistic_supplier_export": "Statistic supplier export - {device_name}",
+    "statistic_supplier_import": "Statistic supplier import - {device_name}"
+  },
   "config": {
     "abort": {
       "already_configured": "This account is already configured",

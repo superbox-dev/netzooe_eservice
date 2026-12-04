@@ -22,6 +22,7 @@ from homeassistant.components.recorder.statistics import async_add_external_stat
 from homeassistant.components.recorder.statistics import get_last_statistics
 from homeassistant.components.recorder.statistics import statistics_during_period
 from homeassistant.const import UnitOfEnergy
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 from homeassistant.util.unit_conversion import EnergyConverter
@@ -67,7 +68,9 @@ class StatisticSeries:
     """Statistic whose energy is the values of a profile type minus those of another one."""
 
     statistic_id: str
-    name: str
+    # Key of the name in the translations of the category `common`, the name ends with the device name.
+    translation_key: str
+    device_name: str
     added: ProfileType
     subtracted: ProfileType | None = None
 
@@ -108,7 +111,8 @@ class StatisticsSource:
             series=(
                 StatisticSeries(
                     statistic_id=f"{DOMAIN}:{slugify(meter_point.mpan)}_{direction}",
-                    name=f"{synth_profile} ({short_device_id(meter_point.mpan)}) {direction}",
+                    translation_key=f"statistic_{direction}",
+                    device_name=f"{synth_profile} ({short_device_id(meter_point.mpan)})",
                     added=ProfileType.ACTIVE_CURRENT,
                 ),
             ),
@@ -145,7 +149,8 @@ class StatisticsSource:
             series=tuple(
                 StatisticSeries(
                     statistic_id=f"{DOMAIN}:{slugify(device_key)}_{kind}_{direction}",
-                    name=f"{device_name} {kind.replace('_', ' ')} {direction}",
+                    translation_key=f"statistic_{kind}_{direction}",
+                    device_name=device_name,
                     added=added,
                     subtracted=subtracted,
                 )
@@ -328,7 +333,26 @@ class EnergyStatistics:
                 total += value
                 statistics.append(StatisticData(start=hour, sum=total))
 
-        async_add_external_statistics(self.hass, self._statistic_metadata(series), statistics)
+        async_add_external_statistics(
+            self.hass,
+            self._statistic_metadata(series, name=await self._async_statistic_name(series)),
+            statistics,
+        )
+
+    async def _async_statistic_name(self, series: StatisticSeries, /) -> str:
+        """Return the name of a statistic in the language of Home Assistant, e.g. `Statistic grid import - Haushalt`.
+
+        The names start with the same word, so the statistics are easy to find in the energy dashboard.
+        """
+        translations: dict[str, str] = await async_get_translations(
+            self.hass,
+            self.hass.config.language,
+            "common",
+            {DOMAIN},
+        )
+        return translations[f"component.{DOMAIN}.common.{series.translation_key}"].format(
+            device_name=series.device_name,
+        )
 
     async def _async_sum_before(self, statistic_id: str, start: datetime, /) -> float:
         """Return the sum of the last statistics row before the start, or 0 without one."""
@@ -353,12 +377,12 @@ class EnergyStatistics:
         return (before[-1].get("sum") or 0.0) if before else 0.0
 
     @staticmethod
-    def _statistic_metadata(series: StatisticSeries, /) -> StatisticMetaData:
+    def _statistic_metadata(series: StatisticSeries, /, *, name: str) -> StatisticMetaData:
         """Return the metadata of a statistic."""
         return StatisticMetaData(
             mean_type=StatisticMeanType.NONE,
             has_sum=True,
-            name=series.name,
+            name=name,
             source=DOMAIN,
             statistic_id=series.statistic_id,
             unit_class=EnergyConverter.UNIT_CLASS,

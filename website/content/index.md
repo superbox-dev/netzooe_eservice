@@ -245,26 +245,28 @@ L1 and L2 values are final and are used for billing. They only change in rare ca
 
 Every meter point has a statistic with its hourly energy (L1) for the energy dashboard:
 
-| Meter point   | Statistic ID                                    | Energy dashboard |
-|---------------|-------------------------------------------------|------------------|
-| Household     | `netzooe_eservice:<meter point number>_import`  | Grid consumption |
-| Photovoltaics | `netzooe_eservice:<meter point number>_export`  | Return to grid   |
+| Meter point   | Statistic ID                                   | Name                               | Energy dashboard |
+|---------------|------------------------------------------------|------------------------------------|------------------|
+| Household     | `netzooe_eservice:<meter point number>_import` | Statistic grid import - `<device>` | Grid consumption |
+| Photovoltaics | `netzooe_eservice:<meter point number>_export` | Statistic grid export - `<device>` | Return to grid   |
 
 The meter point number is in lower case, e.g. `netzooe_eservice:at0000000000000000000000000000001_import`. Add the
-statistic in the energy dashboard settings under "Electricity grid".
+statistic in the energy dashboard settings under "Electricity grid". All names start with "Statistic" in the language
+of Home Assistant (in German "Statistik"), search for it to find them among the sensors.
 
 Every energy community has two statistics with the hourly energy of its sensors "L1/L2/L3", the energy shared with
 the energy community and the energy of the supplier:
 
-| Meter point   | Statistic ID                                                           |
-|---------------|------------------------------------------------------------------------|
-| Household     | `netzooe_eservice:<meter point number>_<code>_energy_community_import` |
-|               | `netzooe_eservice:<meter point number>_<code>_supplier_import`         |
-| Photovoltaics | `netzooe_eservice:<meter point number>_<code>_energy_community_export` |
-|               | `netzooe_eservice:<meter point number>_<code>_supplier_export`         |
+| Meter point   | Statistic ID                                          | Name                                           |
+|---------------|-------------------------------------------------------|------------------------------------------------|
+| Household     | `netzooe_eservice:<…>_<code>_energy_community_import` | Statistic energy community import - `<device>` |
+|               | `netzooe_eservice:<…>_<code>_supplier_import`         | Statistic supplier import - `<device>`         |
+| Photovoltaics | `netzooe_eservice:<…>_<code>_energy_community_export` | Statistic energy community export - `<device>` |
+|               | `netzooe_eservice:<…>_<code>_supplier_export`         | Statistic supplier export - `<device>`         |
 
-The code is the one in the entity IDs of the energy community, e.g. `cc100001`. Revoked energy communities only have
-statistics with the option to show them.
+`<…>` is the meter point number, the code is the one in the entity IDs of the energy community, e.g. `cc100001`,
+and `<device>` is the name of the device. Revoked energy communities only have statistics with the option to show
+them.
 
 - The statistics start with the last 30 days up to the last day with data, there are no older values.
 - Every full update rewrites the last 30 days, so corrections of the portal are taken over.
