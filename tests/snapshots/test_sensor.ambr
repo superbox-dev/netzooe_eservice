@@ -4829,6 +4829,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -10003,6 +10069,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
   })
 # ---
 # name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
@@ -15342,6 +15474,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -20677,6 +20875,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
@@ -26486,6 +26750,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -32291,6 +32621,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
@@ -38922,6 +39318,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -45551,6 +46013,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -50727,6 +51255,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -52704,6 +53298,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -59848,6 +60508,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -61825,6 +62551,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -69130,6 +69922,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -71780,6 +72638,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -79085,6 +80009,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -81735,6 +82725,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -89510,6 +90566,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -91487,6 +92609,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -99262,6 +100450,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -101239,6 +102493,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -109836,6 +111156,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -112486,6 +113872,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP-Status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP-Status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]
@@ -121083,6 +122535,72 @@
     'state': 'EEG 7ngem',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111112_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111112) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'active',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_supplier-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -123733,6 +125251,72 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'EEG 7ngem',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111113')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'SNAP status',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'supported_features': 0,
+    'translation_key': 'snap_status',
+    'unique_id': 'at0000000000000000000000011111113_snap_status',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Haushalt (11111113) SNAP status',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'active',
+        'activation_possible',
+        'activation_in_progress',
+        'activation_impossible',
+        'hide',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111113_snap_status',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111113_supplier-entry]

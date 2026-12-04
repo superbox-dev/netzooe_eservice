@@ -29,6 +29,7 @@ from netzooe_eservice_api.constants import Granularity
 from netzooe_eservice_api.constants import ProfileType
 
 from .const import DOMAIN
+from .const import SNAP_STATUS_OPTIONS
 from .const import STATUS_OPTIONS
 from .const import DeviceType
 from .entity import NetzOOEeServiceEntity
@@ -165,6 +166,12 @@ def _status(data: Mapping[str, Any]) -> str | None:
     """Return the status of the consent, or `None` if it is missing or unknown."""
     status: str = (data["status"] or "").lower()
     return status if status in STATUS_OPTIONS else None
+
+
+def _snap_status(data: Mapping[str, Any]) -> str | None:
+    """Return the SNAP status of the meter point, or `None` if it is missing or unknown."""
+    status: str = (data["snapStatus"] or "").lower()
+    return status if status in SNAP_STATUS_OPTIONS else None
 
 
 def _date(value: str | None) -> date | None:
@@ -501,6 +508,13 @@ SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("import"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES),
     _peak_power_description("import"),
+    NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.ENUM,
+        key="snap_status",
+        options=SNAP_STATUS_OPTIONS,
+        translation_key="snap_status",
+        value_fn=_snap_status,
+    ),
 ]
 
 SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [

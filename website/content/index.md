@@ -107,11 +107,18 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 | Monthly/Yearly trend                              | Change between the current and previous period in %                 |
 | Supplier                                          | Supplier name, market partner ID in `id`, start in `contract_start` |
 | Type                                              | Type of the meter point, e.g. "EEG 7ngem"                           |
+| SNAP status                                       | Status of the summer low energy price (SNAP), households only       |
 | Profile data available until                      | Last day with profile data in the portal (diagnostic)               |
 | Energy community / Supplier import/export (total) | Total of all energy communities (disabled by default, see below)    |
 | Import/Export L1                                  | Energy of all profile data in kWh                                   |
 | Import/Export L1 (previous month)                 | Energy of the previous calendar month in kWh                        |
 | Import/Export L1 (last day)                       | Energy of the last day with data (usually yesterday) in kWh         |
+
+#### SNAP status sensor
+
+The SNAP status ("Sommer-Niedrig-Arbeitspreis", summer low energy price) has one of these states:
+`active`, `activation_possible`, `activation_in_progress`, `activation_impossible` or `hide`.
+Other values of the portal are shown as unknown.
 
 #### L1 sensors
 

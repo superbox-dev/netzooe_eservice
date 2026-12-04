@@ -445,7 +445,7 @@
     ],
     "energyCommunityActive": true
   },
-  "snapStatus": "NONE",
+  "snapStatus": "ACTIVE",
   "trafficLightColor": "GREEN",
   "trafficLightReason": "NONE",
   "amisMeter": true,

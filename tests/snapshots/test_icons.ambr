@@ -283,6 +283,13 @@
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type': None,
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status': dict({
+      'default': 'mdi:weather-sunny',
+      'state': dict({
+        'activation_impossible': 'mdi:weather-sunny-off',
+        'hide': 'mdi:weather-sunny-off',
+      }),
+    }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_supplier': None,
     'sensor.netzooe_eservice_at0000000000000000000000011111112_supplier_import_l2': dict({
       'default': 'mdi:transmission-tower-export',

@@ -150,6 +150,7 @@
         }),
         'profileDataAvailableTo': '2026-06-27',
         'scaleType': 'Gem.Erz. / Erzeugung',
+        'snapStatus': 'NONE',
         'supplier': dict({
           'id': 'AT113820',
           'name': 'OeMAG Abwicklungsstelle für Ökostrom AG',
@@ -905,6 +906,7 @@
         }),
         'profileDataAvailableTo': '2026-06-27',
         'scaleType': 'EEG 7ngem',
+        'snapStatus': 'ACTIVE',
         'supplier': dict({
           'id': 'AT110191',
           'name': 'EP Energie Plus GmbH',

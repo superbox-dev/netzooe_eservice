@@ -13,6 +13,7 @@ from homeassistant.const import CONF_PASSWORD
 from homeassistant.const import CONF_USERNAME
 from homeassistant.const import Platform
 from netzooe_eservice_api.constants import ConsentStatus
+from netzooe_eservice_api.constants import SnapStatus
 from netzooe_eservice_api.constants import SynthProfile
 
 CONFIG_ENTRY_VERSION: Final[int] = 1
@@ -99,3 +100,4 @@ TO_REDACT: Final[set[str]] = {
 SHORT_DEVICE_ID_PATTERN: Final[re.Pattern[str]] = re.compile(r"^[A-Z]{2}\d{4}0*([1-9][0-9]*)$")
 
 STATUS_OPTIONS: Final[list[str]] = [status.value.lower() for status in ConsentStatus]
+SNAP_STATUS_OPTIONS: Final[list[str]] = [status.value.lower() for status in SnapStatus]

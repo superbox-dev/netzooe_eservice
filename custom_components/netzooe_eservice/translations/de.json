@@ -132,6 +132,16 @@
       "scale_type": {
         "name": "Typ"
       },
+      "snap_status": {
+        "name": "SNAP-Status",
+        "state": {
+          "activation_impossible": "Aktivierung nicht möglich",
+          "activation_in_progress": "Aktivierung läuft",
+          "activation_possible": "Aktivierung möglich",
+          "active": "Aktiv",
+          "hide": "Ausgeblendet"
+        }
+      },
       "status": {
         "name": "Status",
         "state": {

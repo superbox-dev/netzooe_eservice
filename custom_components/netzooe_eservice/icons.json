@@ -64,6 +64,13 @@
       "monthly_trend_old": {
         "default": "mdi:transmission-tower-export"
       },
+      "snap_status": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "activation_impossible": "mdi:weather-sunny-off",
+          "hide": "mdi:weather-sunny-off"
+        }
+      },
       "status": {
         "default": "mdi:account-check",
         "state": {

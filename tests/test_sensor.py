@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from typing import Any
 from typing import Final
 
 import pytest
@@ -16,12 +17,16 @@ from custom_components.netzooe_eservice.const import CONF_SHOW_INACTIVE_METER_PO
 from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
 from tests import setup_integration
 from tests.const import NOW
+from tests.test_sensor_data import HOUSEHOLD_MPAN
+from tests.test_sensor_data import SNAP_STATUS_ENTITY_ID
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.core import State
     from pytest_homeassistant.common import MockConfigEntry
     from syrupy.assertion import SnapshotAssertion
+
+    from tests.conftest import FakeNetzOOEeServiceAPI
 
 
 pytestmark: Final = pytest.mark.freeze_time(NOW)
@@ -107,3 +112,35 @@ async def test_sensors_disabled_by_default(
     entry: er.RegistryEntry | None = entity_registry.async_get(entity_id)
     assert entry is not None
     assert entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+
+
+@pytest.mark.parametrize(
+    ("snap_status", "expected"),
+    [
+        ("ACTIVE", "active"),
+        ("ACTIVATION_POSSIBLE", "activation_possible"),
+        ("ACTIVATION_IN_PROGRESS", "activation_in_progress"),
+        ("ACTIVATION_IMPOSSIBLE", "activation_impossible"),
+        ("HIDE", "hide"),
+        ("NONE", "unknown"),
+        (None, "unknown"),
+    ],
+    ids=["active", "activation_possible", "activation_in_progress", "activation_impossible", "hide", "none", "null"],
+)
+async def test_sensor_snap_status(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    snap_status: str | None,
+    expected: str,
+) -> None:
+    """Test the states of the SNAP status sensor, unknown values of the portal are unknown."""
+    pod_detail: dict[str, Any] = fake_api.account.pod_details[HOUSEHOLD_MPAN] | {"snapStatus": snap_status}
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={HOUSEHOLD_MPAN: pod_detail})
+
+    await setup_integration(hass, mock_config_entry)
+
+    state: State | None = hass.states.get(SNAP_STATUS_ENTITY_ID)
+    assert state is not None
+    assert state.state == expected
