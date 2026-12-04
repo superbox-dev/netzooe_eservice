@@ -26,12 +26,9 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import Granularity
+from netzooe_eservice_api.constants import ProfileType
 
 from .const import DOMAIN
-from .const import ENERGY_COMMUNITY_CONSUMPTION
-from .const import ENERGY_COMMUNITY_GENERATION
-from .const import ENERGY_COMMUNITY_OVER_COVERAGE
-from .const import ENERGY_COMMUNITY_OWN_COVERAGE
 from .const import STATUS_OPTIONS
 from .const import DeviceType
 from .entity import NetzOOEeServiceEntity
@@ -52,6 +49,8 @@ PARALLEL_UPDATES: Final[int] = 0
 
 
 type Direction = Literal["import", "export"]
+# Profile type whose values are added and the optional one whose values are subtracted.
+type ProfileTypes = tuple[ProfileType, ProfileType | None]
 
 
 class NetzOOEeServiceSensorEntity(NetzOOEeServiceEntity, SensorEntity):
@@ -173,16 +172,16 @@ def _date(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
-def _sum_by_type(items: list[dict[str, Any]], target_type: str) -> float:
+def _sum_by_type(items: list[dict[str, Any]], target_type: ProfileType) -> float:
     """Return the sum of all profile values of the given type."""
     # Start with a float, the portal may return whole numbers as integers.
-    total: float = sum((item["sum"]["value"] for item in items if item["type"] == target_type), start=0.0)
+    total: float = sum((item["sum"]["value"] for item in items if item["type"] == target_type.value), start=0.0)
     return total
 
 
 def _timeline_by_type(
     items: list[dict[str, Any]],
-    target_type: str,
+    target_type: ProfileType,
     /,
     *,
     with_statistics: bool,
@@ -191,7 +190,7 @@ def _timeline_by_type(
     return [
         {"from": item["from"], "to": item["to"]} | (_profile_statistics(item) if with_statistics else {})
         for item in items
-        if item["type"] == target_type
+        if item["type"] == target_type.value
     ]
 
 
@@ -321,8 +320,8 @@ def _energy_community_descriptions(
     direction: Direction,
     /,
     *,
-    energy_community: tuple[str, str | None],
-    supplier: tuple[str, str | None],
+    energy_community: ProfileTypes,
+    supplier: ProfileTypes,
 ) -> list[NetzOOEeServiceSensorEntityDescription]:
     """Return the energy community and supplier sensors of an energy community.
 
@@ -333,7 +332,7 @@ def _energy_community_descriptions(
     def description(
         key: str,
         profile: str,
-        types: tuple[str, str | None],
+        types: ProfileTypes,
         /,
         *,
         with_name: bool,
@@ -479,16 +478,22 @@ SENSOR_ENERGY_COMMUNITY_DEFAULT_TYPES: Final[list[NetzOOEeServiceSensorEntityDes
 SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = (
     _energy_community_descriptions(
         "import",
-        energy_community=(ENERGY_COMMUNITY_OWN_COVERAGE, None),
-        supplier=(ENERGY_COMMUNITY_CONSUMPTION, ENERGY_COMMUNITY_OWN_COVERAGE),
+        energy_community=(ProfileType.ENERGY_COMMUNITY_OWN_COVERAGE, None),
+        supplier=(
+            ProfileType.ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR,
+            ProfileType.ENERGY_COMMUNITY_OWN_COVERAGE,
+        ),
     )
 )
 
 SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = (
     _energy_community_descriptions(
         "export",
-        energy_community=(ENERGY_COMMUNITY_GENERATION, ENERGY_COMMUNITY_OVER_COVERAGE),
-        supplier=(ENERGY_COMMUNITY_OVER_COVERAGE, None),
+        energy_community=(
+            ProfileType.ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR,
+            ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR,
+        ),
+        supplier=(ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR, None),
     )
 )
 

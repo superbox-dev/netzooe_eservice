@@ -28,6 +28,7 @@ from netzooe_eservice_api.constants import Branch
 from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import Granularity
 from netzooe_eservice_api.constants import ProfileType
+from netzooe_eservice_api.constants import TrendType
 from netzooe_eservice_api.error import APIError
 from netzooe_eservice_api.error import AuthenticationError
 
@@ -50,7 +51,6 @@ from .const import PEAK_POWER_REFERENCE_NUMBERS
 from .const import PROFILE_DATA_DELAY
 from .const import SCAN_INTERVAL
 from .const import SCAN_INTERVAL_FULL
-from .const import TrendType
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable

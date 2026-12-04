@@ -45,14 +45,6 @@ class DeviceType(Enum):
     PHOTOVOLTAICS = "PHOTOVOLTAICS"
 
 
-class TrendType(Enum):
-    """Consumption trends of a meter point."""
-
-    # The last 30 days.
-    DAILY = "DAILY"
-    YEARLY = "YEARLY"
-
-
 PLATFORMS: Final[list[Platform]] = [
     Platform.SENSOR,
 ]
@@ -106,8 +98,4 @@ TO_REDACT: Final[set[str]] = {
 # Matches IDs like "AT0031000000000000000000000012345" and captures the number without leading zeros, e.g. "12345".
 SHORT_DEVICE_ID_PATTERN: Final[re.Pattern[str]] = re.compile(r"^[A-Z]{2}\d{4}0*([1-9][0-9]*)$")
 
-ENERGY_COMMUNITY_OWN_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OWN_COVERAGE"
-ENERGY_COMMUNITY_CONSUMPTION: Final[str] = "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR"
-ENERGY_COMMUNITY_GENERATION: Final[str] = "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR"
-ENERGY_COMMUNITY_OVER_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR"
 STATUS_OPTIONS: Final[list[str]] = [status.value.lower() for status in ConsentStatus]
