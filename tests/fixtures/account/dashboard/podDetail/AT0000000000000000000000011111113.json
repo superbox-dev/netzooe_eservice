@@ -255,30 +255,7 @@
       "newReadingPossible": false
     }
   ],
-  "consumptions": [
-    {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
-    },
-    {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
-    }
-  ],
-  "profiles": [
-    {
-      "from": "2026-05-16",
-      "to": "2026-06-10",
-      "granularity": "QUARTER_OF_AN_HOUR",
-      "profileType": "ACTIVE_CURRENT"
-    }
-  ],
+  "consumptions": [],
   "trends": [
     {
       "consumptionOld": {

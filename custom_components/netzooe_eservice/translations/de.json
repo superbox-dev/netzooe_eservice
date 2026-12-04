@@ -72,6 +72,12 @@
       "import_l1": {
         "name": "Bezug L1"
       },
+      "last_billing_period_export": {
+        "name": "Einspeisung (letzte Abrechnungsperiode)"
+      },
+      "last_billing_period_import": {
+        "name": "Bezug (letzte Abrechnungsperiode)"
+      },
       "last_day_export_l1": {
         "name": "Einspeisung L1 (letzter Tag)"
       },

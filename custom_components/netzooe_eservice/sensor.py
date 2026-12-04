@@ -423,6 +423,39 @@ def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEnt
     )
 
 
+def _last_billing_period_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the energy of the last billing period of a meter point."""
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the energy of the last billing period, or `None` without one."""
+        period: Mapping[str, Any] | None = data["lastBillingPeriod"]
+        return period["value"] if period else None
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the time range, the number of days and the energy per day of the last billing period."""
+        period: Mapping[str, Any] | None = data["lastBillingPeriod"]
+
+        if not period:
+            return {}
+
+        return {
+            "per_day": period["consumptionPerDay"],
+            "days": period["nrOfDays"],
+            "from": period["from"],
+            "to": period["to"],
+        }
+
+    return NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.ENERGY,
+        key=f"last_billing_period_{direction}",
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        state_class=SensorStateClass.TOTAL,
+        translation_key=f"last_billing_period_{direction}",
+        value_fn=value,
+        extra_state_attributes_fn=attributes,
+    )
+
+
 def _last_day_peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
     """Return the sensor with the peak power of the last day with profile data of a meter point."""
 
@@ -560,6 +593,7 @@ SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES),
     _peak_power_description("import"),
     _last_day_peak_power_description("import"),
+    _last_billing_period_description("import"),
     _permitted_power_description("import"),
     NetzOOEeServiceSensorEntityDescription(
         device_class=SensorDeviceClass.ENUM,
@@ -575,6 +609,7 @@ SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] 
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES),
     _peak_power_description("export"),
     _last_day_peak_power_description("export"),
+    _last_billing_period_description("export"),
     _permitted_power_description("export"),
 ]
 

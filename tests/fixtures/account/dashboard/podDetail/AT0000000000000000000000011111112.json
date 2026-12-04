@@ -257,18 +257,18 @@
   ],
   "consumptions": [
     {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
+      "from": "2025-10-01",
+      "to": "2026-01-25",
+      "value": 2400,
+      "nrOfDays": 117,
+      "consumptionPerDay": 20.512820512820515
     },
     {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
+      "from": "2024-09-10",
+      "to": "2025-08-31",
+      "value": 3700,
+      "nrOfDays": 356,
+      "consumptionPerDay": 10.393258426966293
     }
   ],
   "profiles": [

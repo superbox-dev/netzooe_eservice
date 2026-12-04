@@ -19,6 +19,12 @@
       "import_l1": {
         "default": "mdi:transmission-tower-export"
       },
+      "last_billing_period_export": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "last_billing_period_import": {
+        "default": "mdi:transmission-tower-export"
+      },
       "last_day_export_l1": {
         "default": "mdi:transmission-tower-import"
       },

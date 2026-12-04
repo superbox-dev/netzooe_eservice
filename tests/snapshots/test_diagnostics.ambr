@@ -40,6 +40,13 @@
         ]),
         'deviceName': '**REDACTED**',
         'deviceType': 'PHOTOVOLTAICS',
+        'lastBillingPeriod': dict({
+          'consumptionPerDay': 1.1965811965811965,
+          'from': '2025-10-01',
+          'nrOfDays': 117,
+          'to': '2026-01-25',
+          'value': 140,
+        }),
         'lastMonthPeakPower': dict({
           'additionalValue': 0.0,
           'calculatedConsumption': 0.0,
@@ -765,6 +772,13 @@
         ]),
         'deviceName': '**REDACTED**',
         'deviceType': 'HOUSEHOLD',
+        'lastBillingPeriod': dict({
+          'consumptionPerDay': 20.512820512820515,
+          'from': '2025-10-01',
+          'nrOfDays': 117,
+          'to': '2026-01-25',
+          'value': 2400,
+        }),
         'lastMonthPeakPower': dict({
           'additionalValue': 0.0,
           'calculatedConsumption': 0.0,

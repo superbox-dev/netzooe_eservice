@@ -41,6 +41,9 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_export_l1': dict({
       'default': 'mdi:transmission-tower-import',
     }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_last_billing_period_export': dict({
+      'default': 'mdi:transmission-tower-import',
+    }),
     'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_export_l1': dict({
       'default': 'mdi:transmission-tower-import',
     }),
@@ -194,6 +197,9 @@
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_import_l1': dict({
+      'default': 'mdi:transmission-tower-export',
+    }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_last_billing_period_import': dict({
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_import_l1': dict({

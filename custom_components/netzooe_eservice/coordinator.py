@@ -422,6 +422,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             "scaleType": pod["scaleType"],
             "snapStatus": pod.get("snapStatus"),
             "permittedPower": pod.get("permittedPower"),
+            "lastBillingPeriod": cls._last_billing_period(pod["consumptions"], meter_point.usable),
             "monthlyTrend": trends[TrendType.DAILY.value],
             "yearlyTrend": trends[TrendType.YEARLY.value],
             "supplier": pod["supplier"],
@@ -463,6 +464,14 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
                 )
 
         return profile_requests
+
+    @staticmethod
+    def _last_billing_period(consumptions: list[dict[str, Any]], usable: DateRange, /) -> dict[str, Any] | None:
+        """Return the billing period with the latest end that starts in the used days, or `None` without one."""
+        periods: list[dict[str, Any]] = [
+            period for period in consumptions if date.fromisoformat(period["from"]) >= usable.date_from
+        ]
+        return max(periods, key=lambda period: period["to"]) if periods else None
 
     def _append_energy_communities(
         self,

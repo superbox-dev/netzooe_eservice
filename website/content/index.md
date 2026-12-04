@@ -107,6 +107,7 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 | Maximum permitted import/export power             | Permitted power of the connection in kW, unknown if `0` (household) |
 | Monthly/Yearly trend (current/previous period)    | Energy of the current and previous period in kWh                    |
 | Monthly/Yearly trend                              | Change between the current and previous period in %                 |
+| Import/Export (last billing period)               | Energy of the last billing period in kWh, see below                 |
 | Supplier                                          | Supplier name, market partner ID in `id`, start in `contract_start` |
 | Type                                              | Type of the meter point, e.g. "EEG 7ngem"                           |
 | SNAP status                                       | Status of the summer low energy price (SNAP), households only       |
@@ -115,6 +116,14 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 | Import/Export L1                                  | Energy of all profile data in kWh                                   |
 | Import/Export L1 (previous month)                 | Energy of the previous calendar month in kWh                        |
 | Import/Export L1 (last day)                       | Energy of the last day with data (usually yesterday) in kWh         |
+
+#### Last billing period
+
+- The state is the energy of the billing period with the latest end in kWh, as in the portal.
+- `from` and `to` are the first and last day, `days` the number of days and `per_day` the energy per day in kWh.
+- Periods that start before the current contract only count if **Include data from before the current contract** is
+  enabled.
+- It is unknown if the portal has no billing period.
 
 #### Maximum power of the last day
 

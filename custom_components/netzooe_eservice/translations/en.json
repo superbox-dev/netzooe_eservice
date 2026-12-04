@@ -72,6 +72,12 @@
       "import_l1": {
         "name": "Import L1"
       },
+      "last_billing_period_export": {
+        "name": "Export (last billing period)"
+      },
+      "last_billing_period_import": {
+        "name": "Import (last billing period)"
+      },
       "last_day_export_l1": {
         "name": "Export L1 (last day)"
       },
