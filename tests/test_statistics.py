@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from collections import Counter
 from collections import defaultdict
 from datetime import date
@@ -61,8 +62,6 @@ from tests.test_statistics_data import HOURS_PER_DAY
 from tests.test_statistics_data import HOUSEHOLD_MPAN
 from tests.test_statistics_data import IMPORT_HISTORY_KEYS
 from tests.test_statistics_data import IMPORT_OLDER_DAY_KEY
-from tests.test_statistics_data import IMPORT_ROWS_DAYS
-from tests.test_statistics_data import IMPORT_ROWS_START
 from tests.test_statistics_data import IMPORT_STATISTIC_ID
 from tests.test_statistics_data import IMPORT_WINDOW_KEY
 from tests.test_statistics_data import LAST_COMPLETE_DAY
@@ -70,11 +69,15 @@ from tests.test_statistics_data import LAST_DAY_HOURLY_DAYS
 from tests.test_statistics_data import LAST_DAY_START
 from tests.test_statistics_data import MPAN_1
 from tests.test_statistics_data import NO_QUARTER_HOURS_DAY_KEY
+from tests.test_statistics_data import OLDER_ROWS_DAYS
+from tests.test_statistics_data import OLDER_ROWS_START
 from tests.test_statistics_data import OVER_COVERAGE
 from tests.test_statistics_data import OWN_COVERAGE
 from tests.test_statistics_data import QUEUED_ENTITY_ID
 from tests.test_statistics_data import RECORDER_BLOCK_SECONDS
 from tests.test_statistics_data import REVOKED_DAY_KEY
+from tests.test_statistics_data import REVOKED_EXPORT_STATISTIC_ID
+from tests.test_statistics_data import REVOKED_LAST_DAY_START
 from tests.test_statistics_data import REVOKED_LAST_DAYS_START
 from tests.test_statistics_data import REVOKED_WINDOW_KEYS
 from tests.test_statistics_data import SECOND_EXPORT_STATISTIC_ID
@@ -90,8 +93,11 @@ from tests.test_statistics_data import SEVEN_IMPORT_DEVICE_NAME
 from tests.test_statistics_data import SEVEN_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SEVEN_IMPORT_WINDOW_KEY
 from tests.test_statistics_data import SEVEN_STATISTIC_ID
+from tests.test_statistics_data import SHARE_EXPORT_HISTORY_KEYS
 from tests.test_statistics_data import SNAP_STATUS_ENTITY_ID
 from tests.test_statistics_data import SUM_BEFORE
+from tests.test_statistics_data import SUPPLIER_AFTER_ENDED_SHARES_DAY
+from tests.test_statistics_data import SUPPLIER_AFTER_REVOKED_START
 from tests.test_statistics_data import SUPPLIER_EXPORT_ROWS_START
 from tests.test_statistics_data import SUPPLIER_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_IMPORT_STATISTIC_ID
@@ -851,9 +857,7 @@ async def test_statistics_history_older_first_day(
     fake_api.allow_unknown_profile_requests = True
     _preload_all_hourly_statistics(hass, fake_api)
     _without_revoked_last_days(fake_api)
-    _preload_zero_rows(
-        hass, IMPORT_STATISTIC_ID, IMPORT_ROWS_START, IMPORT_ROWS_START + timedelta(days=IMPORT_ROWS_DAYS)
-    )
+    _preload_zero_rows(hass, IMPORT_STATISTIC_ID, OLDER_ROWS_START, OLDER_ROWS_START + timedelta(days=OLDER_ROWS_DAYS))
     await async_wait_recording_done(hass)
 
     await _setup(hass, mock_config_entry)
@@ -902,6 +906,83 @@ async def test_statistics_history_supplier_waits_for_last_days_of_share(
     rows: list[StatisticsRow] = await _statistics(hass, SUPPLIER_EXPORT_STATISTIC_ID, start=REVOKED_LAST_DAYS_START)
 
     assert [row for row in rows if row["start"] < SUPPLIER_EXPORT_ROWS_START.timestamp()] == []
+
+
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_supplier_after_ended_share_history(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that the supplier does not wait for the days of a share before its history ended in the same update.
+
+    The export has older rows, the histories of the shares end at their first older day, their older days are not
+    loaded in this update.
+    """
+    fake_api.allow_unknown_profile_requests = True
+    _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
+    _preload_zero_rows(hass, EXPORT_STATISTIC_ID, OLDER_ROWS_START, WINDOW_START)
+    await async_wait_recording_done(hass)
+
+    for key in SHARE_EXPORT_HISTORY_KEYS:
+        fake_api.profile_responses[key] = [{**item, "profileValues": []} for item in fake_api.profile_responses[key]]
+
+    await _setup(hass, mock_config_entry)
+
+    assert SUPPLIER_AFTER_ENDED_SHARES_DAY in _rows_per_day(
+        await _statistics(hass, SUPPLIER_EXPORT_STATISTIC_ID, start=OLDER_ROWS_START),
+    )
+
+
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_supplier_with_last_day_of_share_of_same_update(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that the supplier subtracts a day of a share that is written in the same update.
+
+    The update loads the last day of the revoked energy community, the day before the first day of the supplier. The
+    export has no energy on it, so the supplier has the negative energy of the share.
+    """
+    fake_api.allow_unknown_profile_requests = True
+    fake_api.profile_responses[REVOKED_DAY_KEY] = _moved_response(
+        fake_api.profile_responses[SEVEN_EXPORT_HISTORY_KEYS[0]],
+        SEVEN_EXPORT_HISTORY_KEYS[0][2],
+        REVOKED_DAY_KEY[2],
+    )
+    _preload_all_hourly_statistics(hass, fake_api)
+    _preload_zero_rows(hass, EXPORT_STATISTIC_ID, EXPORT_ROWS_START, WINDOW_START)
+    _preload_zero_rows(hass, SUPPLIER_EXPORT_STATISTIC_ID, SUPPLIER_AFTER_REVOKED_START, WINDOW_START)
+    await async_wait_recording_done(hass)
+    await hass.config.async_set_time_zone("Europe/Vienna")
+    # The update does not wait for the blocked recorder, so it reads before the rows of the update are written.
+    get_instance(hass).async_recorder_ready.clear()
+    await async_block_recorder(hass, RECORDER_BLOCK_SECONDS)
+
+    await setup_integration(hass, mock_config_entry)
+    get_instance(hass).async_recorder_ready.set()
+    await async_wait_recording_done(hass)
+
+    supplier: list[StatisticsRow] = await _statistics(
+        hass,
+        SUPPLIER_EXPORT_STATISTIC_ID,
+        start=REVOKED_LAST_DAY_START,
+    )
+    share: list[StatisticsRow] = await _statistics(hass, REVOKED_EXPORT_STATISTIC_ID, start=REVOKED_LAST_DAY_START)
+    end: float = SUPPLIER_AFTER_REVOKED_START.timestamp()
+
+    assert _energy([row for row in share if row["start"] < end]) != pytest.approx(0.0)
+    assert _energy([row for row in supplier if row["start"] < end]) == pytest.approx(
+        -_energy([row for row in share if row["start"] < end]),
+    )
+
+
+def _moved_response(items: list[dict[str, Any]], day: str, new_day: str, /) -> list[dict[str, Any]]:
+    """Return the items of a profile response of a day with all dates on another day."""
+    response: list[dict[str, Any]] = json.loads(json.dumps(items).replace(day, new_day))
+    return response
 
 
 def _preload_zero_rows(hass: HomeAssistant, statistic_id: str, start: datetime, end: datetime, /) -> None:

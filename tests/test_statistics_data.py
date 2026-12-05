@@ -103,6 +103,12 @@ SEVEN_EXPORT_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
     ("001", SEVEN_ENERGY, "2026-05-27", "2026-05-27"),
     ("001", SEVEN_ENERGY, "2026-05-28", "2026-05-28"),
 ]
+# The quarter-hour requests of both export energy communities before the last 30 days.
+SHARE_EXPORT_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
+    *SEVEN_EXPORT_HISTORY_KEYS,
+    ("001", SECOND_ENERGY_COMMUNITY, "2026-05-27", "2026-05-27"),
+    ("001", SECOND_ENERGY_COMMUNITY, "2026-05-28", "2026-05-28"),
+]
 # The quarter-hour requests of the next full update, answered without values, so the history of every statistic ends.
 ENDED_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
     *(
@@ -114,9 +120,11 @@ ENDED_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
     ("002", SEVEN_ENERGY, "2026-05-27", "2026-05-27"),
     ("002", SECOND_ENERGY_COMMUNITY, "2026-05-27", "2026-05-27"),
 ]
-# The import has rows of the 10 days before the last 30 days, so its history is older than the one of the others.
-IMPORT_ROWS_START: Final[datetime] = datetime(2026, 5, 19, tzinfo=VIENNA)
-IMPORT_ROWS_DAYS: Final[int] = 10
+# Rows of the 10 days before the last 30 days, so the history of the statistic is older than the one of the others.
+OLDER_ROWS_START: Final[datetime] = datetime(2026, 5, 19, tzinfo=VIENNA)
+OLDER_ROWS_DAYS: Final[int] = 10
+# Day of the supplier after the history of the shares ended, the requests of the update do not load the shares on it.
+SUPPLIER_AFTER_ENDED_SHARES_DAY: Final[date] = date(2026, 5, 26)
 # Daily profiles of the last days of the membership in the revoked energy community, answered without values in the
 # tests of the history of the others.
 REVOKED_WINDOW_KEYS: Final[list[ProfileRequestKey]] = [
@@ -130,6 +138,13 @@ IMPORT_OLDER_DAY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-05-18", "2026
 EXPORT_ROWS_START: Final[datetime] = datetime(2025, 8, 1, tzinfo=VIENNA)
 SUPPLIER_EXPORT_ROWS_START: Final[datetime] = datetime(2025, 9, 6, tzinfo=VIENNA)
 REVOKED_LAST_DAYS_START: Final[datetime] = datetime(2025, 9, 1, tzinfo=VIENNA)
+# Statistic of the revoked energy community of the photovoltaics meter point, its last day is loaded in the same update
+# in which the supplier that starts the day after it gets the day.
+REVOKED_EXPORT_STATISTIC_ID: Final[str] = (
+    "netzooe_eservice:at0000000000000000000000011111111_rc100930_energy_community_export"
+)
+REVOKED_LAST_DAY_START: Final[datetime] = datetime(2025, 9, 30, tzinfo=VIENNA)
+SUPPLIER_AFTER_REVOKED_START: Final[datetime] = datetime(2025, 10, 1, tzinfo=VIENNA)
 # Seconds the recorder is blocked, so the next full update runs before it writes the statistics of the first one.
 RECORDER_BLOCK_SECONDS: Final[float] = 2.0
 # Seconds the recorder is blocked during the setup, longer than the setup takes also in parallel test runs.

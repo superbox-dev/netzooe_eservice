@@ -309,7 +309,7 @@ class EnergyStatistics:
             if plan.source.supplier is not None:
                 await self._async_write_supplier(plan, plan.source.supplier, written)
 
-        await self._async_write_older_days(plans)
+        await self._async_write_older_days(plans, written)
 
     async def _async_plan(self, source: StatisticsSource, /) -> SourcePlan | None:
         """Return the days of the last 30 days of a source to write, or `None` without days.
@@ -588,7 +588,7 @@ class EnergyStatistics:
 
         return list(hourly.items())
 
-    async def _async_write_older_days(self, plans: list[SourcePlan], /) -> None:
+    async def _async_write_older_days(self, plans: list[SourcePlan], written: WrittenDays, /) -> None:
         """Write the loaded days before the first day of every statistic.
 
         The days end before the newest day that is not loaded or has no quarter-hour values of the portal, the history
@@ -602,7 +602,10 @@ class EnergyStatistics:
         for plan in plans:
             for series in plan.source.series:
                 older[series.statistic_id] = self._older_days(series, plan.loaded)
-                unloaded[series.statistic_id] = plan.needed - plan.loaded.keys()
+                # The days before a history that ended in this update are never loaded.
+                unloaded[series.statistic_id] = {
+                    day for day in plan.needed - plan.loaded.keys() if day >= self._histories[series.statistic_id].start
+                }
 
         for plan in plans:
             if plan.source.supplier is not None:
@@ -611,6 +614,7 @@ class EnergyStatistics:
                     plan.source.days.date_from,
                     older,
                     unloaded,
+                    written,
                 )
 
         for plan in plans:
@@ -642,13 +646,15 @@ class EnergyStatistics:
         date_from: date,
         older: WrittenDays,
         unloaded: dict[str, set[date]],
+        written: WrittenDays,
         /,
     ) -> dict[date, HourlyValues]:
         """Return the hourly energy of the supplier on up to 30 days before its first day.
 
         The days end after the last day whose values of the meter point or of a share are not loaded yet, also the
         last days of a share that ended before them, e.g. of a revoked energy community. A share whose history ended
-        has no energy before its first day. The values come from the new days or from the statistics rows.
+        has no energy before its first day. The values come from the new days, the last days written in this update
+        or the statistics rows.
         """
         history: StatisticHistory = self._histories[supplier.statistic_id]
         lower: date = max(date_from, history.first_day - timedelta(days=STATISTICS_DAYS))
@@ -661,7 +667,8 @@ class EnergyStatistics:
             for index, statistic_id in enumerate(supplier.statistic_ids(day))
         ):
             values: list[HourlyValues] = [
-                await self._async_older_hourly(statistic_id, day, older) for statistic_id in supplier.statistic_ids(day)
+                await self._async_older_hourly(statistic_id, day, older, written)
+                for statistic_id in supplier.statistic_ids(day)
             ]
             days[day] = self._supplier_day(values[0], values[1:])
             day -= timedelta(days=1)
@@ -678,10 +685,16 @@ class EnergyStatistics:
         first_day: date = min(older.get(statistic_id, {}), default=history.first_day)
         return day < first_day and (total or first_day > history.start)
 
-    async def _async_older_hourly(self, statistic_id: str, day: date, older: WrittenDays, /) -> HourlyValues:
-        """Return the hourly energy of a statistic on a day of the new days or of its statistics rows."""
-        if day in older.get(statistic_id, {}):
-            return older[statistic_id][day]
+    async def _async_older_hourly(
+        self, statistic_id: str, day: date, older: WrittenDays, written: WrittenDays, /
+    ) -> HourlyValues:
+        """Return the hourly energy of a statistic on a day of the new days, the written days or its statistics rows.
+
+        The rows written in this update are not in the recorder yet, e.g. the last days of a share that ended.
+        """
+        for days in (older, written):
+            if day in days.get(statistic_id, {}):
+                return days[statistic_id][day]
 
         return await self._async_day_statistics(statistic_id, day)
 
