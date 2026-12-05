@@ -44,10 +44,9 @@ QUARTER_HOURS_PER_HOUR: Final[int] = 4
 ATTRIBUTE_PRECISION: Final[int] = 2
 # Days up to the last day with profile data whose statistics are rewritten on every full update.
 STATISTICS_DAYS: Final[int] = 30
-# Maximum number of quarter-hour profile requests of single days for the statistics per full update.
+# Maximum number of quarter-hour profile requests of single days for the statistics per full update, also for the
+# days of the history.
 MAX_STATISTICS_REQUESTS: Final[int] = 10
-# Maximum number of daily profile requests of up to 30 days before the imported days per full update.
-MAX_STATISTICS_HISTORY_REQUESTS: Final[int] = 6
 # Days of the statistics rows that are read from the recorder at once to find the days of the history.
 STATISTICS_HISTORY_PAGE_DAYS: Final[int] = 90
 # Maximum difference in kWh between the statistics of a day and the daily value of the portal.

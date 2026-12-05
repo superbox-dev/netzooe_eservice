@@ -37,7 +37,6 @@ from custom_components.netzooe_eservice.const import CONF_IMPORT_STATISTICS_HIST
 from custom_components.netzooe_eservice.const import CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
 from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
 from custom_components.netzooe_eservice.const import DOMAIN
-from custom_components.netzooe_eservice.const import STATISTICS_DAYS
 from tests import next_update
 from tests import setup_integration
 from tests.conftest import profile_request_key
@@ -47,10 +46,10 @@ from tests.const import PROFILE_URL
 from tests.const import SECOND_UPDATE_STATISTICS_PROFILE_KEYS
 from tests.test_statistics_data import CHANGED_DAY
 from tests.test_statistics_data import CHANGED_DAY_KEY
-from tests.test_statistics_data import CONTRACT_START
+from tests.test_statistics_data import CONTRACT_WINDOW_KEY
+from tests.test_statistics_data import ENDED_HISTORY_KEYS
 from tests.test_statistics_data import ENERGY_COMMUNITY_HOURLY_DAYS
-from tests.test_statistics_data import EXPORT_HISTORY_DAYS
-from tests.test_statistics_data import EXPORT_HISTORY_KEY
+from tests.test_statistics_data import EXPORT_HISTORY_KEYS
 from tests.test_statistics_data import EXPORT_STATISTIC_ID
 from tests.test_statistics_data import EXPORT_WINDOW_KEY
 from tests.test_statistics_data import FIRST_UPDATE_HOURLY_DAYS
@@ -60,27 +59,26 @@ from tests.test_statistics_data import HISTORY_HOURLY_SUPPLIER_IMPORT_DAYS
 from tests.test_statistics_data import HISTORY_START
 from tests.test_statistics_data import HOURS_PER_DAY
 from tests.test_statistics_data import HOUSEHOLD_MPAN
-from tests.test_statistics_data import IMPORT_HISTORY_DAYS
-from tests.test_statistics_data import IMPORT_HISTORY_KEY
+from tests.test_statistics_data import IMPORT_HISTORY_KEYS
 from tests.test_statistics_data import IMPORT_STATISTIC_ID
 from tests.test_statistics_data import IMPORT_WINDOW_KEY
 from tests.test_statistics_data import LAST_COMPLETE_DAY
+from tests.test_statistics_data import LAST_DAY_HOURLY_DAYS
+from tests.test_statistics_data import LAST_DAY_START
 from tests.test_statistics_data import MPAN_1
-from tests.test_statistics_data import NO_QUARTER_HOURS_KEYS
+from tests.test_statistics_data import NO_QUARTER_HOURS_DAY_KEY
 from tests.test_statistics_data import OVER_COVERAGE
 from tests.test_statistics_data import OWN_COVERAGE
 from tests.test_statistics_data import QUEUED_ENTITY_ID
 from tests.test_statistics_data import RECORDER_BLOCK_SECONDS
-from tests.test_statistics_data import REVOKED_STATISTIC_ID
-from tests.test_statistics_data import SECOND_EXPORT_HISTORY_KEY
+from tests.test_statistics_data import REVOKED_DAY_KEY
 from tests.test_statistics_data import SECOND_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_EXPORT_WINDOW_KEY
-from tests.test_statistics_data import SECOND_HISTORY_START
-from tests.test_statistics_data import SECOND_IMPORT_HISTORY_KEY
 from tests.test_statistics_data import SECOND_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_IMPORT_WINDOW_KEY
 from tests.test_statistics_data import SECOND_UPDATE_HOURLY_DAYS
 from tests.test_statistics_data import SEVEN_EXPORT_DEVICE_NAME
+from tests.test_statistics_data import SEVEN_EXPORT_HISTORY_KEYS
 from tests.test_statistics_data import SEVEN_EXPORT_WINDOW_KEY
 from tests.test_statistics_data import SEVEN_IMPORT_DEVICE_NAME
 from tests.test_statistics_data import SEVEN_IMPORT_STATISTIC_ID
@@ -91,7 +89,6 @@ from tests.test_statistics_data import SUM_BEFORE
 from tests.test_statistics_data import SUPPLIER_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_ROW_BEFORE
-from tests.test_statistics_data import THIRD_HISTORY_START
 from tests.test_statistics_data import VIENNA
 from tests.test_statistics_data import WINDOW_END
 from tests.test_statistics_data import WINDOW_START
@@ -185,21 +182,42 @@ def _rows_per_day(rows: list[StatisticsRow], /) -> Counter[date]:
     return Counter(dt_util.utc_from_timestamp(row["start"]).astimezone(VIENNA).date() for row in rows)
 
 
-def _type_sum(fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, profile_type: str, /) -> float:
-    """Return the sum of the values of a profile type of a profile response."""
+def _type_sum(
+    fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, profile_type: str | None, days: list[date], /
+) -> float:
+    """Return the sum of the values of a profile type of a profile response on the local days, 0 without a type."""
     total: float = sum(
         value["value"]
         for item in fake_api.profile_responses[key]
         if item["type"] == profile_type
         for value in item["profileValues"]
+        if _local_day(value) in days
     )
     return total
 
 
-def _daily_sum(fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, /) -> float:
-    """Return the sum of the daily values of a profile response."""
-    total: float = sum(value["value"] for item in fake_api.profile_responses[key] for value in item["profileValues"])
+def _daily_sum(fake_api: FakeNetzOOEeServiceAPI, key: ProfileRequestKey, days: list[date], /) -> float:
+    """Return the sum of the daily values of a profile response on the local days."""
+    total: float = sum(
+        value["value"]
+        for item in fake_api.profile_responses[key]
+        for value in item["profileValues"]
+        if _local_day(value) in days
+    )
     return total
+
+
+def _quarter_hour_sum(fake_api: FakeNetzOOEeServiceAPI, keys: list[ProfileRequestKey], /) -> float:
+    """Return the sum of all values of the profile responses."""
+    total: float = sum(
+        value["value"] for key in keys for item in fake_api.profile_responses[key] for value in item["profileValues"]
+    )
+    return total
+
+
+def _local_day(value: dict[str, Any], /) -> date:
+    """Return the local day of a value of a profile response."""
+    return dt_util.parse_datetime(value["datetime"], raise_on_error=True).astimezone(VIENNA).date()
 
 
 @pytest.mark.parametrize(
@@ -230,19 +248,17 @@ async def test_statistics_first_import(
     hourly_days: list[date],
     name: str,
 ) -> None:
-    """Test that the first import writes all 30 days, the newest days with hourly values.
+    """Test that the first import only writes the hourly values of the newest days.
 
-    The other days have their daily value at midnight, all statistics share the 10 requests of an update.
+    The other days have no statistics rows until their quarter-hour values are loaded, all statistics share the 10
+    requests of an update.
     """
     await _setup(hass, mock_config_entry)
 
     rows: list[StatisticsRow] = await _statistics(hass, statistic_id)
-    rows_per_day: Counter[date] = _rows_per_day(rows)
 
-    assert len(rows_per_day) == STATISTICS_DAYS
-    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(hourly_days)
-    assert {count for day, count in rows_per_day.items() if day not in hourly_days} == {1}
-    assert rows[-1]["sum"] == pytest.approx(_daily_sum(fake_api, window_key))
+    assert _rows_per_day(rows) == Counter(dict.fromkeys(hourly_days, HOURS_PER_DAY))
+    assert rows[-1]["sum"] == pytest.approx(_daily_sum(fake_api, window_key, hourly_days))
 
     metadata: dict[str, tuple[int, StatisticMetaData]] = await get_instance(hass).async_add_executor_job(
         lambda: get_metadata(hass, statistic_ids={statistic_id}),
@@ -267,13 +283,13 @@ async def test_statistics_next_update_loads_next_days(
     assert set(profile_request_keys(fake_api.aioclient_mock)) >= SECOND_UPDATE_STATISTICS_PROFILE_KEYS
 
     rows: list[StatisticsRow] = await _statistics(hass, EXPORT_STATISTIC_ID)
-    rows_per_day: Counter[date] = _rows_per_day(rows)
 
-    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == {
-        *FIRST_UPDATE_HOURLY_DAYS,
-        *SECOND_UPDATE_HOURLY_DAYS,
-    }
-    assert rows[-1]["sum"] == pytest.approx(_daily_sum(fake_api, EXPORT_WINDOW_KEY))
+    assert _rows_per_day(rows) == Counter(
+        dict.fromkeys([*SECOND_UPDATE_HOURLY_DAYS, *FIRST_UPDATE_HOURLY_DAYS], HOURS_PER_DAY),
+    )
+    assert rows[-1]["sum"] == pytest.approx(
+        _daily_sum(fake_api, EXPORT_WINDOW_KEY, [*SECOND_UPDATE_HOURLY_DAYS, *FIRST_UPDATE_HOURLY_DAYS]),
+    )
 
 
 @pytest.mark.usefixtures("mock_portal")
@@ -304,6 +320,24 @@ async def test_statistics_changed_daily_value_loaded_again(
     assert CHANGED_DAY_KEY in profile_request_keys(fake_api.aioclient_mock)
 
 
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_day_without_quarter_hours(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that a day without quarter-hour values of the portal gets no statistics rows, not its daily value."""
+    fake_api.profile_responses[NO_QUARTER_HOURS_DAY_KEY] = [
+        {**item, "profileValues": []} for item in fake_api.profile_responses[NO_QUARTER_HOURS_DAY_KEY]
+    ]
+
+    await _setup(hass, mock_config_entry)
+
+    assert _rows_per_day(await _statistics(hass, EXPORT_STATISTIC_ID)) == Counter(
+        dict.fromkeys(LAST_DAY_HOURLY_DAYS, HOURS_PER_DAY),
+    )
+
+
 @pytest.mark.parametrize(
     "entry_options",
     [{CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: False}],
@@ -313,13 +347,12 @@ async def test_statistics_changed_daily_value_loaded_again(
 async def test_statistics_without_data_before_contract(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
 ) -> None:
     """Test that without data from before the current contract the statistics start with the contract."""
     await _setup(hass, mock_config_entry)
 
-    rows: list[StatisticsRow] = await _statistics(hass, IMPORT_STATISTIC_ID)
-
-    assert rows[0]["start"] == CONTRACT_START.timestamp()
+    assert CONTRACT_WINDOW_KEY in profile_request_keys(fake_api.aioclient_mock)
 
 
 @pytest.mark.parametrize(
@@ -355,11 +388,10 @@ async def test_statistics_sum_continued(
     await _setup(hass, mock_config_entry)
 
     rows: list[StatisticsRow] = await _statistics(hass, IMPORT_STATISTIC_ID)
-    first_daily_value: float = fake_api.profile_responses[("002", "", "2026-05-29", "2026-06-27")][0]["profileValues"][
-        0
-    ]["value"]
 
-    assert rows[0]["sum"] == pytest.approx(SUM_BEFORE + first_daily_value)
+    assert rows[-1]["sum"] == pytest.approx(
+        SUM_BEFORE + _daily_sum(fake_api, IMPORT_WINDOW_KEY, FIRST_UPDATE_HOURLY_DAYS),
+    )
 
 
 @pytest.mark.usefixtures("mock_portal")
@@ -442,7 +474,7 @@ async def test_statistics_energy_community_first_import(
     subtracted: str | None,
     name: str,
 ) -> None:
-    """Test that the energy community statistics have the last 30 days, the newest days with hourly values."""
+    """Test that the energy community statistics have the hourly values of the newest days."""
     await _setup(hass, mock_config_entry)
 
     rows: list[StatisticsRow] = await _statistics(hass, statistic_id)
@@ -450,13 +482,10 @@ async def test_statistics_energy_community_first_import(
         lambda: get_metadata(hass, statistic_ids={statistic_id}),
     )
 
-    rows_per_day: Counter[date] = _rows_per_day(rows)
-
-    assert len(rows_per_day) == STATISTICS_DAYS
-    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(FIRST_UPDATE_HOURLY_DAYS)
-    assert {count for day, count in rows_per_day.items() if day not in FIRST_UPDATE_HOURLY_DAYS} == {1}
+    assert _rows_per_day(rows) == Counter(dict.fromkeys(FIRST_UPDATE_HOURLY_DAYS, HOURS_PER_DAY))
     assert rows[-1]["sum"] == pytest.approx(
-        _type_sum(fake_api, window_key, added) - (_type_sum(fake_api, window_key, subtracted) if subtracted else 0.0),
+        _type_sum(fake_api, window_key, added, FIRST_UPDATE_HOURLY_DAYS)
+        - _type_sum(fake_api, window_key, subtracted, FIRST_UPDATE_HOURLY_DAYS),
     )
     assert metadata[statistic_id][1]["name"] == name
 
@@ -482,13 +511,11 @@ async def test_statistics_energy_community_hourly_values(
     await _setup(hass, mock_config_entry)
 
     rows: list[StatisticsRow] = await _statistics(hass, SEVEN_STATISTIC_ID.format("energy_community_export"))
-    rows_per_day: Counter[date] = _rows_per_day(rows)
 
-    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(ENERGY_COMMUNITY_HOURLY_DAYS)
-    assert {count for day, count in rows_per_day.items() if day not in ENERGY_COMMUNITY_HOURLY_DAYS} == {1}
+    assert _rows_per_day(rows) == Counter(dict.fromkeys(ENERGY_COMMUNITY_HOURLY_DAYS, HOURS_PER_DAY))
     assert rows[-1]["sum"] == pytest.approx(
-        _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, GENERATION)
-        - _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, OVER_COVERAGE),
+        _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, GENERATION, ENERGY_COMMUNITY_HOURLY_DAYS)
+        - _type_sum(fake_api, SEVEN_EXPORT_WINDOW_KEY, OVER_COVERAGE, ENERGY_COMMUNITY_HOURLY_DAYS),
     )
 
 
@@ -568,13 +595,42 @@ async def test_statistics_supplier(
         lambda: get_metadata(hass, statistic_ids={statistic_id}),
     )
 
-    rows_per_day: Counter[date] = _rows_per_day(rows)
-
-    assert len(rows_per_day) == STATISTICS_DAYS
-    assert {day for day, count in rows_per_day.items() if count == HOURS_PER_DAY} == set(FIRST_UPDATE_HOURLY_DAYS)
-    assert {count for day, count in rows_per_day.items() if day not in FIRST_UPDATE_HOURLY_DAYS} == {1}
+    assert _rows_per_day(rows) == Counter(dict.fromkeys(FIRST_UPDATE_HOURLY_DAYS, HOURS_PER_DAY))
     assert rows[-1]["sum"] == pytest.approx(_last_sum(total) - sum(_last_sum(share) for share in shares))
     assert metadata[statistic_id][1]["name"] == name
+
+
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_supplier_keeps_rows_of_incomplete_share(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test that the supplier keeps the energy of a day whose share is not complete anymore.
+
+    E.g. the portal marks the last value of an energy community as missing again after the first update. Otherwise the
+    sums of the day stay lower than the raised sums of the days before.
+    """
+    await _setup(hass, mock_config_entry)
+    energy: float = _energy(await _statistics(hass, SUPPLIER_IMPORT_STATISTIC_ID, start=LAST_DAY_START))
+
+    window: list[dict[str, Any]] = copy.deepcopy(fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY])
+    own_coverage: dict[str, Any] = next(item for item in window if item["type"] == OWN_COVERAGE)
+    own_coverage["profileValues"][-1] |= {"status": "MISSING"}
+    fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY] = window
+
+    await _next_update(hass, freezer, fake_api)
+
+    rows: list[StatisticsRow] = await _statistics(hass, SUPPLIER_IMPORT_STATISTIC_ID, start=LAST_DAY_START)
+
+    assert len(rows) == HOURS_PER_DAY
+    assert _energy(rows) == pytest.approx(energy)
+
+
+def _energy(rows: list[StatisticsRow], /) -> float:
+    """Return the energy of the statistics rows."""
+    return sum(row["change"] or 0.0 for row in rows)
 
 
 @pytest.mark.usefixtures("mock_portal")
@@ -599,7 +655,7 @@ async def test_statistics_supplier_without_energy_community_values(
 @pytest.mark.parametrize(
     ("entry_options", "expected"),
     [
-        ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: True}, {REVOKED_STATISTIC_ID}),
+        ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: True}, {REVOKED_DAY_KEY}),
         ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: False}, set()),
     ],
     ids=["revoked_shown", "revoked_hidden"],
@@ -608,16 +664,20 @@ async def test_statistics_supplier_without_energy_community_values(
 async def test_statistics_revoked_energy_community(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
-    expected: set[str],
+    fake_api: FakeNetzOOEeServiceAPI,
+    expected: set[ProfileRequestKey],
 ) -> None:
-    """Test that a revoked energy community only has statistics if revoked energy communities are shown."""
+    """Test that a revoked energy community only has statistics if revoked energy communities are shown.
+
+    With hourly statistics of the last 30 days of the others, the requests load the last days of its membership.
+    """
+    fake_api.allow_unknown_profile_requests = True
+    _preload_all_hourly_statistics(hass, fake_api)
+    await async_wait_recording_done(hass)
+
     await _setup(hass, mock_config_entry)
 
-    metadata: dict[str, tuple[int, StatisticMetaData]] = await get_instance(hass).async_add_executor_job(
-        lambda: get_metadata(hass, statistic_ids={REVOKED_STATISTIC_ID}),
-    )
-
-    assert set(metadata) == expected
+    assert set(profile_request_keys(fake_api.aioclient_mock)) & {REVOKED_DAY_KEY} == expected
 
 
 def _preload_hourly_statistics(
@@ -669,113 +729,6 @@ def _preload_hourly_statistics(
 
 @pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.parametrize(
-    ("statistic_id", "window_key", "history_key", "days"),
-    [
-        (EXPORT_STATISTIC_ID, EXPORT_WINDOW_KEY, EXPORT_HISTORY_KEY, EXPORT_HISTORY_DAYS),
-        (IMPORT_STATISTIC_ID, IMPORT_WINDOW_KEY, IMPORT_HISTORY_KEY, IMPORT_HISTORY_DAYS),
-    ],
-    ids=["export", "import"],
-)
-@pytest.mark.usefixtures("mock_portal")
-async def test_statistics_history_first_update(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    fake_api: FakeNetzOOEeServiceAPI,
-    statistic_id: str,
-    window_key: ProfileRequestKey,
-    history_key: ProfileRequestKey,
-    days: int,
-) -> None:
-    """Test that with the history the first update adds the daily values of the 30 days before the last 30 days.
-
-    The sums of the last 30 days are raised by the energy of the added days, a day without a value is left out.
-    """
-    await _setup(hass, mock_config_entry)
-
-    rows: list[StatisticsRow] = await _statistics(hass, statistic_id, start=HISTORY_START)
-    rows_per_day: Counter[date] = _rows_per_day(rows)
-
-    assert rows[0]["start"] == HISTORY_START.timestamp()
-    assert len(rows_per_day) == days
-    assert {count for day, count in rows_per_day.items() if day < WINDOW_START.date()} == {1}
-    assert _last_sum(rows) == pytest.approx(_daily_sum(fake_api, window_key) + _daily_sum(fake_api, history_key))
-
-
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
-@pytest.mark.parametrize(
-    ("supplier_id", "total_id", "share_ids"),
-    [
-        (
-            SUPPLIER_EXPORT_STATISTIC_ID,
-            EXPORT_STATISTIC_ID,
-            [SEVEN_STATISTIC_ID.format("energy_community_export"), SECOND_EXPORT_STATISTIC_ID],
-        ),
-        (
-            SUPPLIER_IMPORT_STATISTIC_ID,
-            IMPORT_STATISTIC_ID,
-            [SEVEN_IMPORT_STATISTIC_ID.format("energy_community_import"), SECOND_IMPORT_STATISTIC_ID],
-        ),
-    ],
-    ids=["export", "import"],
-)
-@pytest.mark.usefixtures("mock_portal")
-async def test_statistics_history_supplier(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    supplier_id: str,
-    total_id: str,
-    share_ids: list[str],
-) -> None:
-    """Test that the supplier gets the energy of the meter point minus the shares on the added days."""
-    await _setup(hass, mock_config_entry)
-
-    supplier_rows: list[StatisticsRow] = await _statistics(hass, supplier_id, start=HISTORY_START)
-    added_days: list[StatisticsRow] = [row for row in supplier_rows if row["start"] < WINDOW_START.timestamp()]
-    total_rows: list[StatisticsRow] = await _statistics(hass, total_id, start=HISTORY_START)
-
-    assert supplier_rows[0]["start"] == HISTORY_START.timestamp()
-    assert _last_sum(added_days) == pytest.approx(
-        _last_sum([row for row in total_rows if row["start"] < WINDOW_START.timestamp()])
-        - sum([_last_sum(await _history_rows(hass, share_id)) for share_id in share_ids]),
-    )
-
-
-async def _history_rows(hass: HomeAssistant, statistic_id: str, /) -> list[StatisticsRow]:
-    """Return the statistics rows of the days before the last 30 days."""
-    rows: list[StatisticsRow] = await _statistics(hass, statistic_id, start=HISTORY_START)
-    return [row for row in rows if row["start"] < WINDOW_START.timestamp()]
-
-
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
-@pytest.mark.parametrize(
-    ("statistic_id", "keys"),
-    [
-        (EXPORT_STATISTIC_ID, [EXPORT_WINDOW_KEY, EXPORT_HISTORY_KEY, SECOND_EXPORT_HISTORY_KEY]),
-        (IMPORT_STATISTIC_ID, [IMPORT_WINDOW_KEY, IMPORT_HISTORY_KEY, SECOND_IMPORT_HISTORY_KEY]),
-    ],
-    ids=["export", "import"],
-)
-@pytest.mark.usefixtures("mock_portal")
-async def test_statistics_history_next_update(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    fake_api: FakeNetzOOEeServiceAPI,
-    freezer: FrozenDateTimeFactory,
-    statistic_id: str,
-    keys: list[ProfileRequestKey],
-) -> None:
-    """Test that the next update adds the 30 days before the added days and raises the later sums again."""
-    await _setup(hass, mock_config_entry)
-    await _next_update(hass, freezer, fake_api)
-
-    rows: list[StatisticsRow] = await _statistics(hass, statistic_id, start=SECOND_HISTORY_START)
-
-    assert rows[0]["start"] == SECOND_HISTORY_START.timestamp()
-    assert _last_sum(rows) == pytest.approx(sum([_daily_sum(fake_api, key) for key in keys]))
-
-
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
-@pytest.mark.parametrize(
     ("statistic_id", "hourly_days"),
     [
         (EXPORT_STATISTIC_ID, HISTORY_HOURLY_DAYS),
@@ -786,29 +739,118 @@ async def test_statistics_history_next_update(
     ids=["export", "import", "supplier_export", "supplier_import"],
 )
 @pytest.mark.usefixtures("mock_portal")
-async def test_statistics_history_hourly_values(
+async def test_statistics_history_first_update(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     fake_api: FakeNetzOOEeServiceAPI,
-    freezer: FrozenDateTimeFactory,
     statistic_id: str,
     hourly_days: list[date],
 ) -> None:
-    """Test that the added days get hourly values when the last 30 days have them, the newest days first.
+    """Test that with the history the days before the last 30 days get hourly values, the newest days first.
 
-    The supplier gets them on a day when the meter point and all shares have them. The added days keep their energy.
+    The requests the last 30 days do not need load the older days, each day of all statistics of a meter point
+    together. The supplier gets a day when the meter point and all shares have it.
     """
     _preload_all_hourly_statistics(hass, fake_api)
     await async_wait_recording_done(hass)
 
     await _setup(hass, mock_config_entry)
-    energy: float = _energy(await _history_rows(hass, statistic_id))
-    await _next_update(hass, freezer, fake_api)
 
-    rows: list[StatisticsRow] = await _history_rows(hass, statistic_id)
+    assert _rows_per_day(await _history_rows(hass, statistic_id)) == Counter(
+        dict.fromkeys(hourly_days, HOURS_PER_DAY),
+    )
 
-    assert {day for day, count in _rows_per_day(rows).items() if count == HOURS_PER_DAY} == set(hourly_days)
-    assert _energy(rows) == pytest.approx(energy)
+
+@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
+@pytest.mark.parametrize(
+    ("statistic_id", "history_keys"),
+    [(EXPORT_STATISTIC_ID, EXPORT_HISTORY_KEYS), (IMPORT_STATISTIC_ID, IMPORT_HISTORY_KEYS)],
+    ids=["export", "import"],
+)
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_raises_later_sums(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    statistic_id: str,
+    history_keys: list[ProfileRequestKey],
+) -> None:
+    """Test that the added days start with the sum 0 and the sums of the later rows are raised by their energy."""
+    _preload_all_hourly_statistics(hass, fake_api)
+    await async_wait_recording_done(hass)
+
+    await _setup(hass, mock_config_entry)
+
+    rows: list[StatisticsRow] = await _statistics(hass, statistic_id, start=HISTORY_START)
+
+    assert _last_sum(await _history_rows(hass, statistic_id)) == pytest.approx(
+        _quarter_hour_sum(fake_api, history_keys),
+    )
+    assert min(row["change"] or 0.0 for row in rows) >= 0
+
+
+@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
+@pytest.mark.parametrize(
+    ("no_quarter_hours_keys", "share_ids"),
+    [
+        ([], [SEVEN_STATISTIC_ID.format("energy_community_export"), SECOND_EXPORT_STATISTIC_ID]),
+        (SEVEN_EXPORT_HISTORY_KEYS, [SECOND_EXPORT_STATISTIC_ID]),
+    ],
+    ids=["all_shares", "share_without_quarter_hours"],
+)
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_supplier(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    no_quarter_hours_keys: list[ProfileRequestKey],
+    share_ids: list[str],
+) -> None:
+    """Test that the supplier gets the energy of the meter point minus the shares on the added days.
+
+    A share whose history ended at a day without quarter-hour values has no energy before it.
+    """
+    _preload_all_hourly_statistics(hass, fake_api)
+    await async_wait_recording_done(hass)
+
+    for key in no_quarter_hours_keys:
+        fake_api.profile_responses[key] = [{**item, "profileValues": []} for item in fake_api.profile_responses[key]]
+
+    await _setup(hass, mock_config_entry)
+
+    assert _last_sum(await _history_rows(hass, SUPPLIER_EXPORT_STATISTIC_ID)) == pytest.approx(
+        _last_sum(await _history_rows(hass, EXPORT_STATISTIC_ID))
+        - sum([_last_sum(await _history_rows(hass, share_id)) for share_id in share_ids]),
+    )
+
+
+@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_supplier_without_share_history(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that the supplier gets no days before the last 30 days while a share has no history yet.
+
+    E.g. the portal has no daily values of the last 30 days of the energy community.
+    """
+    _preload_all_hourly_statistics(hass, fake_api)
+    await async_wait_recording_done(hass)
+    fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY] = [
+        {**item, "profileValues": []} for item in fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY]
+    ]
+    _end_histories(fake_api)
+
+    await _setup(hass, mock_config_entry)
+
+    assert await _history_rows(hass, SUPPLIER_IMPORT_STATISTIC_ID) == []
+
+
+async def _history_rows(hass: HomeAssistant, statistic_id: str, /) -> list[StatisticsRow]:
+    """Return the statistics rows of the days before the last 30 days."""
+    rows: list[StatisticsRow] = await _statistics(hass, statistic_id, start=HISTORY_START)
+    return [row for row in rows if row["start"] < WINDOW_START.timestamp()]
 
 
 def _preload_all_hourly_statistics(hass: HomeAssistant, fake_api: FakeNetzOOEeServiceAPI, /) -> None:
@@ -843,11 +885,6 @@ def _preload_all_hourly_statistics(hass: HomeAssistant, fake_api: FakeNetzOOEeSe
         SECOND_IMPORT_WINDOW_KEY,
         {OWN_COVERAGE: 1},
     )
-
-
-def _energy(rows: list[StatisticsRow], /) -> float:
-    """Return the energy of the statistics rows."""
-    return sum(row["change"] or 0.0 for row in rows)
 
 
 @pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
@@ -892,14 +929,17 @@ async def test_statistics_history_waits_for_previous_writes(
 
     Otherwise it reads the sums before they are raised and the energy of a day gets negative.
     """
-    await _setup(hass, mock_config_entry)
+    _preload_all_hourly_statistics(hass, fake_api)
+    await async_wait_recording_done(hass)
+    _end_histories(fake_api)
+    await hass.config.async_set_time_zone("Europe/Vienna")
     await async_block_recorder(hass, RECORDER_BLOCK_SECONDS)
 
-    await _start_update(hass, freezer, fake_api)
+    await setup_integration(hass, mock_config_entry)
     await _start_update(hass, freezer, fake_api)
     await async_wait_recording_done(hass)
 
-    rows: list[StatisticsRow] = await _statistics(hass, EXPORT_STATISTIC_ID, start=THIRD_HISTORY_START)
+    rows: list[StatisticsRow] = await _statistics(hass, EXPORT_STATISTIC_ID, start=HISTORY_START)
 
     assert min(row["change"] or 0.0 for row in rows) >= 0
 
@@ -943,34 +983,28 @@ async def test_statistics_history_without_quarter_hours(
     fake_api: FakeNetzOOEeServiceAPI,
     freezer: FrozenDateTimeFactory,
 ) -> None:
-    """Test that an added day without quarter-hour values of the portal keeps its daily value at midnight.
+    """Test that the history ends at a day without quarter-hour values of the portal and only has hourly values.
 
-    E.g. the first months of a meter point only have daily values.
+    E.g. the first months of a meter point only have daily values, its days are not imported and not requested again.
     """
     _preload_all_hourly_statistics(hass, fake_api)
     await async_wait_recording_done(hass)
 
-    for key in NO_QUARTER_HOURS_KEYS:
+    for key in EXPORT_HISTORY_KEYS:
         fake_api.profile_responses[key] = [{**item, "profileValues": []} for item in fake_api.profile_responses[key]]
 
+    _end_histories(fake_api)
     await _setup(hass, mock_config_entry)
-    energies: dict[date, float] = _daily_energies(await _history_rows(hass, EXPORT_STATISTIC_ID))
     await _next_update(hass, freezer, fake_api)
 
-    rows: list[StatisticsRow] = await _history_rows(hass, EXPORT_STATISTIC_ID)
-
-    assert {day for day, count in _rows_per_day(rows).items() if count == HOURS_PER_DAY} == set(HISTORY_HOURLY_DAYS)
-    assert _daily_energies(rows) == pytest.approx(energies)
+    assert await _history_rows(hass, EXPORT_STATISTIC_ID) == []
+    assert not set(profile_request_keys(fake_api.aioclient_mock)) & set(EXPORT_HISTORY_KEYS)
 
 
-def _daily_energies(rows: list[StatisticsRow], /) -> dict[date, float]:
-    """Return the energy of every local day of the statistics rows, the first row has no energy."""
-    energies: dict[date, float] = defaultdict(float)
-
-    for row in rows[1:]:
-        energies[dt_util.utc_from_timestamp(row["start"]).astimezone(VIENNA).date()] += row["change"] or 0.0
-
-    return dict(energies)
+def _end_histories(fake_api: FakeNetzOOEeServiceAPI, /) -> None:
+    """Answer the quarter-hour requests of the next full update without values, so every history ends."""
+    for key in ENDED_HISTORY_KEYS:
+        fake_api.profile_responses[key] = []
 
 
 @pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
@@ -984,6 +1018,7 @@ async def test_statistics_history_supplier_last_days_with_older_days(
     """Test that the supplier gets the last 30 days also when an older day of a share is not loaded yet."""
     _preload_all_hourly_statistics(hass, fake_api)
     await async_wait_recording_done(hass)
+    _end_histories(fake_api)
     await _setup(hass, mock_config_entry)
     get_instance(hass).async_clear_statistics([SUPPLIER_IMPORT_STATISTIC_ID])
     await async_wait_recording_done(hass)

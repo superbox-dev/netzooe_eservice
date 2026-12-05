@@ -12,6 +12,7 @@ from typing import Final
 from zoneinfo import ZoneInfo
 
 from tests.const import SECOND_ENERGY_COMMUNITY
+from tests.const import WSEG
 
 if TYPE_CHECKING:
     from tests.const import ProfileRequestKey
@@ -32,10 +33,15 @@ WINDOW_END: Final[datetime] = datetime(2026, 6, 28, tzinfo=VIENNA)
 # Days whose quarter-hour values the first full update loads for all statistics of a meter point, the newest days
 # first. The meter points have the last day from the last day profile.
 FIRST_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 26), date(2026, 6, 27)]
+# The last day, its quarter-hour values come from the last day profile of the sensors.
+LAST_DAY_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 27)]
+LAST_DAY_START: Final[datetime] = datetime(2026, 6, 27, tzinfo=VIENNA)
+# The quarter-hour request of the export of the day before the last day.
+NO_QUARTER_HOURS_DAY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-06-26", "2026-06-26")
 # Days of the export whose quarter-hour values the second full update loads.
 SECOND_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 24), date(2026, 6, 25)]
-# Without data from before the current contract, the import starts with the contract on 2026-06-17.
-CONTRACT_START: Final[datetime] = datetime(2026, 6, 17, tzinfo=VIENNA)
+# Without data from before the current contract, the daily values of the import start with the contract on 2026-06-17.
+CONTRACT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", "", "2026-06-17", "2026-06-27")
 
 # Daily profile of the export window, the value of 2026-05-30 is changed after the first update.
 EXPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("001", "", "2026-05-29", "2026-06-27")
@@ -64,8 +70,8 @@ SECOND_EXPORT_STATISTIC_ID: Final[str] = (
 SECOND_IMPORT_STATISTIC_ID: Final[str] = (
     "netzooe_eservice:at0000000000000000000000011111112_rc103550_energy_community_import"
 )
-# Revoked energy community of the photovoltaics meter point.
-REVOKED_STATISTIC_ID: Final[str] = "netzooe_eservice:at0000000000000000000000011111111_rc100930_energy_community_export"
+# Last day of the membership in the revoked energy community of the photovoltaics meter point.
+REVOKED_DAY_KEY: Final[ProfileRequestKey] = ("001", WSEG, "2025-09-30", "2025-09-30")
 GENERATION: Final[str] = "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR"
 OVER_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR"
 OWN_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OWN_COVERAGE"
@@ -78,35 +84,42 @@ SEVEN_EXPORT_DEVICE_NAME: Final[str] = (
     "Photovoltaik: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
 )
 SEVEN_IMPORT_DEVICE_NAME: Final[str] = "Haushalt: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111112)"
-# With the history, the first full update adds the daily values of the 30 days before the last 30 days, the second
-# full update those of the 30 days before them.
-HISTORY_START: Final[datetime] = datetime(2026, 4, 29, tzinfo=VIENNA)
-SECOND_HISTORY_START: Final[datetime] = datetime(2026, 3, 30, tzinfo=VIENNA)
-# The third full update adds the 30 days before them.
-THIRD_HISTORY_START: Final[datetime] = datetime(2026, 2, 28, tzinfo=VIENNA)
-# Seconds the recorder is blocked, so two full updates run before it writes the statistics of the first one.
+# With the history and hourly statistics of the last 30 days, the first full update adds the quarter-hour values of the
+# newest days before them: each day of all statistics of a meter point together, 10 requests.
+HISTORY_START: Final[datetime] = datetime(2026, 5, 27, tzinfo=VIENNA)
+HISTORY_HOURLY_DAYS: Final[list[date]] = [date(2026, 5, 27), date(2026, 5, 28)]
+# The household meter point only gets the meter point of 2026-05-27, so its supplier only gets 2026-05-28.
+HISTORY_HOURLY_SUPPLIER_IMPORT_DAYS: Final[list[date]] = [date(2026, 5, 28)]
+EXPORT_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
+    ("001", "", "2026-05-27", "2026-05-27"),
+    ("001", "", "2026-05-28", "2026-05-28"),
+]
+IMPORT_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
+    ("002", "", "2026-05-27", "2026-05-27"),
+    ("002", "", "2026-05-28", "2026-05-28"),
+]
+# The quarter-hour requests of the export energy community 7Energy before the last 30 days.
+SEVEN_EXPORT_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
+    ("001", SEVEN_ENERGY, "2026-05-27", "2026-05-27"),
+    ("001", SEVEN_ENERGY, "2026-05-28", "2026-05-28"),
+]
+# The quarter-hour requests of the next full update, answered without values, so the history of every statistic ends.
+ENDED_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
+    *(
+        (number, energy_community_id, day, day)
+        for number in ("001", "002")
+        for energy_community_id in ("", SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
+        for day in ("2026-05-25", "2026-05-26")
+    ),
+    ("002", SEVEN_ENERGY, "2026-05-27", "2026-05-27"),
+    ("002", SECOND_ENERGY_COMMUNITY, "2026-05-27", "2026-05-27"),
+]
+# Seconds the recorder is blocked, so the next full update runs before it writes the statistics of the first one.
 RECORDER_BLOCK_SECONDS: Final[float] = 2.0
 # Entity of another integration whose state is in the queue of the recorder during the start.
 QUEUED_ENTITY_ID: Final[str] = "switch.other_integration"
-EXPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-04-29", "2026-05-28")
-IMPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-04-29", "2026-05-28")
-SECOND_EXPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-03-30", "2026-04-28")
-SECOND_IMPORT_HISTORY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-03-30", "2026-04-28")
-# The photovoltaics meter point and its share of 7Energy miss the value of 2026-05-01 in the first added days.
-EXPORT_HISTORY_DAYS: Final[int] = 2 * 30 - 1
-IMPORT_HISTORY_DAYS: Final[int] = 2 * 30
 # Row of the supplier statistic before the added days, its days before it are only added after those of the meter point
 # and the shares.
 SUPPLIER_ROW_BEFORE: Final[datetime] = datetime(2026, 4, 1, tzinfo=VIENNA)
 SECOND_EXPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("001", SECOND_ENERGY_COMMUNITY, "2026-05-29", "2026-06-27")
 SECOND_IMPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", SECOND_ENERGY_COMMUNITY, "2026-05-29", "2026-06-27")
-# Older days whose quarter-hour values the second full update loads when the last 30 days have hourly values: the
-# newest days first, each day of all statistics of a meter point together, 10 requests.
-HISTORY_HOURLY_DAYS: Final[list[date]] = [date(2026, 5, 27), date(2026, 5, 28)]
-# The quarter-hour requests of the added days of the export, answered without values.
-NO_QUARTER_HOURS_KEYS: Final[list[ProfileRequestKey]] = [
-    ("001", "", "2026-05-27", "2026-05-27"),
-    ("001", "", "2026-05-28", "2026-05-28"),
-]
-# The household meter point only gets the meter point of 2026-05-27, so its supplier keeps the daily value.
-HISTORY_HOURLY_SUPPLIER_IMPORT_DAYS: Final[list[date]] = [date(2026, 5, 28)]
