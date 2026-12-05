@@ -25,8 +25,8 @@ Requires an account for the Netz OÖ eService portal. See the
 - **Meter points:** meter readings, energy of the current and previous month and year, peak power of the last day and
   the previous month, permitted import and export power, last billing period and SNAP status
 - **Energy communities:** share, part of the supplier, contribution factor and participation status
-- **Energy dashboard:** hourly statistics of every meter point, energy community and supplier, optionally since the
-  start of the profile data ([setup](https://superbox-dev.github.io/netzooe_eservice/#set-up-the-energy-dashboard))
+- **Energy dashboard:** hourly statistics of every meter point, energy community and supplier since the start
+  of the profile data ([setup](https://superbox-dev.github.io/netzooe_eservice/#set-up-the-energy-dashboard))
 - **Updates:** every 3 hours, optionally every 15 minutes
 - **Languages:** English and German
 

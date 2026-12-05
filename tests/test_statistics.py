@@ -33,7 +33,6 @@ from pytest_homeassistant.components.recorder.common import async_block_recorder
 from pytest_homeassistant.components.recorder.common import async_wait_recording_done
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMockResponse
 
-from custom_components.netzooe_eservice.const import CONF_IMPORT_STATISTICS_HISTORY
 from custom_components.netzooe_eservice.const import CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
 from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
 from custom_components.netzooe_eservice.const import DOMAIN
@@ -60,6 +59,9 @@ from tests.test_statistics_data import HISTORY_START
 from tests.test_statistics_data import HOURS_PER_DAY
 from tests.test_statistics_data import HOUSEHOLD_MPAN
 from tests.test_statistics_data import IMPORT_HISTORY_KEYS
+from tests.test_statistics_data import IMPORT_OLDER_DAY_KEY
+from tests.test_statistics_data import IMPORT_ROWS_DAYS
+from tests.test_statistics_data import IMPORT_ROWS_START
 from tests.test_statistics_data import IMPORT_STATISTIC_ID
 from tests.test_statistics_data import IMPORT_WINDOW_KEY
 from tests.test_statistics_data import LAST_COMPLETE_DAY
@@ -72,11 +74,13 @@ from tests.test_statistics_data import OWN_COVERAGE
 from tests.test_statistics_data import QUEUED_ENTITY_ID
 from tests.test_statistics_data import RECORDER_BLOCK_SECONDS
 from tests.test_statistics_data import REVOKED_DAY_KEY
+from tests.test_statistics_data import REVOKED_WINDOW_KEYS
 from tests.test_statistics_data import SECOND_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_EXPORT_WINDOW_KEY
 from tests.test_statistics_data import SECOND_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_IMPORT_WINDOW_KEY
 from tests.test_statistics_data import SECOND_UPDATE_HOURLY_DAYS
+from tests.test_statistics_data import SETUP_RECORDER_BLOCK_SECONDS
 from tests.test_statistics_data import SEVEN_EXPORT_DEVICE_NAME
 from tests.test_statistics_data import SEVEN_EXPORT_HISTORY_KEYS
 from tests.test_statistics_data import SEVEN_EXPORT_WINDOW_KEY
@@ -373,15 +377,7 @@ async def test_statistics_sum_continued(
     """Test that the sum continues from the last row before the 30 days, also after a long gap."""
     async_add_external_statistics(
         hass,
-        StatisticMetaData(
-            mean_type=StatisticMeanType.NONE,
-            has_sum=True,
-            name=None,
-            source=DOMAIN,
-            statistic_id=IMPORT_STATISTIC_ID,
-            unit_class=None,
-            unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        ),
+        _external_metadata(IMPORT_STATISTIC_ID),
         [StatisticData(start=previous_row, sum=SUM_BEFORE)],
     )
 
@@ -653,11 +649,8 @@ async def test_statistics_supplier_without_energy_community_values(
 
 
 @pytest.mark.parametrize(
-    ("entry_options", "expected"),
-    [
-        ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: True}, {REVOKED_DAY_KEY}),
-        ({CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: False}, set()),
-    ],
+    "entry_options",
+    [{CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: True}, {CONF_SHOW_REVOKED_ENERGY_COMMUNITIES: False}],
     ids=["revoked_shown", "revoked_hidden"],
 )
 @pytest.mark.usefixtures("mock_portal")
@@ -665,19 +658,22 @@ async def test_statistics_revoked_energy_community(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     fake_api: FakeNetzOOEeServiceAPI,
-    expected: set[ProfileRequestKey],
+    freezer: FrozenDateTimeFactory,
 ) -> None:
-    """Test that a revoked energy community only has statistics if revoked energy communities are shown.
+    """Test that a revoked energy community has statistics, also if revoked energy communities are hidden.
 
-    With hourly statistics of the last 30 days of the others, the requests load the last days of its membership.
+    The first two updates load the history of the others until it ends, the third one the last days of its
+    membership.
     """
     fake_api.allow_unknown_profile_requests = True
     _preload_all_hourly_statistics(hass, fake_api)
     await async_wait_recording_done(hass)
-
     await _setup(hass, mock_config_entry)
+    await _next_update(hass, freezer, fake_api)
 
-    assert set(profile_request_keys(fake_api.aioclient_mock)) & {REVOKED_DAY_KEY} == expected
+    await _next_update(hass, freezer, fake_api)
+
+    assert REVOKED_DAY_KEY in profile_request_keys(fake_api.aioclient_mock)
 
 
 def _preload_hourly_statistics(
@@ -714,20 +710,11 @@ def _preload_hourly_statistics(
 
     async_add_external_statistics(
         hass,
-        StatisticMetaData(
-            mean_type=StatisticMeanType.NONE,
-            has_sum=True,
-            name=None,
-            source=DOMAIN,
-            statistic_id=statistic_id,
-            unit_class=None,
-            unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        ),
+        _external_metadata(statistic_id),
         statistics,
     )
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.parametrize(
     ("statistic_id", "hourly_days"),
     [
@@ -752,6 +739,7 @@ async def test_statistics_history_first_update(
     together. The supplier gets a day when the meter point and all shares have it.
     """
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
 
     await _setup(hass, mock_config_entry)
@@ -761,7 +749,6 @@ async def test_statistics_history_first_update(
     )
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.parametrize(
     ("statistic_id", "history_keys"),
     [(EXPORT_STATISTIC_ID, EXPORT_HISTORY_KEYS), (IMPORT_STATISTIC_ID, IMPORT_HISTORY_KEYS)],
@@ -777,6 +764,7 @@ async def test_statistics_history_raises_later_sums(
 ) -> None:
     """Test that the added days start with the sum 0 and the sums of the later rows are raised by their energy."""
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
 
     await _setup(hass, mock_config_entry)
@@ -789,7 +777,6 @@ async def test_statistics_history_raises_later_sums(
     assert min(row["change"] or 0.0 for row in rows) >= 0
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.parametrize(
     ("no_quarter_hours_keys", "share_ids"),
     [
@@ -811,6 +798,7 @@ async def test_statistics_history_supplier(
     A share whose history ended at a day without quarter-hour values has no energy before it.
     """
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
 
     for key in no_quarter_hours_keys:
@@ -824,7 +812,6 @@ async def test_statistics_history_supplier(
     )
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.usefixtures("mock_portal")
 async def test_statistics_history_supplier_without_share_history(
     hass: HomeAssistant,
@@ -836,6 +823,7 @@ async def test_statistics_history_supplier_without_share_history(
     E.g. the portal has no daily values of the last 30 days of the energy community.
     """
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
     fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY] = [
         {**item, "profileValues": []} for item in fake_api.profile_responses[SEVEN_IMPORT_WINDOW_KEY]
@@ -845,6 +833,53 @@ async def test_statistics_history_supplier_without_share_history(
     await _setup(hass, mock_config_entry)
 
     assert await _history_rows(hass, SUPPLIER_IMPORT_STATISTIC_ID) == []
+
+
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_older_first_day(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that a statistic with an older first day gets requests, the older days are ranked by their distance to it.
+
+    The newer days before the first day of the others do not take all requests.
+    """
+    fake_api.allow_unknown_profile_requests = True
+    _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
+    async_add_external_statistics(
+        hass,
+        _external_metadata(IMPORT_STATISTIC_ID),
+        [
+            StatisticData(start=IMPORT_ROWS_START + timedelta(hours=hour), sum=0.0)
+            for hour in range(IMPORT_ROWS_DAYS * HOURS_PER_DAY)
+        ],
+    )
+    await async_wait_recording_done(hass)
+
+    await _setup(hass, mock_config_entry)
+
+    assert IMPORT_OLDER_DAY_KEY in profile_request_keys(fake_api.aioclient_mock)
+
+
+def _without_revoked_last_days(fake_api: FakeNetzOOEeServiceAPI, /) -> None:
+    """Answer the daily values of the revoked energy community without values, so it has no days to load."""
+    for key in REVOKED_WINDOW_KEYS:
+        fake_api.profile_responses[key] = [{**item, "profileValues": []} for item in fake_api.profile_responses[key]]
+
+
+def _external_metadata(statistic_id: str, /) -> StatisticMetaData:
+    """Return the metadata of a statistic of the integration that is written before the setup."""
+    return StatisticMetaData(
+        mean_type=StatisticMeanType.NONE,
+        has_sum=True,
+        name=None,
+        source=DOMAIN,
+        statistic_id=statistic_id,
+        unit_class=None,
+        unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+    )
 
 
 async def _history_rows(hass: HomeAssistant, statistic_id: str, /) -> list[StatisticsRow]:
@@ -887,7 +922,6 @@ def _preload_all_hourly_statistics(hass: HomeAssistant, fake_api: FakeNetzOOEeSe
     )
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.usefixtures("mock_portal")
 async def test_statistics_history_supplier_waits_for_older_days(
     hass: HomeAssistant,
@@ -896,15 +930,7 @@ async def test_statistics_history_supplier_waits_for_older_days(
     """Test that the supplier only gets days before its first day when the meter point and the shares have them."""
     async_add_external_statistics(
         hass,
-        StatisticMetaData(
-            mean_type=StatisticMeanType.NONE,
-            has_sum=True,
-            name=None,
-            source=DOMAIN,
-            statistic_id=SUPPLIER_EXPORT_STATISTIC_ID,
-            unit_class=None,
-            unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        ),
+        _external_metadata(SUPPLIER_EXPORT_STATISTIC_ID),
         [StatisticData(start=SUPPLIER_ROW_BEFORE, sum=SUM_BEFORE)],
     )
 
@@ -917,7 +943,6 @@ async def test_statistics_history_supplier_waits_for_older_days(
     ]
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.usefixtures("mock_portal")
 async def test_statistics_history_waits_for_previous_writes(
     hass: HomeAssistant,
@@ -930,6 +955,7 @@ async def test_statistics_history_waits_for_previous_writes(
     Otherwise it reads the sums before they are raised and the energy of a day gets negative.
     """
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
     _end_histories(fake_api)
     await hass.config.async_set_time_zone("Europe/Vienna")
@@ -962,7 +988,7 @@ async def test_statistics_setup_before_recorder_ready(hass: HomeAssistant, mock_
     """
     await hass.config.async_set_time_zone("Europe/Vienna")
     get_instance(hass).async_recorder_ready.clear()
-    await async_block_recorder(hass, RECORDER_BLOCK_SECONDS)
+    await async_block_recorder(hass, SETUP_RECORDER_BLOCK_SECONDS)
     # During the start, the recorder has the events of the other integrations in its queue.
     hass.states.async_set(QUEUED_ENTITY_ID, "on")
 
@@ -975,7 +1001,6 @@ async def test_statistics_setup_before_recorder_ready(hass: HomeAssistant, mock_
     assert not states
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.usefixtures("mock_portal")
 async def test_statistics_history_without_quarter_hours(
     hass: HomeAssistant,
@@ -988,6 +1013,7 @@ async def test_statistics_history_without_quarter_hours(
     E.g. the first months of a meter point only have daily values, its days are not imported and not requested again.
     """
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
 
     for key in EXPORT_HISTORY_KEYS:
@@ -1007,7 +1033,6 @@ def _end_histories(fake_api: FakeNetzOOEeServiceAPI, /) -> None:
         fake_api.profile_responses[key] = []
 
 
-@pytest.mark.parametrize("entry_options", [{CONF_IMPORT_STATISTICS_HISTORY: True}], ids=["history"])
 @pytest.mark.usefixtures("mock_portal")
 async def test_statistics_history_supplier_last_days_with_older_days(
     hass: HomeAssistant,
@@ -1017,6 +1042,7 @@ async def test_statistics_history_supplier_last_days_with_older_days(
 ) -> None:
     """Test that the supplier gets the last 30 days also when an older day of a share is not loaded yet."""
     _preload_all_hourly_statistics(hass, fake_api)
+    _without_revoked_last_days(fake_api)
     await async_wait_recording_done(hass)
     _end_histories(fake_api)
     await _setup(hass, mock_config_entry)

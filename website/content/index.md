@@ -84,15 +84,17 @@ Or go to **Settings** → **Devices & services**, select **+ Add integration** a
 
 Go to **Settings** → **Devices & services** → **Netz OÖ eService** and select **Configure**.
 
-| Option                                                    | Default  | Description                                                                                                                   |
-|-----------------------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------------------|
-| Frequent updates (every 15 minutes)                       | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                                    |
-| Show revoked energy communities                           | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                            |
-| Include data from before the current contract             | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors             |
-| Show inactive meter points                                | Disabled | Shows meter points without an active contract, e.g. after moving out                                                          |
-| Import the statistics since the start of the profile data | Disabled | Extends the [statistics for the energy dashboard](#statistics-for-the-energy-dashboard) back to the start of the profile data |
+| Option                                        | Default  | Description                                                                                                       |
+|-----------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------|
+| Frequent updates (every 15 minutes)           | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                        |
+| Show revoked energy communities               | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                |
+| Include data from before the current contract | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors |
+| Show inactive meter points                    | Disabled | Shows meter points without an active contract, e.g. after moving out                                              |
 
 Without **Frequent updates**, all data is refreshed every 3 hours.
+
+**Show revoked energy communities** and **Include data from before the current contract** do not change the
+[statistics for the energy dashboard](#statistics-for-the-energy-dashboard), they always have all data.
 
 ## Supported functionality
 
@@ -266,8 +268,7 @@ and `<device>` is the name of the device. Every energy community has its own sta
 statistic of the supplier: its hourly energy (L1) minus the energy of all energy communities. To track the costs
 separately, add the statistics of the energy communities and of the supplier, each with its price.
 
-Revoked energy communities only have statistics with the option to show them. Without the option, their energy is in
-the statistic of the supplier.
+Revoked energy communities also have statistics if they are hidden, so the supplier never counts their energy.
 
 #### Set up the energy dashboard
 
@@ -303,11 +304,9 @@ in these fields, the search does not find the statistics by their names.
 
 - Only quarter-hour values are imported, as hourly values. Days with only a daily value in the portal, e.g. before a
   smart meter, are left out.
-- Every full update rewrites the last 30 days and loads at most 10 single days, the newest first. A day without loaded
-  values has no statistics yet.
-- With the option **Import the statistics since the start of the profile data**, the remaining requests load the
-  older days back to the start of the profile data. With several years of data this takes several weeks. When the
-  option is disabled, the imported days are kept.
+- The statistics go back to the start of the profile data, also from before the current contract.
+- Every full update rewrites the last 30 days and loads at most 10 single days, the newest first. The remaining
+  requests load the older days of all statistics evenly. With several years of data this takes several weeks.
 - The values are usually available up to yesterday. The share of an energy community is usually complete a day later,
   its statistic and the one of the supplier end before.
 - If the portal fails, the sensors are still updated and the statistics catch up with the next full update.

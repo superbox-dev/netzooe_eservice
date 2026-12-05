@@ -114,8 +114,21 @@ ENDED_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
     ("002", SEVEN_ENERGY, "2026-05-27", "2026-05-27"),
     ("002", SECOND_ENERGY_COMMUNITY, "2026-05-27", "2026-05-27"),
 ]
+# The import has rows of the 10 days before the last 30 days, so its history is older than the one of the others.
+IMPORT_ROWS_START: Final[datetime] = datetime(2026, 5, 19, tzinfo=VIENNA)
+IMPORT_ROWS_DAYS: Final[int] = 10
+# Daily profiles of the last days of the membership in the revoked energy community, answered without values in the
+# tests of the history of the others.
+REVOKED_WINDOW_KEYS: Final[list[ProfileRequestKey]] = [
+    ("001", WSEG, "2025-09-01", "2025-09-30"),
+    ("002", WSEG, "2025-09-01", "2025-09-30"),
+]
+# The day before the first day of the import, its first request of the history.
+IMPORT_OLDER_DAY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-05-18", "2026-05-18")
 # Seconds the recorder is blocked, so the next full update runs before it writes the statistics of the first one.
 RECORDER_BLOCK_SECONDS: Final[float] = 2.0
+# Seconds the recorder is blocked during the setup, longer than the setup takes also in parallel test runs.
+SETUP_RECORDER_BLOCK_SECONDS: Final[float] = 10.0
 # Entity of another integration whose state is in the queue of the recorder during the start.
 QUEUED_ENTITY_ID: Final[str] = "switch.other_integration"
 # Row of the supplier statistic before the added days, its days before it are only added after those of the meter point

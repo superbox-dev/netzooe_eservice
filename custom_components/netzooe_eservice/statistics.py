@@ -13,7 +13,6 @@ from functools import partial
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Literal
-from typing import NamedTuple
 from typing import Protocol
 
 from homeassistant.components.recorder import get_instance
@@ -94,7 +93,8 @@ class StatisticSeries:
         return any(item.get("profileValues") for item in items if item["type"] in self.signs)
 
 
-class Share(NamedTuple):
+@dataclass(frozen=True, kw_only=True)
+class Share:
     """Statistic of an energy community share and the days it can have values."""
 
     statistic_id: str
@@ -153,7 +153,7 @@ class StatisticsSource:
         /,
         *,
         fetch: ProfileFetcher,
-        loaded_day: LoadedDay,
+        loaded_day: LoadedDay | None,
         energy_communities: list[StatisticsSource],
     ) -> StatisticsSource:
         """Return the source of the L1 statistic of a meter point, e.g. `netzooe_eservice:at00…1_import`.
@@ -245,7 +245,7 @@ class SourcePlan:
     existing: dict[str, dict[date, HourlyValues]]
     # Quarter-hour values by the day, completed with the loaded days before the statistics are written.
     loaded: dict[date, list[dict[str, Any]]]
-    # Days without hourly statistics or whose daily value changed, and with the history the days before the first day.
+    # Days without hourly statistics or whose daily value changed, and the days before the first day.
     needed: set[date]
 
 
@@ -262,10 +262,9 @@ class StatisticHistory:
 class EnergyStatistics:
     """Imports the hourly energy of the profiles as external statistics for the energy dashboard."""
 
-    def __init__(self, hass: HomeAssistant, /, *, history: bool) -> None:
-        """Initialize the statistics, with the history they also cover the days before the last 30 days."""
+    def __init__(self, hass: HomeAssistant, /) -> None:
+        """Initialize the statistics."""
         self.hass: HomeAssistant = hass
-        self.history: bool = history
         # History of every statistic by its ID, read once from the recorder.
         self._histories: dict[str, StatisticHistory] = {}
 
@@ -276,8 +275,8 @@ class EnergyStatistics:
         when they are loaded, until then it has no statistics rows. The statistics of the suppliers are calculated from
         the written days.
 
-        With the history, the days before the first day of every statistic are added after the last days, the newest
-        days first, until the start of the profile data or a day without quarter-hour values.
+        The days before the first day of every statistic are added after the last days, the newest days first, until
+        the start of the profile data or a day without quarter-hour values.
         """
         # The reads wait for the writes of an earlier update, e.g. one cancelled by a reload, so they see its raised
         # sums. Before the recorder is ready, it does not write until Home Assistant has started, which waits for the
@@ -286,9 +285,8 @@ class EnergyStatistics:
             await get_instance(self.hass).async_block_till_done()
         plans: list[SourcePlan] = [plan for source in sources if (plan := await self._async_plan(source)) is not None]
 
-        if self.history:
-            for plan in plans:
-                await self._async_load_history(plan)
+        for plan in plans:
+            await self._async_load_history(plan)
 
         requests: list[tuple[SourcePlan, date]] = self._requests(plans)
 
@@ -311,8 +309,7 @@ class EnergyStatistics:
             if plan.source.supplier is not None:
                 await self._async_write_supplier(plan, plan.source.supplier, written)
 
-        if self.history:
-            await self._async_write_older_days(plans)
+        await self._async_write_older_days(plans)
 
     async def _async_plan(self, source: StatisticsSource, /) -> SourcePlan | None:
         """Return the days of the last 30 days of a source to write, or `None` without days.
@@ -406,18 +403,35 @@ class EnergyStatistics:
 
         return end
 
-    @staticmethod
-    def _requests(plans: list[SourcePlan], /) -> list[tuple[SourcePlan, date]]:
+    def _requests(self, plans: list[SourcePlan], /) -> list[tuple[SourcePlan, date]]:
         """Return the days whose quarter-hour values are loaded in this update.
 
-        The newest days come first, each day of all sources of a meter point together, so its supplier statistic gets
-        hourly values with them.
+        The last days of the current sources come first, the newest first. The other days follow by their rank, so a
+        history that ended, e.g. before a smart meter, takes only a few requests until a day without quarter-hour values
+        ends it again after a restart. Each day of all sources of a meter point comes together, so its supplier
+        statistic gets hourly values with them.
         """
         groups: list[str] = list(dict.fromkeys(plan.source.group for plan in plans))
+        # The last days of a source that ended before the last 30 days are older days too.
+        ended: date = dt_util.now().date() - timedelta(days=STATISTICS_DAYS)
         return sorted(
             [(plan, day) for plan in plans for day in plan.needed],
-            key=lambda request: (-request[1].toordinal(), groups.index(request[0].source.group)),
+            key=lambda request: (
+                self._rank(request[0], request[1], ended=ended),
+                -request[1].toordinal(),
+                groups.index(request[0].source.group),
+            ),
         )[:MAX_STATISTICS_REQUESTS]
+
+    def _rank(self, plan: SourcePlan, day: date, /, *, ended: date) -> int:
+        """Return the days from a day to the newer days of its statistic, 0 for the last days of a current source."""
+        if day < plan.days[0]:
+            return max((self._histories[series.statistic_id].first_day - day).days for series in plan.source.series)
+
+        if plan.days[-1] < ended:
+            return (plan.days[-1] - day).days + 1
+
+        return 0
 
     async def _async_write_plan(self, plan: SourcePlan, written: WrittenDays, /) -> None:
         """Write the statistics of the last days of a source, ``written`` gets their hourly energy.
@@ -458,18 +472,14 @@ class EnergyStatistics:
     @staticmethod
     def _complete_days(days: list[date], daily: DailyValues, /, *, profile_types: set[str]) -> list[date]:
         """Return the days without the last ones whose value of a profile type is missing or not complete."""
-        while days and not EnergyStatistics._is_complete(daily, days[-1], profile_types=profile_types):
+        while days and any(
+            daily[profile_type].get(days[-1], (0.0, ProfileValueStatus.MISSING.value))[1]
+            == ProfileValueStatus.MISSING.value
+            for profile_type in profile_types
+        ):
             days = days[:-1]
 
         return days
-
-    @staticmethod
-    def _is_complete(daily: DailyValues, day: date, /, *, profile_types: set[str] | list[str]) -> bool:
-        """Return whether the portal has a complete value of every profile type on the day."""
-        return all(
-            daily[profile_type].get(day, (0.0, ProfileValueStatus.MISSING.value))[1] != ProfileValueStatus.MISSING.value
-            for profile_type in profile_types
-        )
 
     async def _async_hourly_statistics(
         self,
