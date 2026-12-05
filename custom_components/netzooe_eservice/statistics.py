@@ -87,6 +87,15 @@ class StatisticSeries:
         """Return the profile types the statistic is calculated from."""
         return [profile_type.value for profile_type in (self.added, self.subtracted) if profile_type is not None]
 
+    @property
+    def signs(self) -> dict[str, int]:
+        """Return the sign of every profile type the statistic is calculated from."""
+        return {self.added.value: 1} | ({self.subtracted.value: -1} if self.subtracted is not None else {})
+
+    def has_values(self, items: list[dict[str, Any]], /) -> bool:
+        """Return whether the profile items have values of the statistic, e.g. not for days with only daily values."""
+        return any(item.get("profileValues") for item in items if item["type"] in self.signs)
+
 
 class Share(NamedTuple):
     """Statistic of an energy community share and the days it can have values."""
@@ -442,6 +451,13 @@ class EnergyStatistics:
         start: datetime = dt_util.start_of_local_day(plan.days[0])
 
         for series in plan.source.series:
+            older_days: list[date] = sorted(day for day in plan.loaded if day < plan.days[0])
+            # A day without quarter-hour values keeps the energy of its row, read before the series is written.
+            daily_values: dict[date, float | None] = {
+                day: await self._async_older_value(series.statistic_id, day, {})
+                for day in older_days
+                if not series.has_values(plan.loaded[day])
+            }
             written[series.statistic_id] = {
                 day: self._day_statistics(
                     day,
@@ -454,8 +470,13 @@ class EnergyStatistics:
             }
             await self._async_write_series(series, start, list(written[series.statistic_id].values()))
 
-            for day in sorted(day for day in plan.loaded if day < plan.days[0]):
-                written[series.statistic_id][day] = self._hourly_values(day, series, plan.loaded[day])
+            for day in older_days:
+                written[series.statistic_id][day] = self._hourly_values(
+                    day,
+                    series,
+                    plan.loaded[day],
+                    daily_value=daily_values.get(day),
+                )
                 await self._async_write_series(
                     series,
                     dt_util.start_of_local_day(day),
@@ -572,10 +593,15 @@ class EnergyStatistics:
         """Write the energy of the supplier on the written days of the meter point.
 
         The days end before the first one whose share of an energy community with values on that day is not written.
+        The older days of the history are written after them.
         """
+        history: StatisticHistory | None = self._histories.get(supplier.statistic_id)
         days: dict[date, HourlyValues] = {}
 
         for day, total in sorted(written.get(supplier.total, {}).items()):
+            if history is not None and day < history.end:
+                continue
+
             shares: list[HourlyValues | None] = [
                 written.get(statistic_id, {}).get(day) for statistic_id in supplier.statistic_ids(day)[1:]
             ]
@@ -589,8 +615,6 @@ class EnergyStatistics:
         if days:
             await self._async_write_series(supplier, dt_util.start_of_local_day(min(days)), list(days.values()))
             self._remember_days(supplier.statistic_id, days)
-
-        history: StatisticHistory | None = self._histories.get(supplier.statistic_id)
 
         if history is not None:
             await self._async_write_supplier_history(supplier, history, written)
@@ -898,7 +922,7 @@ class EnergyStatistics:
     ) -> HourlyValues:
         """Return the hourly energy of a day from its quarter-hour values, its statistics or its daily value."""
         if loaded is not None:
-            return cls._hourly_values(day, series, loaded)
+            return cls._hourly_values(day, series, loaded, daily_value=daily_value)
 
         if existing is not None and (len(existing) > 1 or daily_value is None):
             return existing
@@ -906,8 +930,18 @@ class EnergyStatistics:
         return [(cls._midnight(day), daily_value)] if daily_value is not None else []
 
     @staticmethod
-    def _hourly_values(day: date, series: StatisticSeries, items: list[dict[str, Any]], /) -> HourlyValues:
-        """Return the energy of a statistic in every hour of the local day, also of hours without values."""
+    def _hourly_values(
+        day: date,
+        series: StatisticSeries,
+        items: list[dict[str, Any]],
+        /,
+        *,
+        daily_value: float | None,
+    ) -> HourlyValues:
+        """Return the energy of a statistic in every hour of the local day, also of hours without values.
+
+        Without quarter-hour values of the portal, the daily value is the energy of the first hour.
+        """
         hour: datetime = EnergyStatistics._midnight(day)
         end: datetime = EnergyStatistics._midnight(day + timedelta(days=1))
         sums: dict[datetime, float] = {}
@@ -916,13 +950,12 @@ class EnergyStatistics:
             sums[hour] = 0.0
             hour += timedelta(hours=1)
 
-        # Other profile types of the items do not count.
-        signs: dict[str, int] = {series.added.value: 1} | (
-            {series.subtracted.value: -1} if series.subtracted is not None else {}
-        )
+        if daily_value is not None and not series.has_values(items):
+            sums[EnergyStatistics._midnight(day)] = daily_value
 
         for item in items:
-            sign: int = signs.get(item["type"], 0)
+            # Other profile types of the items do not count.
+            sign: int = series.signs.get(item["type"], 0)
 
             for value in item.get("profileValues", []):
                 # The values start at full quarter-hours in UTC, the start of their hour is the same in local time.

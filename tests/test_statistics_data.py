@@ -103,5 +103,10 @@ SECOND_IMPORT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", SECOND_ENERGY_COMMU
 # Older days whose quarter-hour values the second full update loads when the last 30 days have hourly values: the
 # newest days first, each day of all statistics of a meter point together, 10 requests.
 HISTORY_HOURLY_DAYS: Final[list[date]] = [date(2026, 5, 27), date(2026, 5, 28)]
+# The quarter-hour requests of the added days of the export, answered without values.
+NO_QUARTER_HOURS_KEYS: Final[list[ProfileRequestKey]] = [
+    ("001", "", "2026-05-27", "2026-05-27"),
+    ("001", "", "2026-05-28", "2026-05-28"),
+]
 # The household meter point only gets the meter point of 2026-05-27, so its supplier keeps the daily value.
 HISTORY_HOURLY_SUPPLIER_IMPORT_DAYS: Final[list[date]] = [date(2026, 5, 28)]
