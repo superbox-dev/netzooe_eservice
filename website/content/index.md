@@ -13,17 +13,14 @@ The **Netz OÖ eService** integration reads the energy data of your electricity 
 
 The integration provides:
 
-- the meter readings
-- the monthly and yearly consumption trends
-- the peak power of the previous month
-- the L1 profile data of the meter point
-- the energy shared with your energy communities (Energiegemeinschaften)
+- meter readings, monthly and yearly energy, peak power and billing periods of the meter points
+- the shares of your energy communities (Energiegemeinschaften)
+- [hourly statistics](#statistics-for-the-energy-dashboard) for the energy dashboard
 
 :::note[Unofficial integration]
 
-This is an unofficial community integration. It is not affiliated with or supported by Netz Oberösterreich GmbH.
-For support, open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choose). Do not contact
-Netz Oberösterreich.
+This is an unofficial integration. It is not affiliated with or supported by Netz Oberösterreich GmbH. For support,
+open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choose).
 
 :::
 
@@ -143,8 +140,8 @@ The import sensor has the attribute `timeline` with one entry per month of the m
 
 #### Maximum power of the last day
 
-- The state is the highest quarter-hour value of the L1 profile of the last day in kWh times 4, so the average
-  power of this quarter of an hour in kW.
+- The state is the highest quarter-hour value (L1) of the last day in kWh times 4, the average power of this
+  quarter of an hour in kW.
 - `timestamp` is the start of this quarter of an hour in local time.
 - It is unknown if the portal has no quarter-hour values for the last day, e.g. without a smart meter.
 
@@ -267,8 +264,7 @@ of its sensors "L1/L2/L3") and the energy of the supplier:
 `<…>` is the meter point number, the code is the one in the entity IDs of the energy community, e.g. `cc100001`,
 and `<device>` is the name of the device. Every energy community has its own statistic, the meter point has one
 statistic of the supplier: its hourly energy (L1) minus the energy of all energy communities. To track the costs
-separately, add the statistic of every energy community and the one of the supplier instead of the one of the meter
-point, each with its price.
+separately, add the statistics of the energy communities and of the supplier, each with its price.
 
 Revoked energy communities only have statistics with the option to show them. Without the option, their energy is in
 the statistic of the supplier.
@@ -301,24 +297,20 @@ in these fields, the search does not find the statistics by their names.
 - The statistic of a photovoltaics meter point is the energy exported to the grid, not the production of the system.
   Add the production of the system with a sensor of the inverter under **Solar panels**.
 
+![Energy dashboard with the import and export of the supplier and an energy community](../../assets/energy_dashboard.png)
+
 #### Imported days
 
-- The statistics start with the last 30 days up to the last day with data. Older days only come with the option
-  **Import the statistics since the start of the profile data**:
-  - Every full update adds the daily values of up to 30 days before the first day of every statistic, at most 6
-    requests per full update, until the start of the profile data is reached.
-  - Then the older days get their hourly values with the requests of a full update the last 30 days do not need, the
-    newest days first. With several years of data this takes several weeks.
-  - When the option is disabled again, the imported days are kept.
-- Every full update rewrites the last 30 days, so corrections of the portal are taken over.
-- A day first has its daily value at midnight. The hourly values follow with the next full updates, at most 10 days
-  per full update for all meter points and energy communities together. The newest days come first, each day of all
-  statistics of a meter point together, so the statistic of the supplier gets its hourly values with them.
-- The values are usually available up to yesterday, the energy dashboard shows today without values.
-- The energy community share of a day is usually complete a day later. The statistics of an energy community and of
-  the supplier end before the days whose share is not complete yet.
-- If the portal fails while the statistics are loaded, the sensors are still updated. The statistics catch up with
-  the next full update.
+- Only quarter-hour values are imported, as hourly values. Days with only a daily value in the portal, e.g. before a
+  smart meter, are left out.
+- Every full update rewrites the last 30 days and loads at most 10 single days, the newest first. A day without loaded
+  values has no statistics yet.
+- With the option **Import the statistics since the start of the profile data**, the remaining requests load the
+  older days back to the start of the profile data. With several years of data this takes several weeks. When the
+  option is disabled, the imported days are kept.
+- The values are usually available up to yesterday. The share of an energy community is usually complete a day later,
+  its statistic and the one of the supplier end before.
+- If the portal fails, the sensors are still updated and the statistics catch up with the next full update.
 
 ## Examples
 
