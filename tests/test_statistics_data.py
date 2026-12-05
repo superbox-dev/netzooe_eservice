@@ -125,6 +125,11 @@ REVOKED_WINDOW_KEYS: Final[list[ProfileRequestKey]] = [
 ]
 # The day before the first day of the import, its first request of the history.
 IMPORT_OLDER_DAY_KEY: Final[ProfileRequestKey] = ("002", "", "2026-05-18", "2026-05-18")
+# Rows of the export and of its supplier before the last 30 days, the supplier starts after the first of the last days
+# of the membership in the revoked energy community.
+EXPORT_ROWS_START: Final[datetime] = datetime(2025, 8, 1, tzinfo=VIENNA)
+SUPPLIER_EXPORT_ROWS_START: Final[datetime] = datetime(2025, 9, 6, tzinfo=VIENNA)
+REVOKED_LAST_DAYS_START: Final[datetime] = datetime(2025, 9, 1, tzinfo=VIENNA)
 # Seconds the recorder is blocked, so the next full update runs before it writes the statistics of the first one.
 RECORDER_BLOCK_SECONDS: Final[float] = 2.0
 # Seconds the recorder is blocked during the setup, longer than the setup takes also in parallel test runs.

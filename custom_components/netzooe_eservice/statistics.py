@@ -596,10 +596,13 @@ class EnergyStatistics:
         raised by their energy. The writes come after all reads, so no read sees a raise that is not done yet.
         """
         older: WrittenDays = {}
+        # Days of every statistic that are loaded in a later update.
+        unloaded: dict[str, set[date]] = {}
 
         for plan in plans:
             for series in plan.source.series:
                 older[series.statistic_id] = self._older_days(series, plan.loaded)
+                unloaded[series.statistic_id] = plan.needed - plan.loaded.keys()
 
         for plan in plans:
             if plan.source.supplier is not None:
@@ -607,6 +610,7 @@ class EnergyStatistics:
                     plan.source.supplier,
                     plan.source.days.date_from,
                     older,
+                    unloaded,
                 )
 
         for plan in plans:
@@ -637,13 +641,14 @@ class EnergyStatistics:
         supplier: SupplierStatistic,
         date_from: date,
         older: WrittenDays,
+        unloaded: dict[str, set[date]],
         /,
     ) -> dict[date, HourlyValues]:
         """Return the hourly energy of the supplier on up to 30 days before its first day.
 
-        The days end after the last day whose values of the meter point or of a share are not loaded yet. A share
-        whose history ended has no energy before its first day. The values come from the new days or from the
-        statistics rows.
+        The days end after the last day whose values of the meter point or of a share are not loaded yet, also the
+        last days of a share that ended before them, e.g. of a revoked energy community. A share whose history ended
+        has no energy before its first day. The values come from the new days or from the statistics rows.
         """
         history: StatisticHistory = self._histories[supplier.statistic_id]
         lower: date = max(date_from, history.first_day - timedelta(days=STATISTICS_DAYS))
@@ -652,7 +657,7 @@ class EnergyStatistics:
 
         # The days of a statistic before its first day are loaded later.
         while day >= lower and not any(
-            self._is_pending(statistic_id, day, older, total=index == 0)
+            day in unloaded.get(statistic_id, set()) or self._is_pending(statistic_id, day, older, total=index == 0)
             for index, statistic_id in enumerate(supplier.statistic_ids(day))
         ):
             values: list[HourlyValues] = [

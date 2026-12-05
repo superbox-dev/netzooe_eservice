@@ -49,6 +49,7 @@ from tests.test_statistics_data import CONTRACT_WINDOW_KEY
 from tests.test_statistics_data import ENDED_HISTORY_KEYS
 from tests.test_statistics_data import ENERGY_COMMUNITY_HOURLY_DAYS
 from tests.test_statistics_data import EXPORT_HISTORY_KEYS
+from tests.test_statistics_data import EXPORT_ROWS_START
 from tests.test_statistics_data import EXPORT_STATISTIC_ID
 from tests.test_statistics_data import EXPORT_WINDOW_KEY
 from tests.test_statistics_data import FIRST_UPDATE_HOURLY_DAYS
@@ -74,6 +75,7 @@ from tests.test_statistics_data import OWN_COVERAGE
 from tests.test_statistics_data import QUEUED_ENTITY_ID
 from tests.test_statistics_data import RECORDER_BLOCK_SECONDS
 from tests.test_statistics_data import REVOKED_DAY_KEY
+from tests.test_statistics_data import REVOKED_LAST_DAYS_START
 from tests.test_statistics_data import REVOKED_WINDOW_KEYS
 from tests.test_statistics_data import SECOND_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SECOND_EXPORT_WINDOW_KEY
@@ -90,6 +92,7 @@ from tests.test_statistics_data import SEVEN_IMPORT_WINDOW_KEY
 from tests.test_statistics_data import SEVEN_STATISTIC_ID
 from tests.test_statistics_data import SNAP_STATUS_ENTITY_ID
 from tests.test_statistics_data import SUM_BEFORE
+from tests.test_statistics_data import SUPPLIER_EXPORT_ROWS_START
 from tests.test_statistics_data import SUPPLIER_EXPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_IMPORT_STATISTIC_ID
 from tests.test_statistics_data import SUPPLIER_ROW_BEFORE
@@ -848,13 +851,8 @@ async def test_statistics_history_older_first_day(
     fake_api.allow_unknown_profile_requests = True
     _preload_all_hourly_statistics(hass, fake_api)
     _without_revoked_last_days(fake_api)
-    async_add_external_statistics(
-        hass,
-        _external_metadata(IMPORT_STATISTIC_ID),
-        [
-            StatisticData(start=IMPORT_ROWS_START + timedelta(hours=hour), sum=0.0)
-            for hour in range(IMPORT_ROWS_DAYS * HOURS_PER_DAY)
-        ],
+    _preload_zero_rows(
+        hass, IMPORT_STATISTIC_ID, IMPORT_ROWS_START, IMPORT_ROWS_START + timedelta(days=IMPORT_ROWS_DAYS)
     )
     await async_wait_recording_done(hass)
 
@@ -879,6 +877,42 @@ def _external_metadata(statistic_id: str, /) -> StatisticMetaData:
         statistic_id=statistic_id,
         unit_class=None,
         unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+    )
+
+
+@pytest.mark.usefixtures("mock_portal")
+async def test_statistics_history_supplier_waits_for_last_days_of_share(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that the supplier waits for the last days of a share that ended, until they are loaded.
+
+    The last days of the revoked energy community are older than the first day of the supplier, the update loads only
+    the newest of them.
+    """
+    fake_api.allow_unknown_profile_requests = True
+    _preload_all_hourly_statistics(hass, fake_api)
+    _preload_zero_rows(hass, EXPORT_STATISTIC_ID, EXPORT_ROWS_START, WINDOW_START)
+    _preload_zero_rows(hass, SUPPLIER_EXPORT_STATISTIC_ID, SUPPLIER_EXPORT_ROWS_START, WINDOW_START)
+    await async_wait_recording_done(hass)
+
+    await _setup(hass, mock_config_entry)
+
+    rows: list[StatisticsRow] = await _statistics(hass, SUPPLIER_EXPORT_STATISTIC_ID, start=REVOKED_LAST_DAYS_START)
+
+    assert [row for row in rows if row["start"] < SUPPLIER_EXPORT_ROWS_START.timestamp()] == []
+
+
+def _preload_zero_rows(hass: HomeAssistant, statistic_id: str, start: datetime, end: datetime, /) -> None:
+    """Write hourly statistics rows without energy from the start up to the end."""
+    async_add_external_statistics(
+        hass,
+        _external_metadata(statistic_id),
+        [
+            StatisticData(start=start + timedelta(hours=hour), sum=0.0)
+            for hour in range(int((end - start).total_seconds()) // 3600)
+        ],
     )
 
 
