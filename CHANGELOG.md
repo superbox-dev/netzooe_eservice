@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rounded the numbers in the attributes to 2 decimal places.
 - Grouped the options in sections.
 
+### Fixed
+
+- Fixed the failed setup with meter points without billing periods or trends ([Issue #85][issue-85]).
+
 [issue-68]: https://github.com/superbox-dev/netzooe_eservice/issues/68
 [issue-69]: https://github.com/superbox-dev/netzooe_eservice/issues/69
 [issue-70]: https://github.com/superbox-dev/netzooe_eservice/issues/70
@@ -36,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [issue-73]: https://github.com/superbox-dev/netzooe_eservice/issues/73
 [issue-74]: https://github.com/superbox-dev/netzooe_eservice/issues/74
 [issue-76]: https://github.com/superbox-dev/netzooe_eservice/issues/76
+[issue-85]: https://github.com/superbox-dev/netzooe_eservice/issues/85
 
 ## [1.4.0] - 2026-12-03
 

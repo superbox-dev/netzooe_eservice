@@ -484,7 +484,8 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         pod: dict[str, Any] = meter_point.pod
         meter_number: str = pod["actualMeter"]
         last_readings: list[dict[str, Any]] = meter_point.contract["lastReadingsResult"].get("values", [])
-        trends: dict[str, dict[str, Any]] = {trend["type"]: trend for trend in pod["trends"]}
+        # Some meter points have no billing periods or not every trend.
+        trends: dict[str, dict[str, Any]] = {trend["type"]: trend for trend in pod.get("trends") or []}
         available_time_range: dict[str, str] | None = pod.get("availableTimeRange")
 
         def last_reading(reference_numbers: set[str]) -> dict[str, Any]:
@@ -504,10 +505,10 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             "scaleType": pod["scaleType"],
             "snapStatus": pod.get("snapStatus"),
             "permittedPower": pod.get("permittedPower"),
-            "lastBillingPeriod": cls._last_billing_period(pod["consumptions"], meter_point.usable),
+            "lastBillingPeriod": cls._last_billing_period(pod.get("consumptions") or [], meter_point.usable),
             "monthlyPeakPower": cls._monthly_peak_power(meter_point, meter_number),
-            "monthlyTrend": trends[TrendType.DAILY.value],
-            "yearlyTrend": trends[TrendType.YEARLY.value],
+            "monthlyTrend": trends.get(TrendType.DAILY.value),
+            "yearlyTrend": trends.get(TrendType.YEARLY.value),
             "supplier": pod["supplier"],
             "contractStart": cls._date(meter_point.contract["moveinDate"]).isoformat(),
             "meterNumber": meter_number,

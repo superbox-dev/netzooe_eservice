@@ -9,7 +9,10 @@ from typing import Any
 from typing import Final
 
 import pytest
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import STATE_UNKNOWN
 from homeassistant.helpers import entity_registry as er
+from netzooe_eservice_api.constants import TrendType
 from pytest_homeassistant.common import snapshot_platform
 
 from custom_components.netzooe_eservice.const import CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
@@ -18,10 +21,13 @@ from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_CO
 from tests import setup_integration
 from tests.const import NOW
 from tests.test_sensor_data import HOUSEHOLD_MPAN
+from tests.test_sensor_data import LAST_BILLING_PERIOD_ENTITY_ID
+from tests.test_sensor_data import MONTHLY_TREND_ENTITY_IDS
 from tests.test_sensor_data import PERMITTED_EXPORT_POWER_ENTITY_ID
 from tests.test_sensor_data import PERMITTED_IMPORT_POWER_ENTITY_ID
 from tests.test_sensor_data import PHOTOVOLTAICS_MPAN
 from tests.test_sensor_data import SNAP_STATUS_ENTITY_ID
+from tests.test_sensor_data import YEARLY_TREND_ENTITY_IDS
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -181,3 +187,78 @@ async def test_sensor_permitted_power(
     state: State | None = hass.states.get(entity_id)
     assert state is not None
     assert state.state == expected
+
+
+@pytest.mark.parametrize(
+    ("removed", "changes", "unknown_entity_ids"),
+    [
+        ({"consumptions"}, {}, [LAST_BILLING_PERIOD_ENTITY_ID]),
+        (set(), {"consumptions": None}, [LAST_BILLING_PERIOD_ENTITY_ID]),
+        (set(), {"consumptions": []}, [LAST_BILLING_PERIOD_ENTITY_ID]),
+        ({"trends"}, {}, [*MONTHLY_TREND_ENTITY_IDS, *YEARLY_TREND_ENTITY_IDS]),
+        (set(), {"trends": None}, [*MONTHLY_TREND_ENTITY_IDS, *YEARLY_TREND_ENTITY_IDS]),
+        (set(), {"trends": []}, [*MONTHLY_TREND_ENTITY_IDS, *YEARLY_TREND_ENTITY_IDS]),
+    ],
+    ids=[
+        "consumptions_missing",
+        "consumptions_null",
+        "consumptions_empty",
+        "trends_missing",
+        "trends_null",
+        "trends_empty",
+    ],
+)
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_sensor_optional_meter_point_data(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    removed: set[str],
+    changes: dict[str, Any],
+    unknown_entity_ids: list[str],
+) -> None:
+    """Test that missing billing periods and trends of a meter point only make their sensors unknown."""
+    pod_detail: dict[str, Any] = {
+        key: value for key, value in fake_api.account.pod_details[HOUSEHOLD_MPAN].items() if key not in removed
+    } | changes
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={HOUSEHOLD_MPAN: pod_detail})
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert mock_config_entry.state is ConfigEntryState.LOADED
+
+    for entity_id in unknown_entity_ids:
+        state: State | None = hass.states.get(entity_id)
+        assert state is not None
+        assert state.state == STATE_UNKNOWN
+        assert not {"per_day", "days", "from", "to"} & state.attributes.keys()
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_sensor_missing_yearly_trend(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that a missing yearly trend only makes its sensors unknown and keeps the monthly trend."""
+    pod_detail: dict[str, Any] = fake_api.account.pod_details[HOUSEHOLD_MPAN]
+    fake_api.register_auth_request()
+    fake_api.register_requests(
+        pod_details={
+            HOUSEHOLD_MPAN: pod_detail
+            | {"trends": [trend for trend in pod_detail["trends"] if trend["type"] != TrendType.YEARLY.value]},
+        },
+    )
+
+    await setup_integration(hass, mock_config_entry)
+
+    for entity_id in YEARLY_TREND_ENTITY_IDS:
+        yearly: State | None = hass.states.get(entity_id)
+        assert yearly is not None
+        assert yearly.state == STATE_UNKNOWN
+
+    for entity_id in MONTHLY_TREND_ENTITY_IDS:
+        monthly: State | None = hass.states.get(entity_id)
+        assert monthly is not None
+        assert monthly.state != STATE_UNKNOWN
