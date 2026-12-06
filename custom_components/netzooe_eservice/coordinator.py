@@ -34,10 +34,12 @@ from .const import CONF_FREQUENT_UPDATES
 from .const import CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
 from .const import CONF_SHOW_INACTIVE_METER_POINTS
 from .const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
+from .const import CONF_STATISTICS_COMPLETE_DAYS_ONLY
 from .const import DEFAULT_FREQUENT_UPDATES
 from .const import DEFAULT_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA
 from .const import DEFAULT_SHOW_INACTIVE_METER_POINTS
 from .const import DEFAULT_SHOW_REVOKED_ENERGY_COMMUNITIES
+from .const import DEFAULT_STATISTICS_COMPLETE_DAYS_ONLY
 from .const import DOMAIN
 from .const import ELECTRICITY_SYNTH_PROFILES
 from .const import ENERGY_COMMUNITY_DEVICE_TYPES
@@ -182,7 +184,13 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         )
 
         self._last_full_update: datetime | None = None
-        self._statistics: EnergyStatistics = EnergyStatistics(hass)
+        self._statistics: EnergyStatistics = EnergyStatistics(
+            hass,
+            complete_days_only=entry.options.get(
+                CONF_STATISTICS_COMPLETE_DAYS_ONLY,
+                DEFAULT_STATISTICS_COMPLETE_DAYS_ONLY,
+            ),
+        )
         self._logged_warnings: set[str] = set()
 
         self.frequent_updates: bool = entry.options.get(CONF_FREQUENT_UPDATES, DEFAULT_FREQUENT_UPDATES)

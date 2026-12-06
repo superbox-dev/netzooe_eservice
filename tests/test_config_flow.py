@@ -421,30 +421,30 @@ async def test_option_flow(
     assert not result_init.get("errors")
     assert result_init["data_schema"]
 
-    assert list(result_init["data_schema"].schema.keys()) == [
-        "frequent_updates",
-        "show_revoked_energy_communities",
-        "include_inactive_contract_account_data",
-        "show_inactive_meter_points",
-    ]
+    assert list(result_init["data_schema"].schema.keys()) == ["devices", "updates", "statistics"]
 
     result_create_entry: ConfigFlowResult = await hass.config_entries.options.async_configure(
         result_init["flow_id"],
         user_input={
-            "frequent_updates": False,
-            "show_revoked_energy_communities": True,
-            "include_inactive_contract_account_data": False,
-            "show_inactive_meter_points": True,
+            "devices": {
+                "show_revoked_energy_communities": True,
+                "include_inactive_contract_account_data": False,
+                "show_inactive_meter_points": True,
+            },
+            "updates": {"frequent_updates": False},
+            "statistics": {"statistics_complete_days_only": False},
         },
     )
     await hass.async_block_till_done()
 
     assert result_create_entry["type"] is FlowResultType.CREATE_ENTRY
+    # The options are stored without their sections.
     assert result_create_entry["data"] == {
-        "frequent_updates": False,
         "show_revoked_energy_communities": True,
         "include_inactive_contract_account_data": False,
         "show_inactive_meter_points": True,
+        "frequent_updates": False,
+        "statistics_complete_days_only": False,
     }
     assert mock_config_entry.state is ConfigEntryState.LOADED
 
@@ -468,10 +468,11 @@ async def test_option_flow_defaults(
 
     assert result_create_entry["type"] is FlowResultType.CREATE_ENTRY
     assert result_create_entry["data"] == {
-        "frequent_updates": False,
         "show_revoked_energy_communities": False,
         "include_inactive_contract_account_data": True,
         "show_inactive_meter_points": False,
+        "frequent_updates": False,
+        "statistics_complete_days_only": True,
     }
     assert mock_config_entry.state is ConfigEntryState.LOADED
 
@@ -497,7 +498,7 @@ async def test_option_flow_when_integration_not_loaded(
 
     result_create_entry: ConfigFlowResult = await hass.config_entries.options.async_configure(
         result_init["flow_id"],
-        user_input={"show_inactive_meter_points": True},
+        user_input={"devices": {"show_inactive_meter_points": True}},
     )
     await hass.async_block_till_done()
 

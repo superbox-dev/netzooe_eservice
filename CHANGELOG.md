@@ -21,10 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added statistics of the energy communities and of the supplier for the energy dashboard ([Issue #74][issue-74]).
 - Added the import of the statistics since the start of the profile data, independent of the options
   ([Issue #76][issue-76]).
+- Added the option `statistics_complete_days_only` to end all statistics at the last complete day.
 
 ### Changed
 
 - Rounded the numbers in the attributes to 2 decimal places.
+- Grouped the options in sections.
 
 [issue-68]: https://github.com/superbox-dev/netzooe_eservice/issues/68
 [issue-69]: https://github.com/superbox-dev/netzooe_eservice/issues/69

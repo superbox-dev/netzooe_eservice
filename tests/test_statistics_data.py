@@ -30,16 +30,18 @@ SUPPLIER_IMPORT_STATISTIC_ID: Final[str] = "netzooe_eservice:at00000000000000000
 # The last 30 days up to the last day with profile data (2026-06-27).
 WINDOW_START: Final[datetime] = datetime(2026, 5, 29, tzinfo=VIENNA)
 WINDOW_END: Final[datetime] = datetime(2026, 6, 28, tzinfo=VIENNA)
-# Days whose quarter-hour values the first full update loads for all statistics of a meter point, the newest days
-# first. The meter points have the last day from the last day profile.
-FIRST_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 26), date(2026, 6, 27)]
-# The last day, its quarter-hour values come from the last day profile of the sensors.
-LAST_DAY_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 27)]
+# Days with quarter-hour values of the portal that the first full update loads, the requests of the other days of the
+# last 30 days return no values. The meter points have the last day from the last day profile.
+EXPORT_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, day) for day in range(18, 28)]
+IMPORT_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 20), *(date(2026, 6, day) for day in range(22, 28))]
+# The export with the day before the last day without quarter-hour values.
+EXPORT_HOURLY_DAYS_WITHOUT_QUARTER_HOURS_DAY: Final[list[date]] = [
+    *(date(2026, 6, day) for day in range(18, 26)),
+    date(2026, 6, 27),
+]
 LAST_DAY_START: Final[datetime] = datetime(2026, 6, 27, tzinfo=VIENNA)
 # The quarter-hour request of the export of the day before the last day.
 NO_QUARTER_HOURS_DAY_KEY: Final[ProfileRequestKey] = ("001", "", "2026-06-26", "2026-06-26")
-# Days of the export whose quarter-hour values the second full update loads.
-SECOND_UPDATE_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 24), date(2026, 6, 25)]
 # Without data from before the current contract, the daily values of the import start with the contract on 2026-06-17.
 CONTRACT_WINDOW_KEY: Final[ProfileRequestKey] = ("002", "", "2026-06-17", "2026-06-27")
 
@@ -75,21 +77,22 @@ REVOKED_DAY_KEY: Final[ProfileRequestKey] = ("001", WSEG, "2025-09-30", "2025-09
 GENERATION: Final[str] = "ENERGY_COMMUNITY_GENERATION_PER_CONTRIBUTION_FACTOR"
 OVER_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR"
 OWN_COVERAGE: Final[str] = "ENERGY_COMMUNITY_OWN_COVERAGE"
-# Days whose quarter-hour values of the energy community are loaded when the meter points have no profile data.
-ENERGY_COMMUNITY_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, 25), date(2026, 6, 26), date(2026, 6, 27)]
+# Days with quarter-hour values of the energy communities and so of the suppliers.
+ENERGY_COMMUNITY_EXPORT_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, day) for day in range(24, 28)]
+ENERGY_COMMUNITY_IMPORT_HOURLY_DAYS: Final[list[date]] = [date(2026, 6, day) for day in range(22, 28)]
 # Last day of the statistics while the energy community share of the last day of the portal is not complete.
 LAST_COMPLETE_DAY: Final[date] = date(2026, 6, 26)
+# Last day with profile data of the meter points.
+LAST_DAY: Final[date] = date(2026, 6, 27)
 # Names of the devices of the energy community 7Energy, the names of their statistics start with them.
 SEVEN_EXPORT_DEVICE_NAME: Final[str] = (
     "Photovoltaik: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
 )
 SEVEN_IMPORT_DEVICE_NAME: Final[str] = "Haushalt: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111112)"
 # With the history and hourly statistics of the last 30 days, the first full update adds the quarter-hour values of the
-# newest days before them: each day of all statistics of a meter point together, 10 requests.
+# newest days before them, each day of all statistics of a meter point together.
 HISTORY_START: Final[datetime] = datetime(2026, 5, 27, tzinfo=VIENNA)
 HISTORY_HOURLY_DAYS: Final[list[date]] = [date(2026, 5, 27), date(2026, 5, 28)]
-# The household meter point only gets the meter point of 2026-05-27, so its supplier only gets 2026-05-28.
-HISTORY_HOURLY_SUPPLIER_IMPORT_DAYS: Final[list[date]] = [date(2026, 5, 28)]
 EXPORT_HISTORY_KEYS: Final[list[ProfileRequestKey]] = [
     ("001", "", "2026-05-27", "2026-05-27"),
     ("001", "", "2026-05-28", "2026-05-28"),

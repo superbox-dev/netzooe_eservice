@@ -217,17 +217,38 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "frequent_updates": "Frequent updates (every 15 minutes)",
-          "include_inactive_contract_account_data": "Include data from before the current contract",
-          "show_inactive_meter_points": "Show inactive meter points",
-          "show_revoked_energy_communities": "Show revoked energy communities"
-        },
-        "data_description": {
-          "frequent_updates": "When enabled, the energy community status and contribution factor are refreshed every 15 minutes. When disabled, all data is refreshed only every 3 hours.",
-          "include_inactive_contract_account_data": "When enabled, the import and export sensors count all data of the meter point, also from before the current contract, e.g. before a supplier change. When disabled, they only count the days since the start of the current contract, and energy communities that ended before it are hidden. For inactive meter points, the days of their last contract count. The statistics for the energy dashboard always have all data.",
-          "show_inactive_meter_points": "When enabled, meter points without an active contract, e.g. after moving out, are also shown.",
-          "show_revoked_energy_communities": "When enabled, energy communities with revoked participation are shown as separate devices with their own sensors, instead of only active memberships. Their consumption/production data is also added to the total import/export sensors for the meter point. The statistics for the energy dashboard always have all data."
+        "sections": {
+          "devices": {
+            "data": {
+              "include_inactive_contract_account_data": "Include data from before the current contract",
+              "show_inactive_meter_points": "Show inactive meter points",
+              "show_revoked_energy_communities": "Show revoked energy communities"
+            },
+            "data_description": {
+              "include_inactive_contract_account_data": "When enabled, the import and export sensors count all data of the meter point, also from before the current contract, e.g. before a supplier change. When disabled, they only count the days since the start of the current contract, and energy communities that ended before it are hidden. For inactive meter points, the days of their last contract count. The statistics for the energy dashboard always have all data.",
+              "show_inactive_meter_points": "When enabled, meter points without an active contract, e.g. after moving out, are also shown.",
+              "show_revoked_energy_communities": "When enabled, energy communities with revoked participation are shown as separate devices with their own sensors, instead of only active memberships. Their consumption/production data is also added to the total import/export sensors for the meter point. The statistics for the energy dashboard always have all data."
+            },
+            "name": "Devices and sensors"
+          },
+          "statistics": {
+            "data": {
+              "statistics_complete_days_only": "Only import complete days into the statistics"
+            },
+            "data_description": {
+              "statistics_complete_days_only": "When enabled, the statistics for the energy dashboard end at the last day that all meter points have complete, with the supplier and all energy communities of import and export. The newest day then usually comes a day later. When disabled, every statistic ends at its own last complete day."
+            },
+            "name": "Statistics for the energy dashboard"
+          },
+          "updates": {
+            "data": {
+              "frequent_updates": "Frequent updates (every 15 minutes)"
+            },
+            "data_description": {
+              "frequent_updates": "When enabled, the energy community status and contribution factor are refreshed every 15 minutes. When disabled, all data is refreshed only every 3 hours."
+            },
+            "name": "Updates"
+          }
         }
       }
     }

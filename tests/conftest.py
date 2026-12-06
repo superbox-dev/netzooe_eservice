@@ -15,6 +15,7 @@ from unittest.mock import patch
 import pytest
 from homeassistant.const import CONF_PASSWORD
 from homeassistant.const import CONF_USERNAME
+from netzooe_eservice_api.constants import Granularity
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.common import get_fixture_path
 from pytest_homeassistant.common import load_fixture
@@ -194,11 +195,12 @@ class FakeNetzOOEeServiceAPI:
         """Return the consumption profile of the request, or no values for an unknown request.
 
         Like the portal, the items of each requested profile type are returned, a type requested twice returns them
-        twice. Unknown requests are recorded, the `fake_api` fixture fails the test if there are any.
+        twice. Unknown requests are recorded, the `fake_api` fixture fails the test if there are any. An unknown
+        quarter-hour request of a single day for the statistics is a day without values, like the portal returns it.
         """
         key: ProfileRequestKey = profile_request_key(data)
 
-        if key not in self.profile_responses:
+        if key not in self.profile_responses and not self._is_statistics_day_request(data):
             self.unknown_profile_requests.append(key)
 
         items: list[dict[str, Any]] = self.profile_responses.get(key, [])
@@ -207,6 +209,15 @@ class FakeNetzOOEeServiceAPI:
             method,
             url=url,
             json=[item for pod in data["pods"] for item in items if item["type"] == pod["type"]],
+        )
+
+    @staticmethod
+    def _is_statistics_day_request(data: dict[str, Any], /) -> bool:
+        """Return whether a consumption profile request asks for the quarter-hour values of a single day."""
+        return all(
+            pod["bestAvailableGranularity"] == Granularity.QUARTER_OF_AN_HOUR.value
+            and pod["timerange"]["from"] == pod["timerange"]["to"]
+            for pod in data["pods"]
         )
 
 

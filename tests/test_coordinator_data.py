@@ -75,7 +75,7 @@ STATISTICS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [("001", "", "2026-05-
 # Statistics of the meter points: the quarter-hour values of the newest days, the requests are shared by all meter
 # points and energy communities.
 NEWEST_DAYS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
-    (number, "", day, day) for number in ("001", "002") for day in ("2026-06-25", "2026-06-26")
+    (number, "", f"2026-06-{day}", f"2026-06-{day}") for number in ("001", "002") for day in range(10, 27)
 ]
 # Profiles of single days of the last days: the last day profiles of the sensors and the quarter-hour values for the
 # statistics, which days depend on the date, the options and the update.
@@ -88,14 +88,17 @@ LAST_DAYS_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
 # Profiles of single days of the last days with all data: the last day profiles of the meter points and the
 # quarter-hour values of the newest days of all statistics of a meter point, the requests are shared by all of them.
 ALL_DATA_LAST_DAYS_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
-    *((number, "", day, day) for number in ("001", "002") for day in ("2026-06-25", "2026-06-26", "2026-06-27")),
+    *((number, "", f"2026-06-{day}", f"2026-06-{day}") for number in ("001", "002") for day in range(10, 28)),
     *(
-        ("001", energy_community_id, day, day)
+        ("001", energy_community_id, f"2026-06-{day}", f"2026-06-{day}")
         for energy_community_id in (SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
-        for day in ("2026-06-25", "2026-06-26")
+        for day in range(10, 27)
     ),
-    ("002", SEVEN_ENERGY, "2026-06-26", "2026-06-26"),
-    ("002", SECOND_ENERGY_COMMUNITY, "2026-06-26", "2026-06-26"),
+    *(
+        ("002", energy_community_id, f"2026-06-{day}", f"2026-06-{day}")
+        for energy_community_id in (SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
+        for day in range(11, 27)
+    ),
 ]
 # Profiles of the days before the last 30 days, only requested with the history of the statistics: the quarter-hour
 # values of the newest two days.

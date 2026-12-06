@@ -377,8 +377,7 @@ async def test_profile_requests(
                 ("001", SEVEN_ENERGY, "2026-05-01", "2026-05-31"),
                 # Statistics: the last 30 days up to yesterday and the quarter-hour values of the newest days.
                 ("001", SEVEN_ENERGY, "2026-05-29", "2026-06-27"),
-                ("001", SEVEN_ENERGY, "2026-06-25", "2026-06-25"),
-                ("001", SEVEN_ENERGY, "2026-06-26", "2026-06-26"),
+                *(("001", SEVEN_ENERGY, f"2026-06-{day}", f"2026-06-{day}") for day in range(10, 27)),
             ],
             marks=pytest.mark.freeze_time(NOW),
         ),
@@ -558,13 +557,8 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2026-06-17", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
                 *STATISTICS_PROFILE_KEYS,
-                # The statistics also have the days from before the current contract, the newest days of both meter
-                # points first.
-                *(
-                    (number, "", f"2026-06-{day}", f"2026-06-{day}")
-                    for number in ("001", "002")
-                    for day in range(22, 27)
-                ),
+                # The statistics also have the days from before the current contract. The energy communities have no
+                # daily values on this date, so the last days of the meter points wait for them.
                 ("002", "", "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 7, 5, 12, 0, tzinfo=VIENNA)),
@@ -578,11 +572,8 @@ async def test_last_month_profiles_with_cutoff_in_previous_month(
                 ("002", "", "2023-10-18", "2026-06-27"),
                 ("002", "", "2026-06-27", "2026-06-27"),
                 *STATISTICS_PROFILE_KEYS,
-                # The data ended more than 30 days ago, so the last days and the day before them are ranked by their
-                # distance to the newer days, those of the energy communities in between.
-                *NEWEST_DAYS_PROFILE_KEYS,
-                ("001", "", "2026-05-28", "2026-05-28"),
-                ("002", "", "2026-05-28", "2026-05-28"),
+                # The energy communities have no daily values on this date, so the last days of the meter points wait
+                # for them and their history waits for the last days.
                 ("002", "", "2026-05-29", "2026-06-27"),
             ],
             marks=pytest.mark.freeze_time(datetime(2026, 9, 1, 12, 0, tzinfo=VIENNA)),
@@ -650,8 +641,7 @@ async def test_meter_point_profile_request_time_ranges(
             {"moveinDate": "2026-07-01T00:00:00"},
             [
                 ("001", "", "2026-05-29", "2026-06-27"),
-                ("001", "", "2026-06-25", "2026-06-25"),
-                ("001", "", "2026-06-26", "2026-06-26"),
+                *(("001", "", f"2026-06-{day}", f"2026-06-{day}") for day in range(10, 27)),
             ],
         ),
         # Moved in within the time range with data.
@@ -662,8 +652,7 @@ async def test_meter_point_profile_request_time_ranges(
                 ("001", "", "2026-06-27", "2026-06-27"),
                 # The statistics also have the days from before the contract.
                 ("001", "", "2026-05-29", "2026-06-27"),
-                ("001", "", "2026-06-25", "2026-06-25"),
-                ("001", "", "2026-06-26", "2026-06-26"),
+                *(("001", "", f"2026-06-{day}", f"2026-06-{day}") for day in range(10, 27)),
             ],
         ),
     ],

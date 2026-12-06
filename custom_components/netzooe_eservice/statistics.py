@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+from dataclasses import replace
 from datetime import date
 from datetime import datetime
 from datetime import timedelta
@@ -236,6 +237,15 @@ class StatisticsSource:
 
 
 @dataclass(frozen=True, kw_only=True)
+class SourceWindow:
+    """Days of the last 30 days of a source whose values of the portal are complete, with the daily values."""
+
+    source: StatisticsSource
+    daily: DailyValues
+    days: list[date]
+
+
+@dataclass(frozen=True, kw_only=True)
 class SourcePlan:
     """Days of a source to write, with their values of the portal and the statistics."""
 
@@ -262,9 +272,14 @@ class StatisticHistory:
 class EnergyStatistics:
     """Imports the hourly energy of the profiles as external statistics for the energy dashboard."""
 
-    def __init__(self, hass: HomeAssistant, /) -> None:
-        """Initialize the statistics."""
+    def __init__(self, hass: HomeAssistant, /, *, complete_days_only: bool) -> None:
+        """Initialize the statistics.
+
+        With ``complete_days_only``, the last days of all statistics end at the last day that every source with
+        profile data on it has complete.
+        """
         self.hass: HomeAssistant = hass
+        self._complete_days_only: bool = complete_days_only
         # History of every statistic by its ID, read once from the recorder.
         self._histories: dict[str, StatisticHistory] = {}
 
@@ -283,7 +298,12 @@ class EnergyStatistics:
         # setup of the integration, and there is no earlier update yet.
         if get_instance(self.hass).async_recorder_ready.is_set():
             await get_instance(self.hass).async_block_till_done()
-        plans: list[SourcePlan] = [plan for source in sources if (plan := await self._async_plan(source)) is not None]
+        windows: list[SourceWindow] = [await self._async_window(source) for source in sources]
+
+        if self._complete_days_only:
+            windows = self._complete_windows(windows)
+
+        plans: list[SourcePlan] = [plan for window in windows if (plan := await self._async_plan(window)) is not None]
 
         for plan in plans:
             await self._async_load_history(plan)
@@ -311,27 +331,56 @@ class EnergyStatistics:
 
         await self._async_write_older_days(plans, written)
 
-    async def _async_plan(self, source: StatisticsSource, /) -> SourcePlan | None:
-        """Return the days of the last 30 days of a source to write, or `None` without days.
-
-        The last days are left out while a value of the portal is missing or not complete.
-        """
+    async def _async_window(self, source: StatisticsSource, /) -> SourceWindow:
+        """Return the days of the last 30 days of a source, without the last ones whose value is not complete."""
         # The portal has no values for today.
         last_day: date = min(source.days.date_to, dt_util.now().date() - timedelta(days=1))
         first_day: date = max(source.days.date_from, last_day - timedelta(days=STATISTICS_DAYS - 1))
 
         if first_day > last_day:
-            return None
+            return SourceWindow(source=source, daily=defaultdict(dict), days=[])
 
         profile_types: set[str] = {profile_type for series in source.series for profile_type in series.profile_types}
         daily: DailyValues = self._daily_values(
             await source.fetch(DateRange(first_day, last_day), granularity=Granularity.DAY),
         )
-        days: list[date] = self._complete_days(
-            DateRange(first_day, last_day).days(),
-            daily,
-            profile_types=profile_types,
+
+        return SourceWindow(
+            source=source,
+            daily=daily,
+            days=self._complete_days(DateRange(first_day, last_day).days(), daily, profile_types=profile_types),
         )
+
+    @staticmethod
+    def _complete_windows(windows: list[SourceWindow], /) -> list[SourceWindow]:
+        """Return the windows without the last days that a source with profile data on them does not have complete.
+
+        Only the last days are left out, so a source whose last days are never complete, e.g. of a revoked energy
+        community, does not hold back the newer days of the others.
+        """
+        last_days: list[tuple[DateRange, date]] = [
+            (window.source.days, window.days[-1] if window.days else date.min) for window in windows
+        ]
+        complete: list[SourceWindow] = []
+
+        for window in windows:
+            days: list[date] = window.days
+
+            while days and any(
+                source_days.date_from <= days[-1] <= source_days.date_to and last_day < days[-1]
+                for source_days, last_day in last_days
+            ):
+                days = days[:-1]
+
+            complete.append(replace(window, days=days))
+
+        return complete
+
+    async def _async_plan(self, window: SourceWindow, /) -> SourcePlan | None:
+        """Return the days of the last 30 days of a source to write, or `None` without days."""
+        source: StatisticsSource = window.source
+        daily: DailyValues = window.daily
+        days: list[date] = window.days
 
         if not days:
             return None
@@ -649,7 +698,7 @@ class EnergyStatistics:
         written: WrittenDays,
         /,
     ) -> dict[date, HourlyValues]:
-        """Return the hourly energy of the supplier on up to 30 days before its first day.
+        """Return the hourly energy of the supplier on up to `MAX_STATISTICS_REQUESTS` days before its first day.
 
         The days end after the last day whose values of the meter point or of a share are not loaded yet, also the
         last days of a share that ended before them, e.g. of a revoked energy community. A share whose history ended
@@ -657,7 +706,8 @@ class EnergyStatistics:
         or the statistics rows.
         """
         history: StatisticHistory = self._histories[supplier.statistic_id]
-        lower: date = max(date_from, history.first_day - timedelta(days=STATISTICS_DAYS))
+        # The supplier keeps up with the older days of its meter point, which grow by at most one day per request.
+        lower: date = max(date_from, history.first_day - timedelta(days=MAX_STATISTICS_REQUESTS))
         days: dict[date, HourlyValues] = {}
         day: date = history.first_day - timedelta(days=1)
 
