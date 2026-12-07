@@ -40,8 +40,16 @@ LOGIN_REDIRECT_URL: Final[str] = "https://eservice.netzooe.at/app/portal/dashboa
 
 WSEG: Final[str] = "AT00300000000RC100930000000965743"
 SEVEN_ENERGY: Final[str] = "ATCC9999DYNAMCC100087000000000002"
+SECOND_ENERGY_COMMUNITY: Final[str] = "AT00300000000RC103550000000985681"
 
 MPAN_1: Final[str] = "AT0000000000000000000000011111111"
+# Quarter-hour profiles of single days for the statistics that only the second full update requests, the requests of
+# the first update end with 2026-06-10.
+SECOND_UPDATE_STATISTICS_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
+    (number, energy_community_id, "2026-06-09", "2026-06-09")
+    for number in ("001", "002")
+    for energy_community_id in ("", SEVEN_ENERGY, SECOND_ENERGY_COMMUNITY)
+}
 # Number of meter points of the account without an active contract.
 INACTIVE_METER_POINTS: Final[int] = 2
 

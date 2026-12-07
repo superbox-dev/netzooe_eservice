@@ -40,6 +40,13 @@
         ]),
         'deviceName': '**REDACTED**',
         'deviceType': 'PHOTOVOLTAICS',
+        'lastBillingPeriod': dict({
+          'consumptionPerDay': 1.1965811965811965,
+          'from': '2025-10-01',
+          'nrOfDays': 117,
+          'to': '2026-01-25',
+          'value': 140,
+        }),
         'lastMonthPeakPower': dict({
           'additionalValue': 0.0,
           'calculatedConsumption': 0.0,
@@ -129,6 +136,8 @@
             'unit': 'KWH',
           }),
         ]),
+        'monthlyPeakPower': list([
+        ]),
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 30,
@@ -148,8 +157,10 @@
           'type': 'DAILY',
           'unit': 'KWH',
         }),
+        'permittedPower': 4.6,
         'profileDataAvailableTo': '2026-06-27',
         'scaleType': 'Gem.Erz. / Erzeugung',
+        'snapStatus': 'NONE',
         'supplier': dict({
           'id': 'AT113820',
           'name': 'OeMAG Abwicklungsstelle für Ökostrom AG',
@@ -763,6 +774,13 @@
         ]),
         'deviceName': '**REDACTED**',
         'deviceType': 'HOUSEHOLD',
+        'lastBillingPeriod': dict({
+          'consumptionPerDay': 20.512820512820515,
+          'from': '2025-10-01',
+          'nrOfDays': 117,
+          'to': '2026-01-25',
+          'value': 2400,
+        }),
         'lastMonthPeakPower': dict({
           'additionalValue': 0.0,
           'calculatedConsumption': 0.0,
@@ -884,6 +902,23 @@
             'unit': 'KWH',
           }),
         ]),
+        'monthlyPeakPower': list([
+          dict({
+            'from': '2026-02-28',
+            'peak': 3.512,
+            'to': '2026-03-30',
+          }),
+          dict({
+            'from': '2026-04-30',
+            'peak': 5.25,
+            'to': '2026-05-30',
+          }),
+          dict({
+            'from': '2026-05-31',
+            'peak': 4.137,
+            'to': '2026-06-15',
+          }),
+        ]),
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 0,
@@ -903,8 +938,10 @@
           'type': 'DAILY',
           'unit': 'KWH',
         }),
+        'permittedPower': 0.0,
         'profileDataAvailableTo': '2026-06-27',
         'scaleType': 'EEG 7ngem',
+        'snapStatus': 'ACTIVE',
         'supplier': dict({
           'id': 'AT110191',
           'name': 'EP Energie Plus GmbH',

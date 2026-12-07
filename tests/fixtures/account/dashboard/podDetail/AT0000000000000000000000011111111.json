@@ -18,7 +18,7 @@
   "generation": true,
   "branch": "STROM",
   "synthProfile": "Photovoltaik",
-  "permittedPower": 0.0,
+  "permittedPower": 4.6,
   "supplier": {
     "id": "AT113820",
     "name": "OeMAG Abwicklungsstelle für Ökostrom AG"
@@ -176,18 +176,18 @@
   ],
   "consumptions": [
     {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
+      "from": "2025-10-01",
+      "to": "2026-01-25",
+      "value": 140,
+      "nrOfDays": 117,
+      "consumptionPerDay": 1.1965811965811965
     },
     {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
+      "from": "2023-10-05",
+      "to": "2024-05-05",
+      "value": 1200,
+      "nrOfDays": 214,
+      "consumptionPerDay": 5.607476635514018
     }
   ],
   "profiles": [

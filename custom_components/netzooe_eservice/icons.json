@@ -19,10 +19,22 @@
       "import_l1": {
         "default": "mdi:transmission-tower-export"
       },
+      "last_billing_period_export": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "last_billing_period_import": {
+        "default": "mdi:transmission-tower-export"
+      },
       "last_day_export_l1": {
         "default": "mdi:transmission-tower-import"
       },
       "last_day_import_l1": {
+        "default": "mdi:transmission-tower-export"
+      },
+      "last_day_peak_export_power": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "last_day_peak_import_power": {
         "default": "mdi:transmission-tower-export"
       },
       "last_month_energy_community_export_l2": {
@@ -63,6 +75,19 @@
       },
       "monthly_trend_old": {
         "default": "mdi:transmission-tower-export"
+      },
+      "permitted_export_power": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "permitted_import_power": {
+        "default": "mdi:transmission-tower-export"
+      },
+      "snap_status": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "activation_impossible": "mdi:weather-sunny-off",
+          "hide": "mdi:weather-sunny-off"
+        }
       },
       "status": {
         "default": "mdi:account-check",

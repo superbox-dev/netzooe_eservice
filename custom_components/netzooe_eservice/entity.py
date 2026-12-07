@@ -13,12 +13,11 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN
 from .const import MANUFACTURER
 from .const import NAME
-from .const import SHORT_DEVICE_ID_PATTERN
 from .coordinator import NetzOOEeServiceConfigEntry
 from .coordinator import NetzOOEeServiceDataUpdateCoordinator
+from .util import short_device_id
 
 if TYPE_CHECKING:
-    import re
     from collections.abc import Mapping
 
 
@@ -47,13 +46,7 @@ class NetzOOEeServiceEntity(CoordinatorEntity[NetzOOEeServiceDataUpdateCoordinat
     @property
     def device_name(self) -> str:
         """Return the name of the device."""
-        return f"{self.data['deviceName']} ({self._short_device_id(self.device_identifier)})"
-
-    @staticmethod
-    def _short_device_id(device_id: str) -> str:
-        """Return the short form of a meter point or energy community ID, e.g. for device names."""
-        match: re.Match[str] | None = SHORT_DEVICE_ID_PATTERN.search(device_id)
-        return match.group(1) if match else device_id
+        return f"{self.data['deviceName']} ({short_device_id(self.device_identifier)})"
 
     @property
     def device_info(self) -> DeviceInfo:

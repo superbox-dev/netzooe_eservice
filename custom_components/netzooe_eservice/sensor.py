@@ -26,15 +26,18 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import Granularity
+from netzooe_eservice_api.constants import ProfileType
 
+from .const import ATTRIBUTE_PRECISION
 from .const import DOMAIN
-from .const import ENERGY_COMMUNITY_CONSUMPTION
-from .const import ENERGY_COMMUNITY_GENERATION
-from .const import ENERGY_COMMUNITY_OVER_COVERAGE
-from .const import ENERGY_COMMUNITY_OWN_COVERAGE
+from .const import ENERGY_COMMUNITY_PROFILE_TYPES
+from .const import QUARTER_HOURS_PER_HOUR
+from .const import SNAP_STATUS_OPTIONS
 from .const import STATUS_OPTIONS
 from .const import DeviceType
+from .const import ProfileTypes
 from .entity import NetzOOEeServiceEntity
+from .util import short_device_id
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -52,6 +55,7 @@ PARALLEL_UPDATES: Final[int] = 0
 
 
 type Direction = Literal["import", "export"]
+# Profile type whose values are added and the optional one whose values are subtracted.
 
 
 class NetzOOEeServiceSensorEntity(NetzOOEeServiceEntity, SensorEntity):
@@ -99,7 +103,7 @@ class NetzOOEeServiceEnergyCommunitySensorEntity(NetzOOEeServiceSensorEntity):
         """Return the name of the device."""
         return (
             f"{self.data['synthProfile']}: {self.data['deviceName']} "
-            f"({self._short_device_id(self.data['meterPointAdministrationNumber'])})"
+            f"({short_device_id(self.data['meterPointAdministrationNumber'])})"
         )
 
     @property
@@ -168,21 +172,32 @@ def _status(data: Mapping[str, Any]) -> str | None:
     return status if status in STATUS_OPTIONS else None
 
 
+def _snap_status(data: Mapping[str, Any]) -> str | None:
+    """Return the SNAP status of the meter point, or `None` if it is missing or unknown."""
+    status: str = (data["snapStatus"] or "").lower()
+    return status if status in SNAP_STATUS_OPTIONS else None
+
+
 def _date(value: str | None) -> date | None:
     """Return the date of an ISO date string, or `None` if it is missing."""
     return date.fromisoformat(value) if value else None
 
 
-def _sum_by_type(items: list[dict[str, Any]], target_type: str) -> float:
+def _round(value: float | None) -> float | None:
+    """Return a number of an extra state attribute rounded to `ATTRIBUTE_PRECISION` decimal places."""
+    return round(value, ATTRIBUTE_PRECISION) if value is not None else None
+
+
+def _sum_by_type(items: list[dict[str, Any]], target_type: ProfileType) -> float:
     """Return the sum of all profile values of the given type."""
     # Start with a float, the portal may return whole numbers as integers.
-    total: float = sum((item["sum"]["value"] for item in items if item["type"] == target_type), start=0.0)
+    total: float = sum((item["sum"]["value"] for item in items if item["type"] == target_type.value), start=0.0)
     return total
 
 
 def _timeline_by_type(
     items: list[dict[str, Any]],
-    target_type: str,
+    target_type: ProfileType,
     /,
     *,
     with_statistics: bool,
@@ -191,7 +206,7 @@ def _timeline_by_type(
     return [
         {"from": item["from"], "to": item["to"]} | (_profile_statistics(item) if with_statistics else {})
         for item in items
-        if item["type"] == target_type
+        if item["type"] == target_type.value
     ]
 
 
@@ -225,11 +240,11 @@ def _profile_statistics(item: Mapping[str, Any]) -> dict[str, Any]:
 
     return {
         "resolution": _resolution(item.get("granularity")),
-        "sum": item["sum"]["value"],
-        "average": (item.get("average") or {}).get("value"),
-        "maximum": maximum.get("value"),
+        "sum": _round(item["sum"]["value"]),
+        "average": _round((item.get("average") or {}).get("value")),
+        "maximum": _round(maximum.get("value")),
         "maximum_timestamp": _local_timestamp(maximum.get("dateTime")),
-        "minimum": minimum.get("value"),
+        "minimum": _round(minimum.get("value")),
         "minimum_timestamp": _local_timestamp(minimum.get("dateTime")),
     }
 
@@ -283,23 +298,38 @@ def _trend_descriptions(key: Literal["monthly", "yearly"], /) -> list[NetzOOEeSe
 
     def period(name: str, consumption: str) -> NetzOOEeServiceSensorEntityDescription:
         """Return the consumption sensor of one period of the trend."""
+
+        def value(data: Mapping[str, Any]) -> float | None:
+            """Return the energy of the period, or `None` without the trend."""
+            return data[trend][consumption]["sum"] if data[trend] else None
+
+        def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+            """Return the energy per day, the number of days and the time range of the period."""
+            if not data[trend]:
+                return {}
+
+            return {
+                "per_day": _round(data[trend][consumption]["perDay"]),
+                "days": data[trend][consumption]["days"],
+                "from": data[trend][consumption]["from"],
+                "to": data[trend][consumption]["to"],
+            }
+
         return NetzOOEeServiceSensorEntityDescription(
             device_class=SensorDeviceClass.ENERGY,
             key=f"{key}_trend_{name}",
             native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
             state_class=SensorStateClass.TOTAL,
             translation_key=f"{key}_trend_{name}",
-            value_fn=lambda data: data[trend][consumption]["sum"],
-            extra_state_attributes_fn=lambda data: {
-                "per_day": data[trend][consumption]["perDay"],
-                "days": data[trend][consumption]["days"],
-                "from": data[trend][consumption]["from"],
-                "to": data[trend][consumption]["to"],
-            },
+            value_fn=value,
+            extra_state_attributes_fn=attributes,
         )
 
-    def change(data: Mapping[str, Any]) -> float:
-        """Return the change of the new period compared to the old one in percent."""
+    def change(data: Mapping[str, Any]) -> float | None:
+        """Return the change of the new period compared to the old one in percent, or `None` without the trend."""
+        if not data[trend]:
+            return None
+
         new: float = data[trend]["consumptionNew"]["sum"]
         old: float = data[trend]["consumptionOld"]["sum"]
         return (new - old) / old * 100 if old > 0 else 0
@@ -321,8 +351,8 @@ def _energy_community_descriptions(
     direction: Direction,
     /,
     *,
-    energy_community: tuple[str, str | None],
-    supplier: tuple[str, str | None],
+    energy_community: ProfileTypes,
+    supplier: ProfileTypes,
 ) -> list[NetzOOEeServiceSensorEntityDescription]:
     """Return the energy community and supplier sensors of an energy community.
 
@@ -333,7 +363,7 @@ def _energy_community_descriptions(
     def description(
         key: str,
         profile: str,
-        types: tuple[str, str | None],
+        types: ProfileTypes,
         /,
         *,
         with_name: bool,
@@ -401,7 +431,23 @@ def _aggregated_descriptions(
 
 
 def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
-    """Return the sensor with the maximum power of the previous month of a meter point."""
+    """Return the sensor with the maximum power of the previous month of a meter point.
+
+    Only the import sensor has the peak power of every month as timeline, the portal has none for the export.
+    """
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the time of the maximum, the meter number and, for the import, the monthly timeline."""
+        timeline: dict[str, Any] = (
+            {"timeline": [month | {"peak": _round(month["peak"])} for month in data["monthlyPeakPower"]]}
+            if direction == "import"
+            else {}
+        )
+        return {
+            "timestamp": data["lastMonthPeakPower"].get("newResult", {}).get("timestamp"),
+            "meter_number": data["meterNumber"],
+        } | timeline
+
     return NetzOOEeServiceSensorEntityDescription(
         device_class=SensorDeviceClass.POWER,
         key=f"last_month_peak_{direction}_power",
@@ -409,10 +455,90 @@ def _peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEnt
         state_class=SensorStateClass.MEASUREMENT,
         translation_key=f"last_month_peak_{direction}_power",
         value_fn=lambda data: data["lastMonthPeakPower"].get("newResult", {}).get("readingValue"),
-        extra_state_attributes_fn=lambda data: {
-            "timestamp": data["lastMonthPeakPower"].get("newResult", {}).get("timestamp"),
-            "meter_number": data["meterNumber"],
-        },
+        extra_state_attributes_fn=attributes,
+    )
+
+
+def _last_billing_period_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the energy of the last billing period of a meter point."""
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the energy of the last billing period, or `None` without one."""
+        period: Mapping[str, Any] | None = data["lastBillingPeriod"]
+        return period["value"] if period else None
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the time range, the number of days and the energy per day of the last billing period."""
+        period: Mapping[str, Any] | None = data["lastBillingPeriod"]
+
+        if not period:
+            return {}
+
+        return {
+            "per_day": _round(period["consumptionPerDay"]),
+            "days": period["nrOfDays"],
+            "from": period["from"],
+            "to": period["to"],
+        }
+
+    return NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.ENERGY,
+        key=f"last_billing_period_{direction}",
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        state_class=SensorStateClass.TOTAL,
+        translation_key=f"last_billing_period_{direction}",
+        value_fn=value,
+        extra_state_attributes_fn=attributes,
+    )
+
+
+def _last_day_peak_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the peak power of the last day with profile data of a meter point."""
+
+    def maximum(data: Mapping[str, Any]) -> Mapping[str, Any] | None:
+        """Return the highest quarter-hour maximum of the last day, or `None` without quarter-hour values."""
+        maxima: list[Mapping[str, Any]] = [
+            item["maximum"]
+            for item in data["dailyL1"]
+            if item.get("granularity") == Granularity.QUARTER_OF_AN_HOUR.value and item.get("maximum")
+        ]
+        return max(maxima, key=lambda item: item["value"]) if maxima else None
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the energy of the highest quarter of an hour as average power in kW."""
+        peak: Mapping[str, Any] | None = maximum(data)
+        return peak["value"] * QUARTER_HOURS_PER_HOUR if peak else None
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the start of the highest quarter of an hour in local time."""
+        peak: Mapping[str, Any] | None = maximum(data)
+        return {"timestamp": _local_timestamp(peak.get("dateTime")) if peak else None}
+
+    return NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.POWER,
+        key=f"last_day_peak_{direction}_power",
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        translation_key=f"last_day_peak_{direction}_power",
+        value_fn=value,
+        extra_state_attributes_fn=attributes,
+    )
+
+
+def _permitted_power_description(direction: Direction, /) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the maximum permitted power of a meter point."""
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the permitted power, like the portal `0` is unknown on household meter points."""
+        power: float | None = data["permittedPower"]
+        return (power or None) if direction == "import" else power
+
+    return NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.POWER,
+        key=f"permitted_{direction}_power",
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        translation_key=f"permitted_{direction}_power",
+        value_fn=value,
     )
 
 
@@ -479,16 +605,16 @@ SENSOR_ENERGY_COMMUNITY_DEFAULT_TYPES: Final[list[NetzOOEeServiceSensorEntityDes
 SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = (
     _energy_community_descriptions(
         "import",
-        energy_community=(ENERGY_COMMUNITY_OWN_COVERAGE, None),
-        supplier=(ENERGY_COMMUNITY_CONSUMPTION, ENERGY_COMMUNITY_OWN_COVERAGE),
+        energy_community=ENERGY_COMMUNITY_PROFILE_TYPES["import"]["energy_community"],
+        supplier=ENERGY_COMMUNITY_PROFILE_TYPES["import"]["supplier"],
     )
 )
 
 SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = (
     _energy_community_descriptions(
         "export",
-        energy_community=(ENERGY_COMMUNITY_GENERATION, ENERGY_COMMUNITY_OVER_COVERAGE),
-        supplier=(ENERGY_COMMUNITY_OVER_COVERAGE, None),
+        energy_community=ENERGY_COMMUNITY_PROFILE_TYPES["export"]["energy_community"],
+        supplier=ENERGY_COMMUNITY_PROFILE_TYPES["export"]["supplier"],
     )
 )
 
@@ -496,12 +622,25 @@ SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("import"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES),
     _peak_power_description("import"),
+    _last_day_peak_power_description("import"),
+    _last_billing_period_description("import"),
+    _permitted_power_description("import"),
+    NetzOOEeServiceSensorEntityDescription(
+        device_class=SensorDeviceClass.ENUM,
+        key="snap_status",
+        options=SNAP_STATUS_OPTIONS,
+        translation_key="snap_status",
+        value_fn=_snap_status,
+    ),
 ]
 
 SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("export"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES),
     _peak_power_description("export"),
+    _last_day_peak_power_description("export"),
+    _last_billing_period_description("export"),
+    _permitted_power_description("export"),
 ]
 
 SENSOR_TYPES: Final[dict[str, list[NetzOOEeServiceSensorEntityDescription]]] = {

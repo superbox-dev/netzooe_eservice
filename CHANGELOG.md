@@ -9,6 +9,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!--start-->
 
+## [1.5.0] - 2026-12-07
+
+### Added
+
+- Added the sensor `snap_status` for household meter points ([Issue #68][issue-68]).
+- Added the sensors `permitted_import_power` and `permitted_export_power` ([Issue #69][issue-69]).
+- Added the sensors `last_day_peak_import_power` and `last_day_peak_export_power` ([Issue #70][issue-70]).
+- Added the sensors `last_billing_period_import` and `last_billing_period_export` ([Issue #71][issue-71]).
+- Added the attribute `timeline` with the peak power of every month to `last_month_peak_import_power`
+  ([Issue #72][issue-72]).
+- Added statistics of the hourly energy for the energy dashboard ([Issue #73][issue-73]).
+- Added statistics of the energy communities and of the supplier for the energy dashboard ([Issue #74][issue-74]).
+- Added the import of the statistics since the start of the profile data, independent of the options
+  ([Issue #76][issue-76]).
+- Added the option `statistics_complete_days_only` to end all statistics at the last complete day.
+
+### Changed
+
+- Rounded the numbers in the attributes to 2 decimal places.
+- Grouped the options in sections.
+
+### Fixed
+
+- Fixed the failed setup with meter points without billing periods or trends ([Issue #85][issue-85]).
+
+[issue-68]: https://github.com/superbox-dev/netzooe_eservice/issues/68
+[issue-69]: https://github.com/superbox-dev/netzooe_eservice/issues/69
+[issue-70]: https://github.com/superbox-dev/netzooe_eservice/issues/70
+[issue-71]: https://github.com/superbox-dev/netzooe_eservice/issues/71
+[issue-72]: https://github.com/superbox-dev/netzooe_eservice/issues/72
+[issue-73]: https://github.com/superbox-dev/netzooe_eservice/issues/73
+[issue-74]: https://github.com/superbox-dev/netzooe_eservice/issues/74
+[issue-76]: https://github.com/superbox-dev/netzooe_eservice/issues/76
+[issue-85]: https://github.com/superbox-dev/netzooe_eservice/issues/85
+
 ## [1.4.0] - 2026-12-03
 
 ### Changed
@@ -205,7 +240,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added English and German translations.
 - Added the data update every 3 hours.
 
-[Unreleased]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.2.1...v1.3.0

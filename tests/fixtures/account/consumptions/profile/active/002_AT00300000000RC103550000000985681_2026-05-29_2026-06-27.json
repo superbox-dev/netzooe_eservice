@@ -1,0 +1,364 @@
+[
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-05-29T00:00:00",
+    "to": "2026-06-27T23:59:59",
+    "type": "ENERGY_COMMUNITY_CONSUMPTION_PER_CONTRIBUTION_FACTOR",
+    "energyDirection": "CONSUMPTION",
+    "sum": {
+      "value": 165.0,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "AT00300000000RC103550000000985681",
+    "energyCommunityName": "EEG Oberösterreich RID-11",
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:1.9.0 G.01T",
+    "profileTypeContent": {
+      "header": "Reststrombezug vom Energielieferanten",
+      "body": "<p>Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil.</p>",
+      "bodyText": "Verbrauchsmenge des Zählpunkts unter Berücksichtigung des Teilnahmefaktors. Mit diesem Wert (in Prozent) nimmt der Zählpunkt an der Energiegemeinschaft teil."
+    },
+    "granularity": "DAY",
+    "profileValues": [
+      {
+        "datetime": "2026-05-28T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-29T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-30T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-31T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-01T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-02T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-03T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-04T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-05T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-06T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-07T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-08T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-09T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-10T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-11T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-12T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-13T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-14T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-15T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-16T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-17T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-18T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-19T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-20T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-21T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-22T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-23T22:00:00Z",
+        "value": 7.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-24T22:00:00Z",
+        "value": 4.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T22:00:00Z",
+        "value": 5.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-26T22:00:00Z",
+        "value": 6.0,
+        "status": "VALID"
+      }
+    ]
+  },
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-05-29T00:00:00",
+    "to": "2026-06-27T23:59:59",
+    "type": "ENERGY_COMMUNITY_OWN_COVERAGE",
+    "energyDirection": "CONSUMPTION",
+    "sum": {
+      "value": 41.25,
+      "unit": "KWH"
+    },
+    "energyCommunityId": "AT00300000000RC103550000000985681",
+    "energyCommunityName": "EEG Oberösterreich RID-11",
+    "granularity": "DAY",
+    "average": {
+      "value": 0.09,
+      "unit": "KWH"
+    },
+    "maximum": {
+      "value": 0.4,
+      "unit": "KWH",
+      "dateTime": "2026-05-27T22:00:00Z"
+    },
+    "minimum": {
+      "value": 0.0,
+      "unit": "KWH",
+      "dateTime": "2026-05-20T22:00:00Z"
+    },
+    "profileValues": [
+      {
+        "datetime": "2026-05-28T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-29T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-30T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-05-31T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-01T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-02T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-03T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-04T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-05T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-06T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-07T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-08T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-09T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-10T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-11T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-12T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-13T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-14T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-15T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-16T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-17T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-18T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-19T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-20T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-21T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-22T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-23T22:00:00Z",
+        "value": 1.75,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-24T22:00:00Z",
+        "value": 1.0,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-25T22:00:00Z",
+        "value": 1.25,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-26T22:00:00Z",
+        "value": 1.5,
+        "status": "VALID"
+      }
+    ],
+    "unit": "KWH",
+    "contractPower": 4.0,
+    "obisCode": "1-1:2.9.0 G.03",
+    "profileTypeContent": {
+      "header": "Restbezug vom Energielieferanten",
+      "body": "<p>Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde.</p>",
+      "bodyText": "Jener berechnete Anteil an der Erzeugungsmenge, welcher tatsächlich in Anspruch genommen wurde."
+    }
+  }
+]

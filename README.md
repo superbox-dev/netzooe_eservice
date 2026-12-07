@@ -1,9 +1,12 @@
 # Netz OÖ eService
 
+**English** · [Deutsch](README.de.md)
+
 A Home Assistant integration to read energy data from the [Netz OÖ eService portal](https://eservice.netzooe.at).
 
 > [!NOTE]
-> This is an unofficial integration. It is not affiliated with or supported by Netz Oberösterreich GmbH.
+> This is an unofficial integration. It is not affiliated with or supported by Netz Oberösterreich GmbH. For support,
+> open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choose).
 
 ![dashboard.png](assets/dashboard.png)
 
@@ -19,15 +22,27 @@ Requires an account for the Netz OÖ eService portal. See the
 
 [redirect-hacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=superbox-dev&repository=netzooe_eservice&category=integration
 
+## Features
+
+- **Meter points:** meter readings, energy of the current and previous month and year, peak power of the last day and
+  the previous month, permitted import and export power, last billing period and SNAP status
+- **Energy communities:** share, part of the supplier, contribution factor and participation status
+- **Energy dashboard:** hourly statistics of every meter point, energy community and supplier since the start
+  of the profile data ([setup](https://superbox-dev.github.io/netzooe_eservice/#set-up-the-energy-dashboard))
+- **Updates:** every 3 hours, optionally every 15 minutes
+- **Languages:** English and German
+
+![energy_dashboard.png](assets/energy_dashboard.png)
+
 ## Documentation
 
-**[Read the documentation](https://superbox-dev.github.io/netzooe_eservice/)** for options, sensors, examples and
+**[Read the documentation](https://superbox-dev.github.io/netzooe_eservice/)** for options, entities, examples and
 troubleshooting.
 
 ## Changelog
 
 The [changelog](https://superbox-dev.github.io/netzooe_eservice/changelog) lists the new features, changes and fixes of
-every release. Check it before you update the integration.
+every release. Check it before you update.
 
 ## Get involved
 

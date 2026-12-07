@@ -41,7 +41,13 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111111_export_l1': dict({
       'default': 'mdi:transmission-tower-import',
     }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_last_billing_period_export': dict({
+      'default': 'mdi:transmission-tower-import',
+    }),
     'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_export_l1': dict({
+      'default': 'mdi:transmission-tower-import',
+    }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_last_day_peak_export_power': dict({
       'default': 'mdi:transmission-tower-import',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111111_last_month_energy_community_export_l2': dict({
@@ -69,6 +75,9 @@
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111111_monthly_trend_old': dict({
       'default': 'mdi:transmission-tower-export',
+    }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111111_permitted_export_power': dict({
+      'default': 'mdi:transmission-tower-import',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111111_profile_data_available_to': None,
     'sensor.netzooe_eservice_at0000000000000000000000011111111_rc100930_contribution_factor': None,
@@ -190,7 +199,13 @@
     'sensor.netzooe_eservice_at0000000000000000000000011111112_import_l1': dict({
       'default': 'mdi:transmission-tower-export',
     }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_last_billing_period_import': dict({
+      'default': 'mdi:transmission-tower-export',
+    }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_import_l1': dict({
+      'default': 'mdi:transmission-tower-export',
+    }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_peak_import_power': dict({
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2': dict({
@@ -217,6 +232,9 @@
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_monthly_trend_old': dict({
+      'default': 'mdi:transmission-tower-export',
+    }),
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_permitted_import_power': dict({
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_profile_data_available_to': None,
@@ -283,6 +301,13 @@
       'default': 'mdi:transmission-tower-export',
     }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type': None,
+    'sensor.netzooe_eservice_at0000000000000000000000011111112_snap_status': dict({
+      'default': 'mdi:weather-sunny',
+      'state': dict({
+        'activation_impossible': 'mdi:weather-sunny-off',
+        'hide': 'mdi:weather-sunny-off',
+      }),
+    }),
     'sensor.netzooe_eservice_at0000000000000000000000011111112_supplier': None,
     'sensor.netzooe_eservice_at0000000000000000000000011111112_supplier_import_l2': dict({
       'default': 'mdi:transmission-tower-export',

@@ -13,17 +13,14 @@ The **Netz OÖ eService** integration reads the energy data of your electricity 
 
 The integration provides:
 
-- the meter readings
-- the monthly and yearly consumption trends
-- the peak power of the previous month
-- the L1 profile data of the meter point
-- the energy shared with your energy communities (Energiegemeinschaften)
+- meter readings, monthly and yearly energy, peak power and billing periods of the meter points
+- the shares of your energy communities (Energiegemeinschaften)
+- [hourly statistics](#statistics-for-the-energy-dashboard) for the energy dashboard
 
 :::note[Unofficial integration]
 
-This is an unofficial community integration. It is not affiliated with or supported by Netz Oberösterreich GmbH.
-For support, open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choose). Do not contact
-Netz Oberösterreich.
+This is an unofficial integration. It is not affiliated with or supported by Netz Oberösterreich GmbH. For support,
+open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choose).
 
 :::
 
@@ -36,6 +33,7 @@ Netz Oberösterreich.
 - Track how much energy your photovoltaics system shares with the energy community.
 - Get notified when the participation in an energy community changes, e.g. when it is revoked.
 - Check the peak power of the previous month, e.g. to plan a heat pump or a wallbox.
+- Show the hourly energy of the grid in the energy dashboard.
 
 ## Supported devices
 
@@ -84,18 +82,25 @@ Or go to **Settings** → **Devices & services**, select **+ Add integration** a
 
 ## Options
 
-Go to **Settings** → **Devices & services** → **Netz OÖ eService** and select **Configure**.
+Go to **Settings** → **Devices & services** → **Netz OÖ eService** and select **Configure**. The options are grouped
+in sections.
 
-| Option                                        | Default  | Description                                                                                                       |
-|-----------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------|
-| Frequent updates (every 15 minutes)           | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                        |
-| Show revoked energy communities               | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                |
-| Include data from before the current contract | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors |
-| Show inactive meter points                    | Disabled | Shows meter points without an active contract, e.g. after moving out                                              |
+| Section                             | Option                                        | Default  | Description                                                                                                       |
+|-------------------------------------|-----------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------|
+| Devices and sensors                 | Show revoked energy communities               | Disabled | Shows revoked energy communities as devices and includes them in the total sensors                                |
+| Devices and sensors                 | Include data from before the current contract | Enabled  | Counts the data from before the current contract, e.g. before a supplier change, in the import and export sensors |
+| Devices and sensors                 | Show inactive meter points                    | Disabled | Shows meter points without an active contract, e.g. after moving out                                              |
+| Updates                             | Frequent updates (every 15 minutes)           | Disabled | Refreshes the contribution factors and statuses of the energy communities every 15 minutes                        |
+| Statistics for the energy dashboard | Only import complete days into the statistics | Enabled  | All statistics end at the last day that all meter points, suppliers and energy communities have complete          |
 
 Without **Frequent updates**, all data is refreshed every 3 hours.
 
+**Show revoked energy communities** and **Include data from before the current contract** do not change the
+[statistics for the energy dashboard](#statistics-for-the-energy-dashboard), they always have all data.
+
 ## Supported functionality
+
+Numbers in the attributes are rounded to 2 decimal places.
 
 ### Sensors of a meter point
 
@@ -103,15 +108,52 @@ Without **Frequent updates**, all data is refreshed every 3 hours.
 |---------------------------------------------------|---------------------------------------------------------------------|
 | Meter reading                                     | Last meter reading in kWh                                           |
 | Maximum import/export power (previous month)      | Peak power of the previous month in kW                              |
+| Maximum import/export power (last day)            | Highest quarter-hour power of the last day in kW, see below         |
+| Maximum permitted import/export power             | Permitted power of the connection in kW, unknown if `0` (household) |
 | Monthly/Yearly trend (current/previous period)    | Energy of the current and previous period in kWh                    |
 | Monthly/Yearly trend                              | Change between the current and previous period in %                 |
+| Import/Export (last billing period)               | Energy of the last billing period in kWh, see below                 |
 | Supplier                                          | Supplier name, market partner ID in `id`, start in `contract_start` |
 | Type                                              | Type of the meter point, e.g. "EEG 7ngem"                           |
+| SNAP status                                       | Status of the summer low energy price (SNAP), households only       |
 | Profile data available until                      | Last day with profile data in the portal (diagnostic)               |
 | Energy community / Supplier import/export (total) | Total of all energy communities (disabled by default, see below)    |
 | Import/Export L1                                  | Energy of all profile data in kWh                                   |
 | Import/Export L1 (previous month)                 | Energy of the previous calendar month in kWh                        |
 | Import/Export L1 (last day)                       | Energy of the last day with data (usually yesterday) in kWh         |
+
+#### Maximum power of the previous month
+
+The import sensor has the attribute `timeline` with one entry per month of the meter, sorted by `from`:
+
+| Attribute    | Description                       |
+|--------------|-----------------------------------|
+| `from`, `to` | First and last day of the month   |
+| `peak`       | Highest power of the month in kW  |
+
+- Months before the current contract only count if **Include data from before the current contract** is enabled.
+- The timeline grows every month, so it is not recorded in the database.
+
+#### Last billing period
+
+- The state is the energy of the billing period with the latest end in kWh, as in the portal.
+- `from` and `to` are the first and last day, `days` the number of days and `per_day` the energy per day in kWh.
+- Periods that start before the current contract only count if **Include data from before the current contract** is
+  enabled.
+- It is unknown if the portal has no billing period.
+
+#### Maximum power of the last day
+
+- The state is the highest quarter-hour value (L1) of the last day in kWh times 4, the average power of this
+  quarter of an hour in kW.
+- `timestamp` is the start of this quarter of an hour in local time.
+- It is unknown if the portal has no quarter-hour values for the last day, e.g. without a smart meter.
+
+#### SNAP status sensor
+
+The SNAP status ("Sommer-Niedrig-Arbeitspreis", summer low energy price) has one of these states:
+`active`, `activation_possible`, `activation_in_progress`, `activation_impossible` or `hide`.
+Other values of the portal are shown as unknown.
 
 #### L1 sensors
 
@@ -201,6 +243,81 @@ L1 and L2 values are final and are used for billing. They only change in rare ca
 - The sensors "L1/L2" end 16 days ago for all energy communities, so all of them cover the same time range.
 - A monthly or yearly value in the portal has the lowest level of its days.
 
+### Statistics for the energy dashboard
+
+Every meter point has a statistic with its hourly energy (L1) for the energy dashboard:
+
+| Meter point   | Statistic ID                                   | Name                               | Energy dashboard |
+|---------------|------------------------------------------------|------------------------------------|------------------|
+| Household     | `netzooe_eservice:<meter point number>_import` | Statistic grid import - `<device>` | Grid consumption |
+| Photovoltaics | `netzooe_eservice:<meter point number>_export` | Statistic grid export - `<device>` | Return to grid   |
+
+The meter point number is in lower case, e.g. `netzooe_eservice:at0000000000000000000000000000001_import`. All names
+start with "Statistic" in the language of Home Assistant (in German "Statistik").
+
+With energy communities, the energy is split into the energy of every energy community (the energy community share
+of its sensors "L1/L2/L3") and the energy of the supplier:
+
+| Meter point   | Statistic ID                                          | Name                                           |
+|---------------|-------------------------------------------------------|------------------------------------------------|
+| Household     | `netzooe_eservice:<…>_<code>_energy_community_import` | Statistic energy community import - `<device>` |
+|               | `netzooe_eservice:<…>_supplier_import`                | Statistic supplier import - `<device>`         |
+| Photovoltaics | `netzooe_eservice:<…>_<code>_energy_community_export` | Statistic energy community export - `<device>` |
+|               | `netzooe_eservice:<…>_supplier_export`                | Statistic supplier export - `<device>`         |
+
+`<…>` is the meter point number, the code is the one in the entity IDs of the energy community, e.g. `cc100001`,
+and `<device>` is the name of the device. Every energy community has its own statistic, the meter point has one
+statistic of the supplier: its hourly energy (L1) minus the energy of all energy communities. To track the costs
+separately, add the statistics of the energy communities and of the supplier, each with its price.
+
+Revoked energy communities also have statistics if they are hidden, so the supplier never counts their energy.
+
+#### Set up the energy dashboard
+
+Go to **Settings** → **Dashboards** → **Energy** and add the statistics under **Electricity grid**. Every grid
+source has a field for the energy imported from the grid and one for the energy exported to it. Search for `netzooe`
+in these fields, the search does not find the statistics by their names.
+
+**Import (household meter point):** add one grid source with the imported energy for every statistic:
+
+| Setup                    | Imported energy                                                                                            |
+|--------------------------|------------------------------------------------------------------------------------------------------------|
+| Without energy community | "Statistic grid import - Haushalt (…)"                                                                     |
+| With energy communities  | "Statistic supplier import - Haushalt (…)" and every "Statistic energy community import - Haushalt: … (…)" |
+
+**Export (photovoltaics meter point):** add one grid source with the exported energy for every statistic:
+
+| Setup                    | Exported energy                                                                                                    |
+|--------------------------|--------------------------------------------------------------------------------------------------------------------|
+| Without energy community | "Statistic grid export - Photovoltaik (…)"                                                                         |
+| With energy communities  | "Statistic supplier export - Photovoltaik (…)" and every "Statistic energy community export - Photovoltaik: … (…)" |
+
+- With energy communities, every source gets its own price, e.g. the price of the supplier and the price of each
+  energy community. The names of the sources in the energy dashboard can be changed, e.g. to "Supplier", "BEG" and
+  "EEG".
+- Never add the statistic of a meter point together with the ones of its supplier and energy communities, its energy
+  would count twice. The supplier and all energy communities together are the energy of the meter point.
+- The statistic of a photovoltaics meter point is the energy exported to the grid, not the production of the system.
+  Add the production of the system with a sensor of the inverter under **Solar panels**.
+
+![Energy dashboard with the import and export of the supplier and an energy community](../../assets/energy_dashboard.png)
+
+#### Imported days
+
+- Only quarter-hour values are imported, as hourly values. Days with only a daily value in the portal, e.g. before a
+  smart meter, are left out.
+- The statistics go back to the start of the profile data, also from before the current contract.
+- Every full update rewrites the last 30 days and loads at most 100 single days, the newest first. The remaining
+  requests load the older days of all statistics evenly. The portal only returns quarter-hour values for a single day,
+  so every day needs its own request. With several years of data and energy communities this takes a few days.
+- The values are usually available up to yesterday. The share of an energy community is usually complete a day later.
+- With **Only import complete days into the statistics** (default), all statistics of import and export end at the
+  last day that every meter point, supplier and energy community has complete, so the energy dashboard is consistent
+  on every day. Statistics that ended before, e.g. of a revoked energy community, do not hold back the others. When
+  disabled, the statistics of an energy community and of its supplier end before the meter point while the share is
+  not complete.
+- If the portal fails, the sensors are still updated and the statistics catch up with the next full update.
+
 ## Examples
 
 The entity IDs consist of:
@@ -245,6 +362,32 @@ automation:
             is now {{ state_translated(trigger.entity_id) }}.
 ```
 
+### Daily energy of the supplier and the energy communities
+
+The [statistics](#statistics-for-the-energy-dashboard) have the energy at the right day and hour, unlike sensors whose
+history shows a value at the time of the update. This statistics graph card shows the daily import of a household
+from the supplier and from two energy communities. Replace the statistic IDs with yours, you find them under
+**Developer tools** → **Statistics** when you search for `netzooe`.
+
+```yaml
+type: statistics-graph
+title: Household import
+chart_type: bar
+period: day
+days_to_show: 30
+stat_types:
+  - change
+entities:
+  - entity: netzooe_eservice:at0000000000000000000000000000001_supplier_import
+    name: Supplier
+  - entity: netzooe_eservice:at0000000000000000000000000000001_cc100001_energy_community_import
+    name: BEG
+  - entity: netzooe_eservice:at0000000000000000000000000000001_rc100002_energy_community_import
+    name: EEG
+```
+
+Use `period: hour` and fewer `days_to_show` for the hourly energy, or `period: month` for the monthly energy.
+
 ## Data updates
 
 | Update                        | Interval         | Data                                                        |
@@ -255,6 +398,8 @@ automation:
 - The requests of an update run in parallel, at most 4 at the same time.
 - New meter points and energy communities are added after an update, without a restart.
 - Devices that the portal no longer returns are removed.
+- A full update also loads the statistics for the energy dashboard, with one request per meter point and energy
+  community and at most 100 additional requests.
 
 ## Known limitations
 

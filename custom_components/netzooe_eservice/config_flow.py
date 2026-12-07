@@ -18,6 +18,7 @@ from homeassistant.config_entries import OptionsFlowWithReload
 from homeassistant.const import CONF_PASSWORD
 from homeassistant.const import CONF_USERNAME
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.selector import BooleanSelector
@@ -29,7 +30,7 @@ from .const import DESCRIPTION_PLACEHOLDERS
 from .const import DOMAIN
 from .const import MANUFACTURER
 from .const import NAME
-from .const import OPTIONS
+from .const import OPTION_SECTIONS
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -206,14 +207,27 @@ class NetzOOEeServiceOptionsFlow(OptionsFlowWithReload):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Handle options flow."""
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            # The options are stored without their sections, like before the form had sections.
+            return self.async_create_entry(
+                data={option: value for options in user_input.values() for option, value in options.items()},
+            )
 
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
                 {
-                    vol.Optional(option, default=self.config_entry.options.get(option, default)): BooleanSelector()
-                    for option, default in OPTIONS.items()
+                    vol.Required(section_key, default={}): section(
+                        vol.Schema(
+                            {
+                                vol.Optional(
+                                    option,
+                                    default=self.config_entry.options.get(option, default),
+                                ): BooleanSelector()
+                                for option, default in options.items()
+                            },
+                        ),
+                    )
+                    for section_key, options in OPTION_SECTIONS.items()
                 },
             ),
         )

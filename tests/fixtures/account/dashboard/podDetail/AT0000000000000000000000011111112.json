@@ -129,27 +129,27 @@
             "registernumber": "000",
             "integerPlaces": 0,
             "decimalPlaces": 0,
-            "referenceNumber": "0.0.0",
+            "referenceNumber": "1.6.0",
             "status": "CLOSED",
             "caloricValue": 0.0,
             "additionalValue": 0.0,
             "oldResult": {
-              "timestamp": "2026-01-01T00:00:00",
+              "timestamp": "2026-05-31T22:00:00",
               "integerPlaces": 0,
               "decimalPlaces": 0.0,
               "reason": "00",
               "type": "N",
               "plausible": false,
-              "readingValue": 0.0
+              "readingValue": 5.25
             },
             "newResult": {
-              "timestamp": "2026-01-01T00:00:00",
+              "timestamp": "2026-06-15T22:00:00",
               "integerPlaces": 0,
               "decimalPlaces": 0.0,
               "reason": "00",
               "type": "N",
               "plausible": false,
-              "readingValue": 0.0
+              "readingValue": 4.137
             },
             "calculatedConsumption": 0.0,
             "unitForCalculatedConsumption": "kW",
@@ -162,12 +162,12 @@
             "registernumber": "000",
             "integerPlaces": 0,
             "decimalPlaces": 0,
-            "referenceNumber": "0.0.0",
+            "referenceNumber": "1.6.0",
             "status": "CLOSED",
             "caloricValue": 0.0,
             "additionalValue": 0.0,
             "oldResult": {
-              "timestamp": "2026-01-01T00:00:00",
+              "timestamp": "2026-02-28T23:00:00",
               "integerPlaces": 0,
               "decimalPlaces": 0.0,
               "reason": "00",
@@ -176,13 +176,79 @@
               "readingValue": 0.0
             },
             "newResult": {
-              "timestamp": "2026-01-01T00:00:00",
+              "timestamp": "2026-03-30T22:00:00",
               "integerPlaces": 0,
               "decimalPlaces": 0.0,
               "reason": "00",
               "type": "N",
               "plausible": false,
-              "readingValue": 0.0
+              "readingValue": 3.512
+            },
+            "calculatedConsumption": 0.0,
+            "unitForCalculatedConsumption": "kW",
+            "relevantConsumption": 0.0,
+            "monthlyPeakReading": true
+          },
+          {
+            "meternumber": "3000000",
+            "equipmentnumber": "00000000",
+            "registernumber": "000",
+            "integerPlaces": 0,
+            "decimalPlaces": 0,
+            "referenceNumber": "1.6.0",
+            "status": "CLOSED",
+            "caloricValue": 0.0,
+            "additionalValue": 0.0,
+            "oldResult": {
+              "timestamp": "2026-04-30T22:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 6.0
+            },
+            "newResult": {
+              "timestamp": "2026-05-30T22:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 5.25
+            },
+            "calculatedConsumption": 0.0,
+            "unitForCalculatedConsumption": "kW",
+            "relevantConsumption": 0.0,
+            "monthlyPeakReading": true
+          },
+          {
+            "meternumber": "2999999",
+            "equipmentnumber": "00000000",
+            "registernumber": "000",
+            "integerPlaces": 0,
+            "decimalPlaces": 0,
+            "referenceNumber": "1.6.0",
+            "status": "CLOSED",
+            "caloricValue": 0.0,
+            "additionalValue": 0.0,
+            "oldResult": {
+              "timestamp": "2026-03-31T22:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 3.512
+            },
+            "newResult": {
+              "timestamp": "2026-04-29T22:00:00",
+              "integerPlaces": 0,
+              "decimalPlaces": 0.0,
+              "reason": "00",
+              "type": "N",
+              "plausible": false,
+              "readingValue": 6.0
             },
             "calculatedConsumption": 0.0,
             "unitForCalculatedConsumption": "kW",
@@ -257,18 +323,18 @@
   ],
   "consumptions": [
     {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
+      "from": "2025-10-01",
+      "to": "2026-01-25",
+      "value": 2400,
+      "nrOfDays": 117,
+      "consumptionPerDay": 20.512820512820515
     },
     {
-      "from": "2026-01-01",
-      "to": "2026-01-01",
-      "value": 0,
-      "nrOfDays": 0,
-      "consumptionPerDay": 0.0
+      "from": "2024-09-10",
+      "to": "2025-08-31",
+      "value": 3700,
+      "nrOfDays": 356,
+      "consumptionPerDay": 10.393258426966293
     }
   ],
   "profiles": [
@@ -445,7 +511,7 @@
     ],
     "energyCommunityActive": true
   },
-  "snapStatus": "NONE",
+  "snapStatus": "ACTIVE",
   "trafficLightColor": "GREEN",
   "trafficLightReason": "NONE",
   "amisMeter": true,

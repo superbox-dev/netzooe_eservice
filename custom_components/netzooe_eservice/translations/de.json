@@ -1,4 +1,12 @@
 {
+  "common": {
+    "statistic_energy_community_export": "Statistik Energiegemeinschaft Einspeisung - {device_name}",
+    "statistic_energy_community_import": "Statistik Energiegemeinschaft Bezug - {device_name}",
+    "statistic_export": "Statistik Einspeisung - {device_name}",
+    "statistic_import": "Statistik Netzbezug - {device_name}",
+    "statistic_supplier_export": "Statistik Energielieferant Einspeisung - {device_name}",
+    "statistic_supplier_import": "Statistik Energielieferant Netzbezug - {device_name}"
+  },
   "config": {
     "abort": {
       "already_configured": "Dieses Konto ist bereits konfiguriert",
@@ -72,11 +80,23 @@
       "import_l1": {
         "name": "Bezug L1"
       },
+      "last_billing_period_export": {
+        "name": "Einspeisung (letzte Abrechnungsperiode)"
+      },
+      "last_billing_period_import": {
+        "name": "Bezug (letzte Abrechnungsperiode)"
+      },
       "last_day_export_l1": {
         "name": "Einspeisung L1 (letzter Tag)"
       },
       "last_day_import_l1": {
         "name": "Bezug L1 (letzter Tag)"
+      },
+      "last_day_peak_export_power": {
+        "name": "Maximale Einspeiseleistung (letzter Tag)"
+      },
+      "last_day_peak_import_power": {
+        "name": "Maximale Bezugsleistung (letzter Tag)"
       },
       "last_month_energy_community_export_l2": {
         "name": "Energiegemeinschaft Einspeisung L1/L2 (Vormonat, Stand: vor 16 Tagen)"
@@ -126,11 +146,27 @@
       "monthly_trend_old": {
         "name": "vorheriger 30-Tage-Trend"
       },
+      "permitted_export_power": {
+        "name": "Maximal zulässige Einspeiseleistung"
+      },
+      "permitted_import_power": {
+        "name": "Maximal zulässige Bezugsleistung"
+      },
       "profile_data_available_to": {
         "name": "Profildaten verfügbar bis"
       },
       "scale_type": {
         "name": "Typ"
+      },
+      "snap_status": {
+        "name": "SNAP-Status",
+        "state": {
+          "activation_impossible": "Aktivierung nicht möglich",
+          "activation_in_progress": "Aktivierung läuft",
+          "activation_possible": "Aktivierung möglich",
+          "active": "Aktiv",
+          "hide": "Ausgeblendet"
+        }
       },
       "status": {
         "name": "Status",
@@ -181,17 +217,38 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "frequent_updates": "Häufige Updates (alle 15 Minuten)",
-          "include_inactive_contract_account_data": "Daten vor dem aktuellen Vertrag einbeziehen",
-          "show_inactive_meter_points": "Inaktive Zählpunkte anzeigen",
-          "show_revoked_energy_communities": "Widerrufene Energiegemeinschaften anzeigen"
-        },
-        "data_description": {
-          "frequent_updates": "Wenn aktiviert, werden Status und Teilnahmefaktor der Energiegemeinschaften alle 15 Minuten aktualisiert. Wenn deaktiviert, werden alle Daten nur alle 3 Stunden aktualisiert.",
-          "include_inactive_contract_account_data": "Wenn aktiviert, zählen die Sensoren für Bezug und Einspeisung alle Daten des Zählpunkts, auch aus der Zeit vor dem aktuellen Vertrag, z. B. vor einem Lieferantenwechsel. Wenn deaktiviert, zählen sie nur die Tage seit Beginn des aktuellen Vertrags, und Energiegemeinschaften, die davor geendet haben, werden ausgeblendet. Bei inaktiven Zählpunkten zählen die Tage ihres letzten Vertrags.",
-          "show_inactive_meter_points": "Wenn aktiviert, werden auch Zählpunkte ohne aktiven Vertrag angezeigt, z. B. nach einem Auszug.",
-          "show_revoked_energy_communities": "Wenn aktiviert, werden Energiegemeinschaften mit widerrufener Teilnahme als eigene Geräte mit eigenen Sensoren angezeigt, anstatt nur aktive Mitgliedschaften. Ihre Verbrauchs-/Erzeugungsdaten werden außerdem in die Gesamt-Bezugs-/Einspeisungssensoren des Zählpunkts mit eingerechnet."
+        "sections": {
+          "devices": {
+            "data": {
+              "include_inactive_contract_account_data": "Daten vor dem aktuellen Vertrag einbeziehen",
+              "show_inactive_meter_points": "Inaktive Zählpunkte anzeigen",
+              "show_revoked_energy_communities": "Widerrufene Energiegemeinschaften anzeigen"
+            },
+            "data_description": {
+              "include_inactive_contract_account_data": "Wenn aktiviert, zählen die Sensoren für Bezug und Einspeisung alle Daten des Zählpunkts, auch aus der Zeit vor dem aktuellen Vertrag, z. B. vor einem Lieferantenwechsel. Wenn deaktiviert, zählen sie nur die Tage seit Beginn des aktuellen Vertrags, und Energiegemeinschaften, die davor geendet haben, werden ausgeblendet. Bei inaktiven Zählpunkten zählen die Tage ihres letzten Vertrags. Die Statistiken für das Energie-Dashboard haben immer alle Daten.",
+              "show_inactive_meter_points": "Wenn aktiviert, werden auch Zählpunkte ohne aktiven Vertrag angezeigt, z. B. nach einem Auszug.",
+              "show_revoked_energy_communities": "Wenn aktiviert, werden Energiegemeinschaften mit widerrufener Teilnahme als eigene Geräte mit eigenen Sensoren angezeigt, anstatt nur aktive Mitgliedschaften. Ihre Verbrauchs-/Erzeugungsdaten werden außerdem in die Gesamt-Bezugs-/Einspeisungssensoren des Zählpunkts mit eingerechnet. Die Statistiken für das Energie-Dashboard haben immer alle Daten."
+            },
+            "name": "Geräte und Sensoren"
+          },
+          "statistics": {
+            "data": {
+              "statistics_complete_days_only": "Nur vollständige Tage in die Statistiken importieren"
+            },
+            "data_description": {
+              "statistics_complete_days_only": "Wenn aktiviert, enden die Statistiken für das Energie-Dashboard am letzten Tag, den alle Zählpunkte vollständig haben, mit dem Lieferanten und allen Energiegemeinschaften von Bezug und Einspeisung. Der neueste Tag kommt dann meist einen Tag später. Wenn deaktiviert, endet jede Statistik an ihrem eigenen letzten vollständigen Tag."
+            },
+            "name": "Statistiken für das Energie-Dashboard"
+          },
+          "updates": {
+            "data": {
+              "frequent_updates": "Häufige Updates (alle 15 Minuten)"
+            },
+            "data_description": {
+              "frequent_updates": "Wenn aktiviert, werden Status und Teilnahmefaktor der Energiegemeinschaften alle 15 Minuten aktualisiert. Wenn deaktiviert, werden alle Daten nur alle 3 Stunden aktualisiert."
+            },
+            "name": "Aktualisierungen"
+          }
         }
       }
     }
