@@ -1,5 +1,7 @@
 # Netz OÖ eService
 
+**English** · [Deutsch](README.de.md)
+
 A Home Assistant integration to read energy data from the [Netz OÖ eService portal](https://eservice.netzooe.at).
 
 > [!NOTE]
