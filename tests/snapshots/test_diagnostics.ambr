@@ -257,6 +257,7 @@
         'deviceName': '**REDACTED**',
         'deviceType': 'ENERGY_COMMUNITY_EXPORT',
         'meterPointAdministrationNumber': '**REDACTED**',
+        'meterPointName': 'Photovoltaik',
         'monthlyL2': list([
           dict({
             'contractPower': 4.0,
@@ -408,7 +409,6 @@
           }),
         ]),
         'status': 'ACTIVE',
-        'synthProfile': 'Photovoltaik',
         'totalL2': list([
           dict({
             'contractPower': 4.0,
@@ -540,6 +540,7 @@
         'deviceName': '**REDACTED**',
         'deviceType': 'ENERGY_COMMUNITY_EXPORT',
         'meterPointAdministrationNumber': '**REDACTED**',
+        'meterPointName': 'Photovoltaik',
         'monthlyL2': list([
           dict({
             'contractPower': 4.0,
@@ -637,7 +638,6 @@
           }),
         ]),
         'status': 'ACTIVE',
-        'synthProfile': 'Photovoltaik',
         'totalL2': list([
           dict({
             'contractPower': 4.0,
@@ -1038,6 +1038,7 @@
         'deviceName': '**REDACTED**',
         'deviceType': 'ENERGY_COMMUNITY_IMPORT',
         'meterPointAdministrationNumber': '**REDACTED**',
+        'meterPointName': 'Haushalt',
         'monthlyL2': list([
           dict({
             'contractPower': 4.0,
@@ -1127,7 +1128,6 @@
           }),
         ]),
         'status': 'ACTIVE',
-        'synthProfile': 'Haushalt',
         'totalL2': list([
           dict({
             'contractPower': 4.0,
@@ -1223,6 +1223,7 @@
         'deviceName': '**REDACTED**',
         'deviceType': 'ENERGY_COMMUNITY_IMPORT',
         'meterPointAdministrationNumber': '**REDACTED**',
+        'meterPointName': 'Haushalt',
         'monthlyL2': list([
           dict({
             'contractPower': 4.0,
@@ -1366,7 +1367,6 @@
           }),
         ]),
         'status': 'ACTIVE',
-        'synthProfile': 'Haushalt',
         'totalL2': list([
           dict({
             'contractPower': 4.0,

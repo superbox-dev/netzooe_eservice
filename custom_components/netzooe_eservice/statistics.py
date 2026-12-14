@@ -35,7 +35,6 @@ from netzooe_eservice_api.constants import ProfileValueStatus
 from .const import DOMAIN
 from .const import ENERGY_COMMUNITY_PROFILE_TYPES
 from .const import MAX_STATISTICS_REQUESTS
-from .const import METER_POINT_DEVICE_TYPES
 from .const import STATISTICS_DAYS
 from .const import STATISTICS_DIRECTIONS
 from .const import STATISTICS_HISTORY_PAGE_DAYS
@@ -162,10 +161,9 @@ class StatisticsSource:
         With energy communities, the meter point also gets the statistic of the supplier, e.g.
         `netzooe_eservice:at00…1_supplier_import`.
         """
-        synth_profile: str = meter_point.pod["synthProfile"]
-        direction: str = STATISTICS_DIRECTIONS[METER_POINT_DEVICE_TYPES[synth_profile]]
+        direction: str = STATISTICS_DIRECTIONS[meter_point.device_type]
         statistic_id: str = f"{DOMAIN}:{slugify(meter_point.mpan)}_{direction}"
-        device_name: str = f"{synth_profile} ({short_device_id(meter_point.mpan)})"
+        device_name: str = f"{meter_point.name} ({short_device_id(meter_point.mpan)})"
 
         return cls(
             group=meter_point.mpan,
@@ -209,12 +207,11 @@ class StatisticsSource:
         The ID starts with the key of the device, e.g. `netzooe_eservice:at00…1_cc100001_energy_community_import`.
         """
         meter_point: MeterPoint = timeslices[0].meter_point
-        synth_profile: str = meter_point.pod["synthProfile"]
-        direction: str = STATISTICS_DIRECTIONS[METER_POINT_DEVICE_TYPES[synth_profile]]
+        direction: str = STATISTICS_DIRECTIONS[meter_point.device_type]
         added, subtracted = ENERGY_COMMUNITY_PROFILE_TYPES[direction]["energy_community"]
         # The same name as the device of the energy community.
         device_name: str = (
-            f"{synth_profile}: {timeslices[0].data['energyCommunityName']} ({short_device_id(meter_point.mpan)})"
+            f"{meter_point.name}: {timeslices[0].data['energyCommunityName']} ({short_device_id(meter_point.mpan)})"
         )
 
         return cls(

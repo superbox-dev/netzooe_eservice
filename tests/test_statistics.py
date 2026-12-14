@@ -293,6 +293,41 @@ async def test_statistics_first_import(
     assert metadata[statistic_id][1]["has_sum"] is True
 
 
+@pytest.mark.parametrize(
+    ("mpan", "statistic_id", "energy_community_statistic_id", "direction"),
+    [
+        (HOUSEHOLD_MPAN, IMPORT_STATISTIC_ID, SEVEN_IMPORT_STATISTIC_ID.format("energy_community_import"), "import"),
+        (MPAN_1, EXPORT_STATISTIC_ID, SEVEN_STATISTIC_ID.format("energy_community_export"), "export"),
+    ],
+    ids=["import", "export"],
+)
+async def test_statistics_measured_meter_point(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeNetzOOEeServiceAPI,
+    mpan: str,
+    statistic_id: str,
+    energy_community_statistic_id: str,
+    direction: str,
+) -> None:
+    """Test the statistics of a meter point without a synthetic load profile, named after its scale type."""
+    pod_detail: dict[str, Any] = {
+        key: value for key, value in fake_api.account.pod_details[mpan].items() if key != "synthProfile"
+    } | {"scaleType": "Lastprofilgemessen"}
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={mpan: pod_detail})
+
+    await _setup(hass, mock_config_entry)
+
+    assert await _statistics(hass, statistic_id)
+    assert await _statistics(hass, energy_community_statistic_id)
+
+    metadata: dict[str, tuple[int, StatisticMetaData]] = await get_instance(hass).async_add_executor_job(
+        lambda: get_metadata(hass, statistic_ids={statistic_id}),
+    )
+    assert metadata[statistic_id][1]["name"] == f"Statistic grid {direction} - Lastprofilgemessen ({mpan[-8:]})"
+
+
 @pytest.mark.usefixtures("mock_portal")
 async def test_statistics_next_update_loads_next_days(
     hass: HomeAssistant,

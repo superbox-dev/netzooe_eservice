@@ -85,10 +85,7 @@ DESCRIPTION_PLACEHOLDERS: Final[dict[str, str]] = {
     "name": f"{MANUFACTURER} {NAME}",
 }
 
-ELECTRICITY_SYNTH_PROFILES: Final[set[str]] = {
-    SynthProfile.HOUSEHOLD.value,
-    SynthProfile.PHOTOVOLTAICS.value,
-}
+# Device type of a meter point by its synthetic load profile.
 METER_POINT_DEVICE_TYPES: Final[dict[str, str]] = {
     SynthProfile.HOUSEHOLD.value: DeviceType.HOUSEHOLD.value,
     SynthProfile.PHOTOVOLTAICS.value: DeviceType.PHOTOVOLTAICS.value,
@@ -117,9 +114,10 @@ ENERGY_COMMUNITY_PROFILE_TYPES: Final[dict[str, dict[str, ProfileTypes]]] = {
         "supplier": (ProfileType.ENERGY_COMMUNITY_OVER_COVERAGE_PER_CONTRIBUTION_FACTOR, None),
     },
 }
+# Device type of an energy community by the device type of its meter point.
 ENERGY_COMMUNITY_DEVICE_TYPES: Final[dict[str, str]] = {
-    SynthProfile.HOUSEHOLD.value: DeviceType.ENERGY_COMMUNITY_IMPORT.value,
-    SynthProfile.PHOTOVOLTAICS.value: DeviceType.ENERGY_COMMUNITY_EXPORT.value,
+    DeviceType.HOUSEHOLD.value: DeviceType.ENERGY_COMMUNITY_IMPORT.value,
+    DeviceType.PHOTOVOLTAICS.value: DeviceType.ENERGY_COMMUNITY_EXPORT.value,
 }
 METER_READING_REFERENCE_NUMBERS: Final[set[str]] = {"1.8.1", "2.8.1"}
 PEAK_POWER_REFERENCE_NUMBERS: Final[set[str]] = {"1.6.0", "2.6.0"}

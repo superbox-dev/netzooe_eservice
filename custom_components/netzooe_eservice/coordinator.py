@@ -41,7 +41,6 @@ from .const import DEFAULT_SHOW_INACTIVE_METER_POINTS
 from .const import DEFAULT_SHOW_REVOKED_ENERGY_COMMUNITIES
 from .const import DEFAULT_STATISTICS_COMPLETE_DAYS_ONLY
 from .const import DOMAIN
-from .const import ELECTRICITY_SYNTH_PROFILES
 from .const import ENERGY_COMMUNITY_DEVICE_TYPES
 from .const import ENERGY_COMMUNITY_ID_SERVICE_PROVIDER
 from .const import METER_POINT_DEVICE_TYPES
@@ -50,6 +49,7 @@ from .const import PEAK_POWER_REFERENCE_NUMBERS
 from .const import PROFILE_DATA_DELAY
 from .const import SCAN_INTERVAL
 from .const import SCAN_INTERVAL_FULL
+from .const import DeviceType
 from .statistics import EnergyStatistics
 from .statistics import StatisticsSource
 from .util import DateRange
@@ -94,6 +94,7 @@ class MeterPoint:
 
     pod: dict[str, Any]
     contract: dict[str, Any]
+    device_type: str
     # Days of the meter point that are used, limited to the contract without the data of inactive contract accounts.
     usable: DateRange
 
@@ -108,6 +109,12 @@ class MeterPoint:
         """Return the meter point administration number."""
         mpan: str = self.pod["meterPointAdministrationNumber"]
         return mpan
+
+    @property
+    def name(self) -> str:
+        """Return the name, measured meter points have no synthetic load profile and use their scale type."""
+        name: str = self.pod.get("synthProfile") or self.pod["scaleType"]
+        return name
 
     @property
     def available(self) -> DateRange | None:
@@ -412,13 +419,11 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         """Fetch the details of all electricity meter points."""
         dashboard: dict[str, Any] = await self.api.dashboard()
 
-        pods: list[dict[str, Any]] = await async_gather_limited(
+        return await async_gather_limited(
             partial(self.api.dashboard_pod_detail, pod["pod"])
             for pod in dashboard["podList"]
             if pod["branch"] == Branch.ELECTRICITY.value
         )
-
-        return [pod for pod in pods if pod["synthProfile"] in ELECTRICITY_SYNTH_PROFILES]
 
     def _get_meter_point(self, pod: dict[str, Any], /) -> MeterPoint | None:
         """Return the meter point with its contract, or `None` if it is not shown.
@@ -426,6 +431,11 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         The portal only lists the current contract of a meter point, or the last one of an inactive meter point.
         Without the data of inactive contract accounts, only the days of this contract are used.
         """
+        device_type: str | None = self._get_device_type(pod)
+
+        if device_type is None:
+            return None
+
         warning_key: str = f"inactive_meter_point_{pod['meterPointAdministrationNumber']}"
 
         if pod["active"]:
@@ -440,12 +450,34 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         return MeterPoint(
             pod=pod,
             contract=contract,
+            device_type=device_type,
             usable=(
                 DateRange(date.min, date.max)
                 if self.include_inactive_contract_account_data
                 else DateRange(self._date(contract["moveinDate"]), self._date(contract["moveoutDate"]))
             ),
         )
+
+    def _get_device_type(self, pod: dict[str, Any], /) -> str | None:
+        """Return the device type of a meter point, or `None` if it is not supported.
+
+        Measured meter points have no synthetic load profile, their direction is the one of the portal.
+        """
+        synth_profile: str | None = pod.get("synthProfile")
+
+        if synth_profile:
+            return METER_POINT_DEVICE_TYPES.get(synth_profile)
+
+        warning_key: str = f"unknown_direction_{pod['meterPointAdministrationNumber']}"
+        generation: bool | None = pod.get("generation")
+
+        if generation is None:
+            # The meter point number is customer data, so it is not logged.
+            self._warn_once(warning_key, "Skipping a meter point without a load profile and an energy direction")
+            return None
+
+        self._warning_resolved(warning_key)
+        return DeviceType.PHOTOVOLTAICS.value if generation else DeviceType.HOUSEHOLD.value
 
     @staticmethod
     def _date(value: str, /) -> date:
@@ -483,7 +515,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         """
         pod: dict[str, Any] = meter_point.pod
         meter_number: str = pod["actualMeter"]
-        last_readings: list[dict[str, Any]] = meter_point.contract["lastReadingsResult"].get("values", [])
+        last_readings: list[dict[str, Any]] = meter_point.contract.get("lastReadingsResult", {}).get("values", [])
         # Some meter points have no billing periods or not every trend.
         trends: dict[str, dict[str, Any]] = {trend["type"]: trend for trend in pod.get("trends") or []}
         available_time_range: dict[str, str] | None = pod.get("availableTimeRange")
@@ -500,8 +532,8 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             )
 
         device_data: dict[str, Any] = {
-            "deviceName": pod["synthProfile"],
-            "deviceType": METER_POINT_DEVICE_TYPES[pod["synthProfile"]],
+            "deviceName": meter_point.name,
+            "deviceType": meter_point.device_type,
             "scaleType": pod["scaleType"],
             "snapStatus": pod.get("snapStatus"),
             "permittedPower": pod.get("permittedPower"),
@@ -672,15 +704,14 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         timeslice: dict[str, Any],
     ) -> None:
         """Add the device data of the energy community of a timeslice, once for all its timeslices."""
-        synth_profile: str = meter_point.pod["synthProfile"]
         data.setdefault(
             device_key,
             {
-                "synthProfile": synth_profile,
+                "meterPointName": meter_point.name,
                 "meterPointAdministrationNumber": meter_point.mpan,
                 "deviceId": timeslice["energyCommunityId"],
                 "deviceName": timeslice["energyCommunityName"],
-                "deviceType": ENERGY_COMMUNITY_DEVICE_TYPES[synth_profile],
+                "deviceType": ENERGY_COMMUNITY_DEVICE_TYPES[meter_point.device_type],
                 "totalL2": [],
                 "monthlyL2": [],
                 "totalL3": [],

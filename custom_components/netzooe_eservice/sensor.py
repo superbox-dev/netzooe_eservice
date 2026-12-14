@@ -102,7 +102,7 @@ class NetzOOEeServiceEnergyCommunitySensorEntity(NetzOOEeServiceSensorEntity):
     def device_name(self) -> str:
         """Return the name of the device."""
         return (
-            f"{self.data['synthProfile']}: {self.data['deviceName']} "
+            f"{self.data['meterPointName']}: {self.data['deviceName']} "
             f"({short_device_id(self.data['meterPointAdministrationNumber'])})"
         )
 

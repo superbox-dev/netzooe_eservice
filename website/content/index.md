@@ -43,6 +43,9 @@ open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choo
 | Photovoltaics    | Meter point that exports energy to the grid (Photovoltaik)          |
 | Energy community | One device per energy community, linked to the meter point's device |
 
+Measured meter points without a load profile are household or photovoltaics devices depending on their energy
+direction. They are named after their type.
+
 ## Prerequisites
 
 - Home Assistant 2026.9.4 or newer.
