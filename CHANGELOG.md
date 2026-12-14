@@ -7,11 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added the portal data of all electricity meter points to the diagnostics ([Issue #96][issue-96]).
+
 ### Fixed
 
 - Fixed the failed update with measured meter points without a load profile ([Issue #95][issue-95]).
 
 [issue-95]: https://github.com/superbox-dev/netzooe_eservice/issues/95
+[issue-96]: https://github.com/superbox-dev/netzooe_eservice/issues/96
 
 <!--start-->
 

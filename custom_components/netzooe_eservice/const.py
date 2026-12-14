@@ -142,6 +142,19 @@ TO_REDACT: Final[set[str]] = {
     "unique_id",
 }
 
+# Fields of a meter point of the portal whose values are in the diagnostics. The other fields can contain customer data,
+# so only their names are included.
+DIAGNOSTICS_METER_POINT_FIELDS: Final[tuple[str, ...]] = (
+    "active",
+    "availableProfileTypes",
+    "availableTimeRange",
+    "description",
+    "generation",
+    "loadProfileActive",
+    "scaleType",
+    "synthProfile",
+)
+
 # Matches IDs like "AT0031000000000000000000000012345" and captures the number without leading zeros, e.g. "12345".
 SHORT_DEVICE_ID_PATTERN: Final[re.Pattern[str]] = re.compile(r"^[A-Z]{2}\d{4}0*([1-9][0-9]*)$")
 

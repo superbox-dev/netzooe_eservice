@@ -190,6 +190,8 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             session=session,
         )
 
+        # Details of all electricity meter points of the last full update, also of skipped ones, for the diagnostics.
+        self.pods: list[dict[str, Any]] = []
         self._last_full_update: datetime | None = None
         self._statistics: EnergyStatistics = EnergyStatistics(
             hass,
@@ -266,7 +268,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
     async def _async_fetch_all_data(self, periods: ProfilePeriods, /) -> dict[str, Any]:
         """Fetch the data of all meter points and their energy communities."""
         consents_map: ConsentsMap = await self._async_fetch_consents_map()
-        pods: list[dict[str, Any]] = await self._async_fetch_pods()
+        self.pods = await self._async_fetch_pods()
 
         data: dict[str, Any] = {}
         energy_community_requests: list[EnergyCommunityProfileRequest] = []
@@ -275,7 +277,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         # Timeslices with profile data of every energy community, also of hidden ones, for the statistics.
         energy_community_timeslices: dict[str, list[Timeslice]] = {}
 
-        for pod in pods:
+        for pod in self.pods:
             meter_point: MeterPoint | None = self._get_meter_point(pod)
 
             if meter_point is None:

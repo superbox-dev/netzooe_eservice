@@ -431,7 +431,8 @@ If the problem persists:
 3. Open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choose) with the log and the
    [diagnostics][diagnostics] of the integration.
 
-Credentials and customer numbers are removed from the diagnostics.
+Credentials and customer numbers are removed from the diagnostics. They also contain the type and energy direction of
+every electricity meter point in the portal, including meter points without a device.
 
 [debug-logs]: https://www.home-assistant.io/docs/configuration/troubleshooting/#debug-logs-and-diagnostics
 [diagnostics]: https://www.home-assistant.io/docs/configuration/troubleshooting/#download-diagnostics
