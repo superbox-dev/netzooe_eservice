@@ -1513,7 +1513,6 @@
             ]),
           }),
         ]),
-        'description': 'Photovoltaik',
         'fields': list([
           'active',
           'actualMeter',
@@ -1591,7 +1590,6 @@
             ]),
           }),
         ]),
-        'description': 'Haushalt',
         'fields': list([
           'active',
           'actualMeter',
@@ -1669,7 +1667,6 @@
             ]),
           }),
         ]),
-        'description': 'Haushalt',
         'fields': list([
           'active',
           'actualMeter',
@@ -1746,7 +1743,6 @@
             ]),
           }),
         ]),
-        'description': 'Photovoltaik',
         'fields': list([
           'active',
           'actualMeter',

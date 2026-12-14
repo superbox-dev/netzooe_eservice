@@ -5,12 +5,14 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from typing import Any
 from typing import Final
 
 import pytest
 from pytest_homeassistant.components.diagnostics import get_diagnostics_for_config_entry
 from syrupy.filters import props
 
+from tests import measured_pod_detail
 from tests import setup_integration
 from tests.const import MPAN_1
 from tests.const import NOW
@@ -42,29 +44,24 @@ async def test_diagnostics(
     assert diagnostics == snapshot(exclude=props("created_at", "modified_at", "entry_id"))
 
 
-async def test_diagnostics_skipped_meter_point(
+async def test_diagnostics_measured_meter_point(
     hass: HomeAssistant,
     hass_client: ClientSessionGenerator,
     mock_config_entry: MockConfigEntry,
     fake_api: FakeNetzOOEeServiceAPI,
 ) -> None:
-    """Test that a skipped meter point with missing fields is in the diagnostics, without customer data."""
-    fake_api.allow_unknown_profile_requests = True
-    fake_api.register_auth_request()
-    fake_api.register_requests(
-        pod_details={
-            MPAN_1: {
-                "meterPointAdministrationNumber": MPAN_1,
-                "address": {"street": "Musterstraße"},
-                "synthProfile": "Gewerbe",
-                "contracts": [
-                    {"contractNumber": "500000001"},
-                    {"contractNumber": "500000002", "lastReadingsResult": None},
-                    {"lastReadingsResult": {"values": [{"meternumber": "3000000", "referenceNumber": "1.8.0"}]}},
-                ],
-            },
+    """Test the diagnostics of a measured meter point, without the name of the company in its description."""
+    account_pod_detail: dict[str, Any] = fake_api.account.pod_details[MPAN_1]
+    pod_detail: dict[str, Any] = measured_pod_detail(
+        account_pod_detail,
+        {
+            "scaleType": "Rücklieferung Lastprofilgemessen SpE7",
+            "description": "RL_PV/Ü Musterfirma",
+            "contracts": [account_pod_detail["contracts"][0] | {"lastReadingsResult": {"newReadingPossible": False}}],
         },
     )
+    fake_api.register_auth_request()
+    fake_api.register_requests(pod_details={MPAN_1: pod_detail})
     await setup_integration(hass, mock_config_entry)
 
     diagnostics: JsonObjectType = await get_diagnostics_for_config_entry(hass, hass_client, mock_config_entry)
@@ -73,11 +70,12 @@ async def test_diagnostics_skipped_meter_point(
     assert isinstance(meter_points, list)
     # The exact comparison also checks that no other values of the portal are included.
     assert meter_points[0] == {
-        "synthProfile": "Gewerbe",
-        "fields": ["address", "contracts", "meterPointAdministrationNumber", "synthProfile"],
-        "contracts": [
-            {"fields": ["contractNumber"], "referenceNumbers": []},
-            {"fields": ["contractNumber", "lastReadingsResult"], "referenceNumbers": []},
-            {"fields": ["lastReadingsResult"], "referenceNumbers": ["1.8.0"]},
-        ],
+        "active": True,
+        "availableProfileTypes": ["ACTIVE_CURRENT"],
+        "availableTimeRange": {"from": "2023-10-18", "to": "2026-06-27"},
+        "generation": True,
+        "loadProfileActive": False,
+        "scaleType": "Rücklieferung Lastprofilgemessen SpE7",
+        "fields": sorted(pod_detail),
+        "contracts": [{"fields": sorted(pod_detail["contracts"][0]), "referenceNumbers": []}],
     }

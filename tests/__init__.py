@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from typing import Any
 
 from homeassistant.helpers.translation import async_get_translations
 from pytest_homeassistant.common import async_fire_time_changed
@@ -52,3 +53,8 @@ async def init_translations(
     )
 
     return translations
+
+
+def measured_pod_detail(pod_detail: dict[str, Any], changes: dict[str, Any], /) -> dict[str, Any]:
+    """Return a copy of the meter point details without a synthetic load profile and with the given changes."""
+    return {key: value for key, value in pod_detail.items() if key != "synthProfile"} | changes

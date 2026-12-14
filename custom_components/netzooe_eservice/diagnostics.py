@@ -20,21 +20,17 @@ if TYPE_CHECKING:
 
 
 def _meter_point(pod: dict[str, Any], /) -> dict[str, Any]:
-    """Return the listed values of a meter point of the portal and the names of all its fields.
-
-    Skipped meter points are not processed by the coordinator, so every field can be missing.
-    """
+    """Return the listed values of a meter point of the portal and the names of all its fields."""
     return {field: pod[field] for field in DIAGNOSTICS_METER_POINT_FIELDS if field in pod} | {
         "fields": sorted(pod),
         "contracts": [
             {
                 "fields": sorted(contract),
                 "referenceNumbers": [
-                    reading.get("referenceNumber")
-                    for reading in (contract.get("lastReadingsResult") or {}).get("values") or []
+                    reading["referenceNumber"] for reading in contract.get("lastReadingsResult", {}).get("values", [])
                 ],
             }
-            for contract in pod.get("contracts") or []
+            for contract in pod["contracts"]
         ],
     }
 

@@ -143,12 +143,11 @@ TO_REDACT: Final[set[str]] = {
 }
 
 # Fields of a meter point of the portal whose values are in the diagnostics. The other fields can contain customer data,
-# so only their names are included.
+# e.g. `description` the name of a company, so only their names are included.
 DIAGNOSTICS_METER_POINT_FIELDS: Final[tuple[str, ...]] = (
     "active",
     "availableProfileTypes",
     "availableTimeRange",
-    "description",
     "generation",
     "loadProfileActive",
     "scaleType",
