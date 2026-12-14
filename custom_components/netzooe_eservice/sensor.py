@@ -618,7 +618,7 @@ SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDesc
     )
 )
 
-SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
+SENSOR_METER_POINT_IMPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("import"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES),
     _peak_power_description("import"),
@@ -634,7 +634,7 @@ SENSOR_HOUSEHOLD_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     ),
 ]
 
-SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
+SENSOR_METER_POINT_EXPORT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
     *_meter_point_profile_descriptions("export"),
     *_aggregated_descriptions(SENSOR_ENERGY_COMMUNITY_EXPORT_TYPES),
     _peak_power_description("export"),
@@ -644,8 +644,8 @@ SENSOR_PHOTOVOLTAICS_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] 
 ]
 
 SENSOR_TYPES: Final[dict[str, list[NetzOOEeServiceSensorEntityDescription]]] = {
-    DeviceType.HOUSEHOLD.value: SENSOR_DEFAULT_TYPES + SENSOR_HOUSEHOLD_TYPES,
-    DeviceType.PHOTOVOLTAICS.value: SENSOR_DEFAULT_TYPES + SENSOR_PHOTOVOLTAICS_TYPES,
+    DeviceType.METER_POINT_IMPORT.value: SENSOR_DEFAULT_TYPES + SENSOR_METER_POINT_IMPORT_TYPES,
+    DeviceType.METER_POINT_EXPORT.value: SENSOR_DEFAULT_TYPES + SENSOR_METER_POINT_EXPORT_TYPES,
     DeviceType.ENERGY_COMMUNITY_IMPORT.value: SENSOR_ENERGY_COMMUNITY_DEFAULT_TYPES
     + SENSOR_ENERGY_COMMUNITY_IMPORT_TYPES,
     DeviceType.ENERGY_COMMUNITY_EXPORT.value: SENSOR_ENERGY_COMMUNITY_DEFAULT_TYPES

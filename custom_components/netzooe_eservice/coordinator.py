@@ -43,7 +43,6 @@ from .const import DEFAULT_STATISTICS_COMPLETE_DAYS_ONLY
 from .const import DOMAIN
 from .const import ENERGY_COMMUNITY_DEVICE_TYPES
 from .const import ENERGY_COMMUNITY_ID_SERVICE_PROVIDER
-from .const import METER_POINT_DEVICE_TYPES
 from .const import METER_READING_REFERENCE_NUMBERS
 from .const import PEAK_POWER_REFERENCE_NUMBERS
 from .const import PROFILE_DATA_DELAY
@@ -433,11 +432,6 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         The portal only lists the current contract of a meter point, or the last one of an inactive meter point.
         Without the data of inactive contract accounts, only the days of this contract are used.
         """
-        device_type: str | None = self._get_device_type(pod)
-
-        if device_type is None:
-            return None
-
         warning_key: str = f"inactive_meter_point_{pod['meterPointAdministrationNumber']}"
 
         if pod["active"]:
@@ -452,34 +446,15 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         return MeterPoint(
             pod=pod,
             contract=contract,
-            device_type=device_type,
+            device_type=(
+                DeviceType.METER_POINT_EXPORT.value if pod["generation"] else DeviceType.METER_POINT_IMPORT.value
+            ),
             usable=(
                 DateRange(date.min, date.max)
                 if self.include_inactive_contract_account_data
                 else DateRange(self._date(contract["moveinDate"]), self._date(contract["moveoutDate"]))
             ),
         )
-
-    def _get_device_type(self, pod: dict[str, Any], /) -> str | None:
-        """Return the device type of a meter point, or `None` if it is not supported.
-
-        Measured meter points have no synthetic load profile, their direction is the one of the portal.
-        """
-        synth_profile: str | None = pod.get("synthProfile")
-
-        if synth_profile:
-            return METER_POINT_DEVICE_TYPES.get(synth_profile)
-
-        warning_key: str = f"unknown_direction_{pod['meterPointAdministrationNumber']}"
-        generation: bool | None = pod.get("generation")
-
-        if generation is None:
-            # The meter point number is customer data, so it is not logged.
-            self._warn_once(warning_key, "Skipping a meter point without a load profile and an energy direction")
-            return None
-
-        self._warning_resolved(warning_key)
-        return DeviceType.PHOTOVOLTAICS.value if generation else DeviceType.HOUSEHOLD.value
 
     @staticmethod
     def _date(value: str, /) -> date:

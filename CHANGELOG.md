@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the failed update with measured meter points without a load profile ([Issue #95][issue-95]).
+- Fixed the missing meter points with other load profiles ([Issue #95][issue-95]).
 
 [issue-95]: https://github.com/superbox-dev/netzooe_eservice/issues/95
 [issue-96]: https://github.com/superbox-dev/netzooe_eservice/issues/96

@@ -38,6 +38,7 @@ from custom_components.netzooe_eservice.const import CONF_INCLUDE_INACTIVE_CONTR
 from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_COMMUNITIES
 from custom_components.netzooe_eservice.const import CONF_STATISTICS_COMPLETE_DAYS_ONLY
 from custom_components.netzooe_eservice.const import DOMAIN
+from tests import measured_pod_detail
 from tests import next_update
 from tests import setup_integration
 from tests.conftest import profile_request_key
@@ -311,9 +312,10 @@ async def test_statistics_measured_meter_point(
     direction: str,
 ) -> None:
     """Test the statistics of a meter point without a synthetic load profile, named after its scale type."""
-    pod_detail: dict[str, Any] = {
-        key: value for key, value in fake_api.account.pod_details[mpan].items() if key != "synthProfile"
-    } | {"scaleType": "Lastprofilgemessen"}
+    pod_detail: dict[str, Any] = measured_pod_detail(
+        fake_api.account.pod_details[mpan],
+        {"scaleType": "Lastprofilgemessen"},
+    )
     fake_api.register_auth_request()
     fake_api.register_requests(pod_details={mpan: pod_detail})
 

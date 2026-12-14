@@ -31,6 +31,7 @@ from custom_components.netzooe_eservice.const import CONF_SHOW_REVOKED_ENERGY_CO
 from custom_components.netzooe_eservice.const import DOMAIN
 from custom_components.netzooe_eservice.const import SCAN_INTERVAL
 from custom_components.netzooe_eservice.const import SCAN_INTERVAL_FULL
+from tests import measured_pod_detail
 from tests import next_update
 from tests import setup_integration
 from tests.conftest import profile_request_keys
@@ -117,11 +118,6 @@ def _pod_detail_with_contract(pod_detail: dict[str, Any], changes: dict[str, Any
     changed: dict[str, Any] = deepcopy(pod_detail)
     changed["contracts"][0].update(changes)
     return changed
-
-
-def _measured_pod_detail(pod_detail: dict[str, Any], changes: dict[str, Any], /) -> dict[str, Any]:
-    """Return a copy of the meter point details without a synthetic load profile and with the given changes."""
-    return {key: value for key, value in pod_detail.items() if key != "synthProfile"} | changes
 
 
 def _register_consents_update(
@@ -705,27 +701,6 @@ async def test_meter_point_without_profile_data(
     assert _state(hass, PROFILE_DATA_AVAILABLE_TO_ENTITY_ID) == STATE_UNKNOWN
 
 
-@pytest.mark.usefixtures("entity_registry_enabled_by_default")
-async def test_meter_point_with_other_synth_profile_skipped(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    fake_api: FakeNetzOOEeServiceAPI,
-) -> None:
-    """Test that a meter point that is neither a household nor a photovoltaic system is skipped."""
-    fake_api.allow_unknown_profile_requests = True
-    fake_api.register_auth_request()
-    fake_api.register_requests(
-        pod_details={
-            HOUSEHOLD_METER_POINT: fake_api.account.pod_details[HOUSEHOLD_METER_POINT] | {"synthProfile": "Gewerbe"},
-        },
-    )
-
-    await setup_integration(hass, mock_config_entry)
-
-    assert hass.states.get(SUPPLIER_ENTITY_ID) is None
-    assert hass.states.get(TOTAL_EXPORT_ENTITY_ID) is not None
-
-
 @pytest.mark.parametrize(
     ("mpan", "changes", "direction", "expected_name"),
     [
@@ -764,7 +739,7 @@ async def test_measured_meter_point(
     """Test that a meter point without a synthetic load profile uses the energy direction and the scale type."""
     fake_api.register_auth_request()
     fake_api.register_requests(
-        pod_details={mpan: _measured_pod_detail(fake_api.account.pod_details[mpan], changes)},
+        pod_details={mpan: measured_pod_detail(fake_api.account.pod_details[mpan], changes)},
     )
 
     await setup_integration(hass, mock_config_entry)
@@ -781,50 +756,25 @@ async def test_measured_meter_point(
     assert hass.states.get(TOTAL_EXPORT_ENTITY_ID) is not None
 
 
-@pytest.mark.usefixtures("entity_registry_enabled_by_default")
-async def test_measured_meter_point_without_direction_skipped(
-    hass: HomeAssistant,
-    mock_config_entry: MockConfigEntry,
-    fake_api: FakeNetzOOEeServiceAPI,
-    freezer: FrozenDateTimeFactory,
-    caplog: pytest.LogCaptureFixture,
-) -> None:
-    """Test that only a meter point without a load profile and a direction is skipped, with a single warning."""
-    fake_api.allow_unknown_profile_requests = True
-    fake_api.register_auth_request()
-    fake_api.register_requests(
-        pod_details={
-            HOUSEHOLD_METER_POINT: _measured_pod_detail(
-                fake_api.account.pod_details[HOUSEHOLD_METER_POINT],
-                {"generation": None},
-            ),
-        },
-    )
-
-    await setup_integration(hass, mock_config_entry)
-    await next_update(hass, freezer)
-
-    assert hass.states.get(SUPPLIER_ENTITY_ID) is None
-    assert hass.states.get(TOTAL_EXPORT_ENTITY_ID) is not None
-    assert caplog.text.count("Skipping a meter point without a load profile and an energy direction") == 1
-    assert HOUSEHOLD_METER_POINT not in "".join(
-        record.getMessage()
-        for record in caplog.records
-        if record.name.startswith("custom_components.netzooe_eservice") and record.levelno >= logging.WARNING
-    )
-
-
+@pytest.mark.parametrize(
+    "changes",
+    [{}, {"lastReadingsResult": {"newReadingPossible": False}}],
+    ids=["missing", "without_values"],
+)
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
 async def test_meter_point_without_last_readings(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     fake_api: FakeNetzOOEeServiceAPI,
+    changes: dict[str, Any],
 ) -> None:
     """Test that the meter reading of a contract without last readings is unknown."""
-    pod_detail: dict[str, Any] = deepcopy(fake_api.account.pod_details[MPAN_1])
-    del pod_detail["contracts"][0]["lastReadingsResult"]
+    pod_detail: dict[str, Any] = fake_api.account.pod_details[MPAN_1]
+    contract: dict[str, Any] = {
+        key: value for key, value in pod_detail["contracts"][0].items() if key != "lastReadingsResult"
+    }
     fake_api.register_auth_request()
-    fake_api.register_requests(pod_details={MPAN_1: pod_detail})
+    fake_api.register_requests(pod_details={MPAN_1: pod_detail | {"contracts": [contract | changes]}})
 
     await setup_integration(hass, mock_config_entry)
 

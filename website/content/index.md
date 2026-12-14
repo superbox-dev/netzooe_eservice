@@ -43,8 +43,9 @@ open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choo
 | Photovoltaics    | Meter point that exports energy to the grid (Photovoltaik)          |
 | Energy community | One device per energy community, linked to the meter point's device |
 
-Measured meter points without a load profile are household or photovoltaics devices depending on their energy
-direction. They are named after their type.
+Other meter points, e.g. measured ones of companies, have the import or export sensors depending on their energy
+direction. Without a load profile they are named after their type. Their meter reading is unknown if the portal has no
+readings.
 
 ## Prerequisites
 

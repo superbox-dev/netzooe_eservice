@@ -15,7 +15,6 @@ from homeassistant.const import Platform
 from netzooe_eservice_api.constants import ConsentStatus
 from netzooe_eservice_api.constants import ProfileType
 from netzooe_eservice_api.constants import SnapStatus
-from netzooe_eservice_api.constants import SynthProfile
 
 CONFIG_ENTRY_VERSION: Final[int] = 1
 CONF_FREQUENT_UPDATES: Final[str] = "frequent_updates"
@@ -58,8 +57,8 @@ class DeviceType(Enum):
 
     ENERGY_COMMUNITY_IMPORT = "ENERGY_COMMUNITY_IMPORT"
     ENERGY_COMMUNITY_EXPORT = "ENERGY_COMMUNITY_EXPORT"
-    HOUSEHOLD = "HOUSEHOLD"
-    PHOTOVOLTAICS = "PHOTOVOLTAICS"
+    METER_POINT_IMPORT = "METER_POINT_IMPORT"
+    METER_POINT_EXPORT = "METER_POINT_EXPORT"
 
 
 PLATFORMS: Final[list[Platform]] = [
@@ -85,15 +84,10 @@ DESCRIPTION_PLACEHOLDERS: Final[dict[str, str]] = {
     "name": f"{MANUFACTURER} {NAME}",
 }
 
-# Device type of a meter point by its synthetic load profile.
-METER_POINT_DEVICE_TYPES: Final[dict[str, str]] = {
-    SynthProfile.HOUSEHOLD.value: DeviceType.HOUSEHOLD.value,
-    SynthProfile.PHOTOVOLTAICS.value: DeviceType.PHOTOVOLTAICS.value,
-}
 # Direction of the energy of a meter point in the ID of its statistics.
 STATISTICS_DIRECTIONS: Final[dict[str, str]] = {
-    DeviceType.HOUSEHOLD.value: "import",
-    DeviceType.PHOTOVOLTAICS.value: "export",
+    DeviceType.METER_POINT_IMPORT.value: "import",
+    DeviceType.METER_POINT_EXPORT.value: "export",
 }
 # Profile type whose values are added and profile type whose values are subtracted, if any.
 type ProfileTypes = tuple[ProfileType, ProfileType | None]
@@ -116,8 +110,8 @@ ENERGY_COMMUNITY_PROFILE_TYPES: Final[dict[str, dict[str, ProfileTypes]]] = {
 }
 # Device type of an energy community by the device type of its meter point.
 ENERGY_COMMUNITY_DEVICE_TYPES: Final[dict[str, str]] = {
-    DeviceType.HOUSEHOLD.value: DeviceType.ENERGY_COMMUNITY_IMPORT.value,
-    DeviceType.PHOTOVOLTAICS.value: DeviceType.ENERGY_COMMUNITY_EXPORT.value,
+    DeviceType.METER_POINT_IMPORT.value: DeviceType.ENERGY_COMMUNITY_IMPORT.value,
+    DeviceType.METER_POINT_EXPORT.value: DeviceType.ENERGY_COMMUNITY_EXPORT.value,
 }
 METER_READING_REFERENCE_NUMBERS: Final[set[str]] = {"1.8.1", "2.8.1"}
 PEAK_POWER_REFERENCE_NUMBERS: Final[set[str]] = {"1.6.0", "2.6.0"}

@@ -39,7 +39,7 @@
           }),
         ]),
         'deviceName': '**REDACTED**',
-        'deviceType': 'PHOTOVOLTAICS',
+        'deviceType': 'METER_POINT_EXPORT',
         'lastBillingPeriod': dict({
           'consumptionPerDay': 1.1965811965811965,
           'from': '2025-10-01',
@@ -773,7 +773,7 @@
           }),
         ]),
         'deviceName': '**REDACTED**',
-        'deviceType': 'HOUSEHOLD',
+        'deviceType': 'METER_POINT_IMPORT',
         'lastBillingPeriod': dict({
           'consumptionPerDay': 20.512820512820515,
           'from': '2025-10-01',
