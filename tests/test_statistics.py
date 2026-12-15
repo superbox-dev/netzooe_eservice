@@ -253,13 +253,13 @@ def _local_day(value: dict[str, Any], /) -> date:
             EXPORT_STATISTIC_ID,
             EXPORT_WINDOW_KEY,
             EXPORT_HOURLY_DAYS,
-            "Statistic grid export - Photovoltaik (11111111)",
+            "Statistic grid export - Generation (11111111)",
         ),
         (
             IMPORT_STATISTIC_ID,
             IMPORT_WINDOW_KEY,
             IMPORT_HOURLY_DAYS,
-            "Statistic grid import - Haushalt (11111112)",
+            "Statistic grid import - Wohnung (11111112)",
         ),
     ],
     ids=["export", "import"],
@@ -295,10 +295,20 @@ async def test_statistics_first_import(
 
 
 @pytest.mark.parametrize(
-    ("mpan", "statistic_id", "energy_community_statistic_id", "direction"),
+    ("mpan", "statistic_id", "energy_community_statistic_id", "name"),
     [
-        (HOUSEHOLD_MPAN, IMPORT_STATISTIC_ID, SEVEN_IMPORT_STATISTIC_ID.format("energy_community_import"), "import"),
-        (MPAN_1, EXPORT_STATISTIC_ID, SEVEN_STATISTIC_ID.format("energy_community_export"), "export"),
+        (
+            HOUSEHOLD_MPAN,
+            IMPORT_STATISTIC_ID,
+            SEVEN_IMPORT_STATISTIC_ID.format("energy_community_import"),
+            "Statistic grid import - Wohnung (11111112)",
+        ),
+        (
+            MPAN_1,
+            EXPORT_STATISTIC_ID,
+            SEVEN_STATISTIC_ID.format("energy_community_export"),
+            "Statistic grid export - Generation (11111111)",
+        ),
     ],
     ids=["import", "export"],
 )
@@ -309,9 +319,9 @@ async def test_statistics_measured_meter_point(
     mpan: str,
     statistic_id: str,
     energy_community_statistic_id: str,
-    direction: str,
+    name: str,
 ) -> None:
-    """Test the statistics of a meter point without a synthetic load profile, named after its scale type."""
+    """Test the statistics of a meter point without a synthetic load profile, named like its device."""
     pod_detail: dict[str, Any] = measured_pod_detail(
         fake_api.account.pod_details[mpan],
         {"scaleType": "Lastprofilgemessen"},
@@ -327,7 +337,7 @@ async def test_statistics_measured_meter_point(
     metadata: dict[str, tuple[int, StatisticMetaData]] = await get_instance(hass).async_add_executor_job(
         lambda: get_metadata(hass, statistic_ids={statistic_id}),
     )
-    assert metadata[statistic_id][1]["name"] == f"Statistic grid {direction} - Lastprofilgemessen ({mpan[-8:]})"
+    assert metadata[statistic_id][1]["name"] == name
 
 
 @pytest.mark.usefixtures("mock_portal")
@@ -651,14 +661,14 @@ async def test_statistics_complete_days_only(
             EXPORT_STATISTIC_ID,
             [SEVEN_STATISTIC_ID.format("energy_community_export"), SECOND_EXPORT_STATISTIC_ID],
             ENERGY_COMMUNITY_EXPORT_HOURLY_DAYS,
-            "Statistic supplier export - Photovoltaik (11111111)",
+            "Statistic supplier export - Generation (11111111)",
         ),
         (
             SUPPLIER_IMPORT_STATISTIC_ID,
             IMPORT_STATISTIC_ID,
             [SEVEN_IMPORT_STATISTIC_ID.format("energy_community_import"), SECOND_IMPORT_STATISTIC_ID],
             ENERGY_COMMUNITY_IMPORT_HOURLY_DAYS,
-            "Statistic supplier import - Haushalt (11111112)",
+            "Statistic supplier import - Wohnung (11111112)",
         ),
     ],
     ids=["export", "import"],

@@ -17,6 +17,7 @@ from typing import Final
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
@@ -94,6 +95,8 @@ class MeterPoint:
     pod: dict[str, Any]
     contract: dict[str, Any]
     device_type: str
+    # Name of the portal (`displayName`), or the translated name of the device type without one.
+    name: str
     # Days of the meter point that are used, limited to the contract without the data of inactive contract accounts.
     usable: DateRange
 
@@ -108,12 +111,6 @@ class MeterPoint:
         """Return the meter point administration number."""
         mpan: str = self.pod["meterPointAdministrationNumber"]
         return mpan
-
-    @property
-    def name(self) -> str:
-        """Return the name, measured meter points have no synthetic load profile and use their scale type."""
-        name: str = self.pod.get("synthProfile") or self.pod["scaleType"]
-        return name
 
     @property
     def available(self) -> DateRange | None:
@@ -268,6 +265,12 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         """Fetch the data of all meter points and their energy communities."""
         consents_map: ConsentsMap = await self._async_fetch_consents_map()
         self.pods = await self._async_fetch_pods()
+        translations: dict[str, str] = await async_get_translations(
+            self.hass,
+            self.hass.config.language,
+            "common",
+            {DOMAIN},
+        )
 
         data: dict[str, Any] = {}
         energy_community_requests: list[EnergyCommunityProfileRequest] = []
@@ -277,7 +280,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         energy_community_timeslices: dict[str, list[Timeslice]] = {}
 
         for pod in self.pods:
-            meter_point: MeterPoint | None = self._get_meter_point(pod)
+            meter_point: MeterPoint | None = self._get_meter_point(pod, translations=translations)
 
             if meter_point is None:
                 continue
@@ -426,11 +429,12 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             if pod["branch"] == Branch.ELECTRICITY.value
         )
 
-    def _get_meter_point(self, pod: dict[str, Any], /) -> MeterPoint | None:
+    def _get_meter_point(self, pod: dict[str, Any], /, *, translations: dict[str, str]) -> MeterPoint | None:
         """Return the meter point with its contract, or `None` if it is not shown.
 
         The portal only lists the current contract of a meter point, or the last one of an inactive meter point.
         Without the data of inactive contract accounts, only the days of this contract are used.
+        The meter point has the name of the portal, or like in the portal the name of its type without one.
         """
         warning_key: str = f"inactive_meter_point_{pod['meterPointAdministrationNumber']}"
 
@@ -442,13 +446,13 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             return None
 
         contract: dict[str, Any] = pod["contracts"][0]
+        device_type: DeviceType = DeviceType.METER_POINT_EXPORT if pod["generation"] else DeviceType.METER_POINT_IMPORT
 
         return MeterPoint(
             pod=pod,
             contract=contract,
-            device_type=(
-                DeviceType.METER_POINT_EXPORT.value if pod["generation"] else DeviceType.METER_POINT_IMPORT.value
-            ),
+            device_type=device_type.value,
+            name=pod.get("displayName") or translations[f"component.{DOMAIN}.common.{device_type.value.lower()}"],
             usable=(
                 DateRange(date.min, date.max)
                 if self.include_inactive_contract_account_data

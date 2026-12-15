@@ -130,6 +130,7 @@ TO_REDACT: Final[set[str]] = {
     "meterNumber",
     "meternumber",
     "meterPointAdministrationNumber",
+    "meterPointName",
     "pod",
     "registernumber",
     "title",

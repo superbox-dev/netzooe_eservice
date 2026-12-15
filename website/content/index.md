@@ -39,13 +39,18 @@ open an [issue](https://github.com/superbox-dev/netzooe_eservice/issues/new/choo
 
 | Device           | Description                                                         |
 |------------------|---------------------------------------------------------------------|
-| Household        | Meter point that imports energy from the grid (Haushalt)            |
-| Photovoltaics    | Meter point that exports energy to the grid (Photovoltaik)          |
+| Household        | Meter point that imports energy from the grid                       |
+| Photovoltaics    | Meter point that exports energy to the grid                         |
 | Energy community | One device per energy community, linked to the meter point's device |
 
-Other meter points, e.g. measured ones of companies, have the import or export sensors depending on their energy
-direction. Without a load profile they are named after their type. Their meter reading is unknown if the portal has no
-readings.
+Every meter point has the import or export sensors depending on its energy direction, also measured ones of companies.
+Their meter reading is unknown if the portal has no readings.
+
+A meter point device has the name of the meter point in the portal and the meter point number without leading zeros,
+e.g. "Electricity (12345)". Without an own name in the portal, it is named after its energy direction like in the
+portal: "Electricity" for import and "Generation" for export, in the language of Home Assistant (in German "Strom" and
+"Erzeugung"). After renaming a meter point in the portal (**Anlage umbenennen**), reload the integration to take over
+the new name. A name changed in Home Assistant stays.
 
 ## Prerequisites
 
@@ -284,17 +289,17 @@ in these fields, the search does not find the statistics by their names.
 
 **Import (household meter point):** add one grid source with the imported energy for every statistic:
 
-| Setup                    | Imported energy                                                                                            |
-|--------------------------|------------------------------------------------------------------------------------------------------------|
-| Without energy community | "Statistic grid import - Haushalt (…)"                                                                     |
-| With energy communities  | "Statistic supplier import - Haushalt (…)" and every "Statistic energy community import - Haushalt: … (…)" |
+| Setup                    | Imported energy                                                                                                  |
+|--------------------------|------------------------------------------------------------------------------------------------------------------|
+| Without energy community | "Statistic grid import - Electricity (…)"                                                                        |
+| With energy communities  | "Statistic supplier import - Electricity (…)" and every "Statistic energy community import - Electricity: … (…)" |
 
 **Export (photovoltaics meter point):** add one grid source with the exported energy for every statistic:
 
-| Setup                    | Exported energy                                                                                                    |
-|--------------------------|--------------------------------------------------------------------------------------------------------------------|
-| Without energy community | "Statistic grid export - Photovoltaik (…)"                                                                         |
-| With energy communities  | "Statistic supplier export - Photovoltaik (…)" and every "Statistic energy community export - Photovoltaik: … (…)" |
+| Setup                    | Exported energy                                                                                                |
+|--------------------------|----------------------------------------------------------------------------------------------------------------|
+| Without energy community | "Statistic grid export - Generation (…)"                                                                       |
+| With energy communities  | "Statistic supplier export - Generation (…)" and every "Statistic energy community export - Generation: … (…)" |
 
 - With energy communities, every source gets its own price, e.g. the price of the supplier and the price of each
   energy community. The names of the sources in the energy dashboard can be changed, e.g. to "Supplier", "BEG" and

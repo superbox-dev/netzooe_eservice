@@ -86,9 +86,9 @@ LAST_COMPLETE_DAY: Final[date] = date(2026, 6, 26)
 LAST_DAY: Final[date] = date(2026, 6, 27)
 # Names of the devices of the energy community 7Energy, the names of their statistics start with them.
 SEVEN_EXPORT_DEVICE_NAME: Final[str] = (
-    "Photovoltaik: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
+    "Generation: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111111)"
 )
-SEVEN_IMPORT_DEVICE_NAME: Final[str] = "Haushalt: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111112)"
+SEVEN_IMPORT_DEVICE_NAME: Final[str] = "Wohnung: 7Energy - Bürgerenergiegemeinschaft für erneuerbaren Strom (11111112)"
 # With the history and hourly statistics of the last 30 days, the first full update adds the quarter-hour values of the
 # newest days before them, each day of all statistics of a meter point together.
 HISTORY_START: Final[datetime] = datetime(2026, 5, 27, tzinfo=VIENNA)

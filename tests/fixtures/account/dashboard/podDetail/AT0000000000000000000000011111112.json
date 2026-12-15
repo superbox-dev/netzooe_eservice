@@ -9,6 +9,7 @@
   "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
   "meterPointAdministrationNumberHelp": "Hilfetext",
   "description": "Haushalt",
+  "displayName": "Wohnung",
   "active": true,
   "scaleType": "EEG 7ngem",
   "businessPartnerNumber": "200",

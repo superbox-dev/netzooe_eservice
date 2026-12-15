@@ -708,19 +708,19 @@ async def test_meter_point_without_profile_data(
             HOUSEHOLD_METER_POINT,
             {"scaleType": "Netznutzung Ebene 7 gemessen"},
             "import",
-            "Netznutzung Ebene 7 gemessen",
+            "Wohnung",
         ),
         (
             MPAN_1,
             {"scaleType": "Rücklieferung Lastprofilgemessen SpE7"},
             "export",
-            "Rücklieferung Lastprofilgemessen SpE7",
+            "Generation",
         ),
         (
             HOUSEHOLD_METER_POINT,
             {"synthProfile": None, "scaleType": "Netznutzung Ebene 7 gemessen"},
             "import",
-            "Netznutzung Ebene 7 gemessen",
+            "Wohnung",
         ),
     ],
     ids=["import", "export", "null"],
@@ -736,7 +736,7 @@ async def test_measured_meter_point(
     direction: str,
     expected_name: str,
 ) -> None:
-    """Test that a meter point without a synthetic load profile uses the energy direction and the scale type."""
+    """Test that a meter point without a synthetic load profile uses the energy direction and its name."""
     fake_api.register_auth_request()
     fake_api.register_requests(
         pod_details={mpan: measured_pod_detail(fake_api.account.pod_details[mpan], changes)},

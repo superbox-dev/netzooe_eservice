@@ -190,7 +190,36 @@ async def test_device_name_with_unknown_meter_point_format(
 
     device: dr.DeviceEntry | None = _device(device_registry, mock_config_entry, "XX-11111113")
     assert device is not None
-    assert device.name == "Haushalt (XX-11111113)"
+    assert device.name == "Electricity (XX-11111113)"
+
+
+@pytest.mark.parametrize(
+    ("language", "device_identifier", "name"),
+    [
+        ("en", "AT0000000000000000000000011111111", "Generation (11111111)"),
+        ("de", "AT0000000000000000000000011111111", "Erzeugung (11111111)"),
+        ("en", "AT0000000000000000000000011111112", "Wohnung (11111112)"),
+        ("de", "AT0000000000000000000000011111112", "Wohnung (11111112)"),
+    ],
+    ids=["type_en", "type_de", "portal_name_en", "portal_name_de"],
+)
+@pytest.mark.usefixtures("mock_portal")
+async def test_device_name(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+    language: str,
+    device_identifier: str,
+    name: str,
+) -> None:
+    """Test that a meter point has the name of the portal, or the name of its type in the language of Home Assistant."""
+    hass.config.language = language
+
+    await setup_integration(hass, mock_config_entry)
+
+    device: dr.DeviceEntry | None = _device(device_registry, mock_config_entry, device_identifier)
+    assert device is not None
+    assert device.name == name
 
 
 @pytest.mark.usefixtures("mock_portal")

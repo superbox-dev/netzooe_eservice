@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added the portal data of all electricity meter points to the diagnostics ([Issue #96][issue-96]).
 
+### Changed
+
+- Changed the device names of the meter points to their names in the portal ([Issue #95][issue-95]).
+
 ### Fixed
 
 - Fixed the failed update with measured meter points without a load profile ([Issue #95][issue-95]).

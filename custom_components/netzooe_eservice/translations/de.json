@@ -1,5 +1,7 @@
 {
   "common": {
+    "meter_point_export": "Erzeugung",
+    "meter_point_import": "Strom",
     "statistic_energy_community_export": "Statistik Energiegemeinschaft Einspeisung - {device_name}",
     "statistic_energy_community_import": "Statistik Energiegemeinschaft Bezug - {device_name}",
     "statistic_export": "Statistik Einspeisung - {device_name}",
