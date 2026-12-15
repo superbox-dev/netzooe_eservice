@@ -66,6 +66,8 @@ _LOGGER: Final[logging.Logger] = logging.getLogger(__name__)
 
 type NetzOOEeServiceConfigEntry = ConfigEntry[NetzOOEeServiceDataUpdateCoordinator]
 type ConsentsMap = dict[str, list[dict[str, Any]]]
+# Profile type, target list, time range and list for the single values of an L1 profile request of a meter point.
+type ProfileRequestSpec = tuple[ProfileType, list[dict[str, Any]], DateRange, list[dict[str, Any]] | None]
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -128,6 +130,13 @@ class MeterPoint:
 
         return DateRange(date.fromisoformat(time_range["from"]), date.fromisoformat(time_range["to"]))
 
+    @property
+    def has_reactive_energy(self) -> bool:
+        """Return whether the portal has the reactive energy, it is in `profiles`, not in `availableProfileTypes`."""
+        return any(
+            profile["profileType"] == ProfileType.REACTIVE_CURRENT.value for profile in self.pod.get("profiles") or []
+        )
+
 
 @dataclass(frozen=True, kw_only=True)
 class Timeslice:
@@ -160,6 +169,7 @@ class MeterPointProfileRequest(ProfileRequest):
     """L1 consumption profile request of a meter point."""
 
     meter_point: MeterPoint
+    profile_type: ProfileType
     # List the profile items with their single values are appended to, only for the statistics.
     profile_items: list[dict[str, Any]] | None = None
 
@@ -531,6 +541,10 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             "totalL1": [],
             "monthlyL1": [],
             "dailyL1": [],
+            "reactiveEnergy": meter_point.has_reactive_energy,
+            "totalReactive": [],
+            "monthlyReactive": [],
+            "dailyReactive": [],
         }
         data[meter_point.mpan] = device_data
 
@@ -540,13 +554,22 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             return []
 
         profile_requests: list[MeterPointProfileRequest] = []
-
-        for target, period, profile_items in (
-            (device_data["totalL1"], available, None),
-            (device_data["monthlyL1"], periods.last_month, None),
+        last_day: DateRange = DateRange(available.date_to, available.date_to)
+        requests: list[ProfileRequestSpec] = [
+            (ProfileType.ACTIVE_CURRENT, device_data["totalL1"], available, None),
+            (ProfileType.ACTIVE_CURRENT, device_data["monthlyL1"], periods.last_month, None),
             # The statistics take the quarter-hour values of the last day from this request.
-            (device_data["dailyL1"], DateRange(available.date_to, available.date_to), []),
-        ):
+            (ProfileType.ACTIVE_CURRENT, device_data["dailyL1"], last_day, []),
+        ]
+
+        if meter_point.has_reactive_energy:
+            requests += [
+                (ProfileType.REACTIVE_CURRENT, device_data["totalReactive"], available, None),
+                (ProfileType.REACTIVE_CURRENT, device_data["monthlyReactive"], periods.last_month, None),
+                (ProfileType.REACTIVE_CURRENT, device_data["dailyReactive"], last_day, None),
+            ]
+
+        for profile_type, target, period, profile_items in requests:
             request_range: DateRange | None = available.intersection(period)
 
             if request_range is not None:
@@ -555,6 +578,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
                         targets=(target,),
                         date_range=request_range,
                         meter_point=meter_point,
+                        profile_type=profile_type,
                         profile_items=profile_items,
                     ),
                 )
@@ -847,6 +871,7 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
             request.meter_point,
             request.date_range,
             granularity=Granularity.QUARTER_OF_AN_HOUR,
+            profile_type=request.profile_type,
         )
 
         if request.profile_items is not None:
@@ -862,13 +887,14 @@ class NetzOOEeServiceDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]
         /,
         *,
         granularity: Granularity,
+        profile_type: ProfileType = ProfileType.ACTIVE_CURRENT,
     ) -> list[dict[str, Any]]:
         """Fetch the L1 consumption profile of a meter point with the best available resolution up to the given one."""
         consumptions_profile: list[dict[str, Any]] = await self.api.consumptions_profile_active(
             pods=[
                 ConsumptionsProfilePod(
                     contract_account_number=meter_point.contract_account_number,
-                    profile_type=ProfileType.ACTIVE_CURRENT,
+                    profile_type=profile_type,
                     # The portal chooses the resolution from the length of the time range.
                     best_available_granularity=granularity,
                     meter_point_administration_number=meter_point.mpan,

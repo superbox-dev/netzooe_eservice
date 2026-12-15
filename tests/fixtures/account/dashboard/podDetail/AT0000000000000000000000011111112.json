@@ -344,6 +344,12 @@
       "to": "2026-06-27",
       "granularity": "QUARTER_OF_AN_HOUR",
       "profileType": "ACTIVE_CURRENT"
+    },
+    {
+      "from": "2023-10-18",
+      "to": "2026-06-27",
+      "granularity": "QUARTER_OF_AN_HOUR",
+      "profileType": "REACTIVE_CURRENT"
     }
   ],
   "trends": [

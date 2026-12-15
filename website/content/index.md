@@ -130,6 +130,9 @@ Numbers in the attributes are rounded to 2 decimal places.
 | Import/Export L1                                  | Energy of all profile data in kWh                                   |
 | Import/Export L1 (previous month)                 | Energy of the previous calendar month in kWh                        |
 | Import/Export L1 (last day)                       | Energy of the last day with data (usually yesterday) in kWh         |
+| Reactive energy                                   | Reactive energy of all profile data in kvarh, see below             |
+| Reactive energy (previous month)                  | Reactive energy of the previous calendar month in kvarh             |
+| Reactive energy (last day)                        | Reactive energy of the last day with data in kvarh                  |
 
 #### Maximum power of the previous month
 
@@ -192,6 +195,12 @@ The portal chooses the resolution from the length of the time range:
 | Last day         | `quarter_of_an_hour`                    |
 
 This timeline is small. It is recorded in the database, so the values stay in the history.
+
+#### Reactive energy sensors
+
+- Only meter points with reactive energy in the portal have them, e.g. measured meter points of companies
+  (Strom → Zu den Details → Darstellungsoptionen → Profil → Blind).
+- They work like the L1 sensors, with the same `timeline` attribute in kvarh.
 
 #### Total sensors
 

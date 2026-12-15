@@ -113,6 +113,12 @@ REPEATED_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
     ("005", "", "2026-05-16", "2026-06-10"),
     ("005", SEVEN_ENERGY, "2026-05-16", "2026-06-10"),
 ]
+# The reactive energy of the household meter point has the same time ranges as its L1 sensors.
+REACTIVE_ENERGY_PROFILE_KEYS: Final[list[ProfileRequestKey]] = [
+    ("002", "", "2023-10-18", "2026-06-27"),
+    ("002", "", "2026-05-01", "2026-05-31"),
+    ("002", "", "2026-06-27", "2026-06-27"),
+]
 ACTIVE_CONTRACT_PROFILE_KEYS: Final[set[ProfileRequestKey]] = {
     ("002", "", "2026-06-17", "2026-06-27"),
     ("002", SEVEN_ENERGY, "2026-06-17", "2026-06-28"),

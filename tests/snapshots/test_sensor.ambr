@@ -3823,6 +3823,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -4057,6 +4125,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -5127,6 +5250,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[active_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -9415,6 +9606,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -9649,6 +9908,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -10719,6 +11033,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[active_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -15085,6 +15467,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -15358,6 +15808,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -16491,6 +17009,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -20857,6 +21454,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -21130,6 +21795,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -22263,6 +22996,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[active_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -27182,6 +27994,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -27416,6 +28296,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -28486,6 +29421,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -33405,6 +34408,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -33639,6 +34710,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -34709,6 +35835,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -39706,6 +40900,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -39979,6 +41241,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -41773,6 +43103,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -46770,6 +48179,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -47043,6 +48520,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -48837,6 +50382,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[active_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -53125,6 +54749,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -53359,6 +55051,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -54429,6 +56176,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -63088,6 +64903,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -63322,6 +65205,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -64392,6 +66330,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-default-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -73129,6 +75135,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -73402,6 +75476,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -74535,6 +76677,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -83945,6 +86166,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -84218,6 +86507,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -85351,6 +87708,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -95314,6 +97750,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -95548,6 +98052,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -96618,6 +99177,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -105908,6 +108535,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -106142,6 +108837,61 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -107212,6 +109962,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '1.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '33.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -116580,6 +119398,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (letzter Tag)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (letzter Tag)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -116853,6 +119739,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie (Vormonat)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie (Vormonat)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -118647,6 +121601,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Blindenergie',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Blindenergie',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-de][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]
@@ -128688,6 +131721,74 @@
     'state': '3.2',
   })
 # ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (last day)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_day_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_day_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (last day)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1.8,
+          'from': '2026-06-27',
+          'maximum': 0.24,
+          'maximum_timestamp': '2026-06-27T19:00:00+02:00',
+          'minimum': 0.01,
+          'minimum_timestamp': '2026-06-27T04:45:00+02:00',
+          'resolution': 'quarter_of_an_hour',
+          'sum': 3.6,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_day_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.6',
+  })
+# ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_energy_community_import_l2-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
@@ -128961,6 +132062,74 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '3.998',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy (previous month)',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'last_month_reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_last_month_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy (previous month)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 46.5,
+          'from': '2026-05-01',
+          'maximum': 4.2,
+          'maximum_timestamp': '2026-05-21T00:00:00+02:00',
+          'minimum': 2.1,
+          'minimum_timestamp': '2026-05-31T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 93.0,
+          'to': '2026-05-31',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '93.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_last_month_supplier_import_l2-entry]
@@ -130755,6 +133924,85 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.0',
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('netzooe_eservice', 'AT0000000000000000000000011111112')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': None,
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.REACTIVE_ENERGY: 'reactive_energy'>,
+    'original_icon': None,
+    'original_name': 'Reactive energy',
+    'platform': 'netzooe_eservice',
+    'previous_unique_id': None,
+    'suggested_object_id': 'netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'supported_features': 0,
+    'translation_key': 'reactive_energy',
+    'unique_id': 'at0000000000000000000000011111112_reactive_energy',
+    'unit_of_measurement': <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+  })
+# ---
+# name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'reactive_energy',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Wohnung (11111112) Reactive energy',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      'timeline': list([
+        dict({
+          'average': 1200.0,
+          'from': '2023-10-18',
+          'maximum': 1100.0,
+          'maximum_timestamp': '2025-01-01T00:00:00+01:00',
+          'minimum': 400.0,
+          'minimum_timestamp': '2023-10-18T00:00:00+02:00',
+          'resolution': 'year',
+          'sum': 2400.0,
+          'to': '2026-06-16',
+        }),
+        dict({
+          'average': 16.5,
+          'from': '2026-06-17',
+          'maximum': 6.0,
+          'maximum_timestamp': '2026-06-21T00:00:00+02:00',
+          'minimum': 1.5,
+          'minimum_timestamp': '2026-06-17T00:00:00+02:00',
+          'resolution': 'day',
+          'sum': 33.0,
+          'to': '2026-06-27',
+        }),
+      ]),
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR: 'kvarh'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.netzooe_eservice_at0000000000000000000000011111112_reactive_energy',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2433.0',
   })
 # ---
 # name: test_sensors[inactive_meter_points-revoked_inactive_contracts-en][sensor.netzooe_eservice_at0000000000000000000000011111112_scale_type-entry]

@@ -21,6 +21,7 @@ from homeassistant.const import PERCENTAGE
 from homeassistant.const import EntityCategory
 from homeassistant.const import UnitOfEnergy
 from homeassistant.const import UnitOfPower
+from homeassistant.const import UnitOfReactiveEnergy
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
@@ -164,6 +165,8 @@ class NetzOOEeServiceSensorEntityDescription(SensorEntityDescription):
     value_fn: Callable[[Mapping[str, Any]], StateType | date]
     # Returns the extra state attributes from the device data.
     extra_state_attributes_fn: Callable[[Mapping[str, Any]], Mapping[str, Any] | None] = _no_attributes
+    # Returns whether the sensor is added for the device data, e.g. only for meter points with the values.
+    exists_fn: Callable[[Mapping[str, Any]], bool] = lambda _data: True
 
 
 def _status(data: Mapping[str, Any]) -> str | None:
@@ -249,46 +252,79 @@ def _profile_statistics(item: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def _profile_sum_description(
+    key: str,
+    profile: str,
+    /,
+    *,
+    device_class: SensorDeviceClass,
+    unit: str,
+    exists_fn: Callable[[Mapping[str, Any]], bool] = lambda _data: True,
+) -> NetzOOEeServiceSensorEntityDescription:
+    """Return the sensor with the sum of all sections of an L1 profile of a meter point."""
+
+    def value(data: Mapping[str, Any]) -> float | None:
+        """Return the sum of all sections, or `None` without profile data."""
+        items: list[dict[str, Any]] = data[profile]
+
+        if not items:
+            return None
+
+        # Start with a float, the portal may return whole numbers as integers.
+        total: float = sum((item["sum"]["value"] for item in items), start=0.0)
+        return total
+
+    def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return the timeline with one entry per section of the profile."""
+        timeline: list[dict[str, Any]] = sorted(
+            (_timeline_entry(item) for item in data[profile]),
+            key=lambda entry: entry["from"],
+        )
+        return {"timeline": timeline}
+
+    return NetzOOEeServiceSensorEntityDescription(
+        entity_class=NetzOOEeServiceMeterPointProfileSensorEntity,
+        device_class=device_class,
+        key=key,
+        native_unit_of_measurement=unit,
+        state_class=SensorStateClass.TOTAL,
+        translation_key=key,
+        value_fn=value,
+        extra_state_attributes_fn=attributes,
+        exists_fn=exists_fn,
+    )
+
+
 def _meter_point_profile_descriptions(direction: Direction, /) -> list[NetzOOEeServiceSensorEntityDescription]:
     """Return the sensors with the L1 profile of all data, the previous month and the last day of a meter point."""
-
-    def description(key: str, profile: str, /) -> NetzOOEeServiceSensorEntityDescription:
-        """Return the sensor with the sum of all sections of a profile."""
-
-        def value(data: Mapping[str, Any]) -> float | None:
-            """Return the sum of all sections, or `None` without profile data."""
-            items: list[dict[str, Any]] = data[profile]
-
-            if not items:
-                return None
-
-            # Start with a float, the portal may return whole numbers as integers.
-            total: float = sum((item["sum"]["value"] for item in items), start=0.0)
-            return total
-
-        def attributes(data: Mapping[str, Any]) -> Mapping[str, Any]:
-            """Return the timeline with one entry per section of the profile."""
-            timeline: list[dict[str, Any]] = sorted(
-                (_timeline_entry(item) for item in data[profile]),
-                key=lambda entry: entry["from"],
-            )
-            return {"timeline": timeline}
-
-        return NetzOOEeServiceSensorEntityDescription(
-            entity_class=NetzOOEeServiceMeterPointProfileSensorEntity,
-            device_class=SensorDeviceClass.ENERGY,
-            key=key,
-            native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-            state_class=SensorStateClass.TOTAL,
-            translation_key=key,
-            value_fn=value,
-            extra_state_attributes_fn=attributes,
-        )
-
     return [
-        description(f"{direction}_l1", "totalL1"),
-        description(f"last_month_{direction}_l1", "monthlyL1"),
-        description(f"last_day_{direction}_l1", "dailyL1"),
+        _profile_sum_description(key, profile, device_class=SensorDeviceClass.ENERGY, unit=UnitOfEnergy.KILO_WATT_HOUR)
+        for key, profile in (
+            (f"{direction}_l1", "totalL1"),
+            (f"last_month_{direction}_l1", "monthlyL1"),
+            (f"last_day_{direction}_l1", "dailyL1"),
+        )
+    ]
+
+
+def _reactive_energy_descriptions() -> list[NetzOOEeServiceSensorEntityDescription]:
+    """Return the sensors with the reactive energy of all data, the previous month and the last day of a meter point.
+
+    Only meter points with the reactive energy in the portal have them, the portal returns it in kvarh (`KAH`).
+    """
+    return [
+        _profile_sum_description(
+            key,
+            profile,
+            device_class=SensorDeviceClass.REACTIVE_ENERGY,
+            unit=UnitOfReactiveEnergy.KILO_VOLT_AMPERE_REACTIVE_HOUR,
+            exists_fn=lambda data: bool(data["reactiveEnergy"]),
+        )
+        for key, profile in (
+            ("reactive_energy", "totalReactive"),
+            ("last_month_reactive_energy", "monthlyReactive"),
+            ("last_day_reactive_energy", "dailyReactive"),
+        )
     ]
 
 
@@ -543,6 +579,7 @@ def _permitted_power_description(direction: Direction, /) -> NetzOOEeServiceSens
 
 
 SENSOR_DEFAULT_TYPES: Final[list[NetzOOEeServiceSensorEntityDescription]] = [
+    *_reactive_energy_descriptions(),
     NetzOOEeServiceSensorEntityDescription(
         key="scale_type",
         translation_key="scale_type",
@@ -685,6 +722,7 @@ async def async_setup_entry(
             for device_identifier, data in coordinator.data.items()
             if device_identifier in new_device_identifiers
             for description in SENSOR_TYPES[data["deviceType"]]
+            if description.exists_fn(data)
         )
 
     async_add_new_devices()

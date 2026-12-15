@@ -100,6 +100,9 @@
       "last_day_peak_import_power": {
         "name": "Maximum import power (last day)"
       },
+      "last_day_reactive_energy": {
+        "name": "Reactive energy (last day)"
+      },
       "last_month_energy_community_export_l2": {
         "name": "Energy community export L1/L2 (previous month, 16-day delay)"
       },
@@ -123,6 +126,9 @@
       },
       "last_month_peak_import_power": {
         "name": "Maximum import power (previous month)"
+      },
+      "last_month_reactive_energy": {
+        "name": "Reactive energy (previous month)"
       },
       "last_month_supplier_export_l2": {
         "name": "Supplier export L1/L2 (previous month, 16-day delay)"
@@ -156,6 +162,9 @@
       },
       "profile_data_available_to": {
         "name": "Profile data available until"
+      },
+      "reactive_energy": {
+        "name": "Reactive energy"
       },
       "scale_type": {
         "name": "Type"

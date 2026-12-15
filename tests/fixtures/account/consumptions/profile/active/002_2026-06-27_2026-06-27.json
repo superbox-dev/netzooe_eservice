@@ -42,5 +42,46 @@
       "unit": "KWH",
       "dateTime": "2026-06-27T02:45:00Z"
     }
+  },
+  {
+    "meterPointAdministrationNumber": "AT0000000000000000000000011111112",
+    "from": "2026-06-27T00:00:00",
+    "to": "2026-06-27T23:59:59",
+    "type": "REACTIVE_CURRENT",
+    "unit": "KAH",
+    "granularity": "QUARTER_OF_AN_HOUR",
+    "profileTypeContent": {
+      "header": "Blindstrom"
+    },
+    "sum": {
+      "value": 3.6,
+      "unit": "KAH"
+    },
+    "profileValues": [
+      {
+        "datetime": "2026-06-27T17:00:00Z",
+        "value": 0.24,
+        "status": "VALID"
+      },
+      {
+        "datetime": "2026-06-27T02:45:00Z",
+        "value": 0.015,
+        "status": "VALID"
+      }
+    ],
+    "average": {
+      "value": 1.8,
+      "unit": "KAH"
+    },
+    "maximum": {
+      "value": 0.24,
+      "unit": "KAH",
+      "dateTime": "2026-06-27T17:00:00Z"
+    },
+    "minimum": {
+      "value": 0.015,
+      "unit": "KAH",
+      "dateTime": "2026-06-27T02:45:00Z"
+    }
   }
 ]

@@ -16,6 +16,7 @@ import pytest
 from homeassistant.const import CONF_PASSWORD
 from homeassistant.const import CONF_USERNAME
 from netzooe_eservice_api.constants import Granularity
+from netzooe_eservice_api.constants import ProfileType
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.common import get_fixture_path
 from pytest_homeassistant.common import load_fixture
@@ -57,12 +58,12 @@ def profile_request_key(data: dict[str, Any]) -> ProfileRequestKey:
     )
 
 
-def profile_request_keys(aioclient_mock: AiohttpClientMocker) -> list[ProfileRequestKey]:
-    """Return the keys of all requested consumption profiles."""
+def profile_request_keys(aioclient_mock: AiohttpClientMocker, /, *, reactive: bool = False) -> list[ProfileRequestKey]:
+    """Return the keys of all requested consumption profiles, of the reactive energy or of all others."""
     return [
         profile_request_key(data)
         for _method, url, data, _headers in aioclient_mock.mock_calls
-        if str(url) == PROFILE_URL
+        if str(url) == PROFILE_URL and (data["pods"][0]["type"] == ProfileType.REACTIVE_CURRENT.value) == reactive
     ]
 
 

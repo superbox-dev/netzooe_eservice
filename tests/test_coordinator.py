@@ -59,6 +59,7 @@ from tests.test_coordinator_data import MORNING
 from tests.test_coordinator_data import NEWEST_DAYS_PROFILE_KEYS
 from tests.test_coordinator_data import OTHER_ENERGY_COMMUNITY_EXPORT_ENTITY_ID
 from tests.test_coordinator_data import PROFILE_DATA_AVAILABLE_TO_ENTITY_ID
+from tests.test_coordinator_data import REACTIVE_ENERGY_PROFILE_KEYS
 from tests.test_coordinator_data import REPEATED_PROFILE_KEYS
 from tests.test_coordinator_data import STATISTICS_PROFILE_KEYS
 from tests.test_coordinator_data import STATUS_ENTITY_ID
@@ -361,6 +362,19 @@ async def test_profile_requests(
             *ALL_DATA_LAST_DAYS_PROFILE_KEYS,
         ],
     )
+
+
+@pytest.mark.parametrize(
+    "entry_options",
+    [{CONF_INCLUDE_INACTIVE_CONTRACT_ACCOUNT_DATA: True}],
+    ids=["inactive_contracts"],
+)
+@pytest.mark.usefixtures("init_integration")
+async def test_reactive_energy_profile_requests(
+    fake_api: FakeNetzOOEeServiceAPI,
+) -> None:
+    """Test that only meter points with the reactive energy in the portal request it, like the L1 sensors."""
+    assert sorted(profile_request_keys(fake_api.aioclient_mock, reactive=True)) == sorted(REACTIVE_ENERGY_PROFILE_KEYS)
 
 
 @pytest.mark.parametrize(

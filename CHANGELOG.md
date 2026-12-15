@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added the portal data of all electricity meter points to the diagnostics ([Issue #96][issue-96]).
+- Added the reactive energy sensors for meter points with reactive energy ([Issue #97][issue-97]).
 
 ### Changed
 
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [issue-95]: https://github.com/superbox-dev/netzooe_eservice/issues/95
 [issue-96]: https://github.com/superbox-dev/netzooe_eservice/issues/96
+[issue-97]: https://github.com/superbox-dev/netzooe_eservice/issues/97
 
 <!--start-->
 

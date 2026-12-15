@@ -100,6 +100,9 @@
       "last_day_peak_import_power": {
         "name": "Maximale Bezugsleistung (letzter Tag)"
       },
+      "last_day_reactive_energy": {
+        "name": "Blindenergie (letzter Tag)"
+      },
       "last_month_energy_community_export_l2": {
         "name": "Energiegemeinschaft Einspeisung L1/L2 (Vormonat, Stand: vor 16 Tagen)"
       },
@@ -123,6 +126,9 @@
       },
       "last_month_peak_import_power": {
         "name": "Maximale Bezugsleistung (Vormonat)"
+      },
+      "last_month_reactive_energy": {
+        "name": "Blindenergie (Vormonat)"
       },
       "last_month_supplier_export_l2": {
         "name": "Energielieferant Einspeisung L1/L2 (Vormonat, Stand: vor 16 Tagen)"
@@ -156,6 +162,9 @@
       },
       "profile_data_available_to": {
         "name": "Profildaten verfügbar bis"
+      },
+      "reactive_energy": {
+        "name": "Blindenergie"
       },
       "scale_type": {
         "name": "Typ"

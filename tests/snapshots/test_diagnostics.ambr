@@ -38,6 +38,8 @@
             'unit': 'KWH',
           }),
         ]),
+        'dailyReactive': list([
+        ]),
         'deviceName': '**REDACTED**',
         'deviceType': 'METER_POINT_EXPORT',
         'lastBillingPeriod': dict({
@@ -138,6 +140,8 @@
         ]),
         'monthlyPeakPower': list([
         ]),
+        'monthlyReactive': list([
+        ]),
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 30,
@@ -159,6 +163,7 @@
         }),
         'permittedPower': 4.6,
         'profileDataAvailableTo': '2026-06-27',
+        'reactiveEnergy': False,
         'scaleType': 'Gem.Erz. / Erzeugung',
         'snapStatus': 'NONE',
         'supplier': dict({
@@ -230,6 +235,8 @@
             'type': 'ACTIVE_CURRENT',
             'unit': 'KWH',
           }),
+        ]),
+        'totalReactive': list([
         ]),
         'yearlyTrend': dict({
           'consumptionNew': dict({
@@ -772,6 +779,37 @@
             'unit': 'KWH',
           }),
         ]),
+        'dailyReactive': list([
+          dict({
+            'average': dict({
+              'unit': 'KAH',
+              'value': 1.8,
+            }),
+            'from': '2026-06-27T00:00:00',
+            'granularity': 'QUARTER_OF_AN_HOUR',
+            'maximum': dict({
+              'dateTime': '2026-06-27T17:00:00Z',
+              'unit': 'KAH',
+              'value': 0.24,
+            }),
+            'meterPointAdministrationNumber': '**REDACTED**',
+            'minimum': dict({
+              'dateTime': '2026-06-27T02:45:00Z',
+              'unit': 'KAH',
+              'value': 0.015,
+            }),
+            'profileTypeContent': dict({
+              'header': 'Blindstrom',
+            }),
+            'sum': dict({
+              'unit': 'KAH',
+              'value': 3.6,
+            }),
+            'to': '2026-06-27T23:59:59',
+            'type': 'REACTIVE_CURRENT',
+            'unit': 'KAH',
+          }),
+        ]),
         'deviceName': '**REDACTED**',
         'deviceType': 'METER_POINT_IMPORT',
         'lastBillingPeriod': dict({
@@ -919,6 +957,37 @@
             'to': '2026-06-15',
           }),
         ]),
+        'monthlyReactive': list([
+          dict({
+            'average': dict({
+              'unit': 'KAH',
+              'value': 46.5,
+            }),
+            'from': '2026-05-01T00:00:00',
+            'granularity': 'DAY',
+            'maximum': dict({
+              'dateTime': '2026-05-20T22:00:00Z',
+              'unit': 'KAH',
+              'value': 4.2,
+            }),
+            'meterPointAdministrationNumber': '**REDACTED**',
+            'minimum': dict({
+              'dateTime': '2026-05-30T22:00:00Z',
+              'unit': 'KAH',
+              'value': 2.1,
+            }),
+            'profileTypeContent': dict({
+              'header': 'Blindstrom',
+            }),
+            'sum': dict({
+              'unit': 'KAH',
+              'value': 93.0,
+            }),
+            'to': '2026-05-31T23:59:59',
+            'type': 'REACTIVE_CURRENT',
+            'unit': 'KAH',
+          }),
+        ]),
         'monthlyTrend': dict({
           'consumptionNew': dict({
             'days': 0,
@@ -940,6 +1009,7 @@
         }),
         'permittedPower': 0.0,
         'profileDataAvailableTo': '2026-06-27',
+        'reactiveEnergy': True,
         'scaleType': 'EEG 7ngem',
         'snapStatus': 'ACTIVE',
         'supplier': dict({
@@ -1010,6 +1080,66 @@
             'to': '2026-06-27T23:59:59',
             'type': 'ACTIVE_CURRENT',
             'unit': 'KWH',
+          }),
+        ]),
+        'totalReactive': list([
+          dict({
+            'average': dict({
+              'unit': 'KAH',
+              'value': 1200.0,
+            }),
+            'from': '2023-10-18T00:00:00',
+            'granularity': 'YEAR',
+            'maximum': dict({
+              'dateTime': '2024-12-31T23:00:00Z',
+              'unit': 'KAH',
+              'value': 1100.0,
+            }),
+            'meterPointAdministrationNumber': '**REDACTED**',
+            'minimum': dict({
+              'dateTime': '2023-10-17T22:00:00Z',
+              'unit': 'KAH',
+              'value': 400.0,
+            }),
+            'profileTypeContent': dict({
+              'header': 'Blindstrom',
+            }),
+            'sum': dict({
+              'unit': 'KAH',
+              'value': 2400.0,
+            }),
+            'to': '2026-06-16T23:59:59',
+            'type': 'REACTIVE_CURRENT',
+            'unit': 'KAH',
+          }),
+          dict({
+            'average': dict({
+              'unit': 'KAH',
+              'value': 16.5,
+            }),
+            'from': '2026-06-17T00:00:00',
+            'granularity': 'DAY',
+            'maximum': dict({
+              'dateTime': '2026-06-20T22:00:00Z',
+              'unit': 'KAH',
+              'value': 6.0,
+            }),
+            'meterPointAdministrationNumber': '**REDACTED**',
+            'minimum': dict({
+              'dateTime': '2026-06-16T22:00:00Z',
+              'unit': 'KAH',
+              'value': 1.5,
+            }),
+            'profileTypeContent': dict({
+              'header': 'Blindstrom',
+            }),
+            'sum': dict({
+              'unit': 'KAH',
+              'value': 33.0,
+            }),
+            'to': '2026-06-27T23:59:59',
+            'type': 'REACTIVE_CURRENT',
+            'unit': 'KAH',
           }),
         ]),
         'yearlyTrend': dict({
