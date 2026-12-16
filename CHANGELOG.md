@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+<!--start-->
+
+## [1.6.0] - 2026-12-16
+
 ### Added
 
 - Added the portal data of all electricity meter points to the diagnostics ([Issue #96][issue-96]).
@@ -24,8 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [issue-95]: https://github.com/superbox-dev/netzooe_eservice/issues/95
 [issue-96]: https://github.com/superbox-dev/netzooe_eservice/issues/96
 [issue-97]: https://github.com/superbox-dev/netzooe_eservice/issues/97
-
-<!--start-->
 
 ## [1.5.0] - 2026-12-07
 
@@ -258,7 +260,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added English and German translations.
 - Added the data update every 3 hours.
 
-[Unreleased]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/superbox-dev/netzooe_eservice/compare/v1.3.0...v1.3.1
